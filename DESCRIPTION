@@ -1,0 +1,33 @@
+Package: statisticalgenomics
+Title: Statistical Genomics and Biostatistics Research
+Version: 0.1.0
+Authors@R:
+    person("Jason", "West", role = c("aut", "cre"))
+Description: Reproducible statistical research in genomics,
+    biostatistics, computational statistics, uncertainty
+    quantification and scientific visualisation.
+Encoding: UTF-8
+Imports:
+    ashr,
+    BiocManager,
+    data.table,
+    DESeq2,
+    dplyr,
+    edgeR,
+    GEOquery,
+    ggdist,
+    ggplot2,
+    here,
+    knitr,
+    limma,
+    metafor,
+    patchwork,
+    plotly,
+    quarto,
+    rmarkdown,
+    SummarizedExperiment,
+    targets,
+    tidyr
+Suggests:
+    pkgbuild,
+    testthat

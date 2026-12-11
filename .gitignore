@@ -1,0 +1,40 @@
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Reproducible environment
+renv/library/
+renv/staging/
+renv/local/
+renv/cellar/
+
+# Computational pipelines
+_targets/
+
+# Quarto generated files
+.quarto/
+_site/
+_freeze/
+*_cache/
+*_files/
+
+# Research data and generated outputs
+data/raw/*
+data/interim/*
+data/processed/*
+outputs/*
+
+# Credentials
+.Renviron
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Automatically generated R graphics
+Rplots.pdf
