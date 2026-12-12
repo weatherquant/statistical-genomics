@@ -40,3 +40,7 @@ Thumbs.db
 Rplots.pdf
 
 /.quarto/
+
+# Intermediate Quarto and knitr files
+*.knit.md
+*.utf8.md
