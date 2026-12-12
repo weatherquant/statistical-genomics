@@ -1,0 +1,246 @@
+---
+title: "Sequencing Depth and Apparent Treatment Effects"
+subtitle: "An interactive investigation of normalisation"
+format: html
+---
+
+## Statistical question
+
+How much of an observed change in gene expression
+can be attributed to differences in sequencing depth
+rather than a genuine biological response?
+
+This investigation uses library sizes from the
+human airway smooth muscle RNA sequencing study
+of Himes et al. (2014), GEO accession GSE52778.
+
+Gene-level counts in this demonstration are
+hypothetical.
+
+## Mathematical framework
+
+Let the expected untreated and treated counts be
+
+$$
+E[Y_U] = s_U q
+$$
+
+$$
+E[Y_T] = s_T q 2^\beta
+$$
+
+where $q$ represents baseline expression,
+$s$ represents sequencing exposure, and
+$\beta$ is the biological log-fold change.
+
+Consequently,
+
+$$
+\log_2\left(\frac{E[Y_T]}{E[Y_U]}\right)
+=
+\beta+\log_2\left(\frac{s_T}{s_U}\right).
+$$
+
+## Interactive experiment
+
+Select a biological donor and vary the assumed
+treatment effect.
+
+```{ojs}
+//| echo: false
+
+donors = [
+  {
+    donor: "N61311",
+    untreated: 20637971,
+    treated: 18809481
+  },
+  {
+    donor: "N052611",
+    untreated: 25348649,
+    treated: 15163415
+  },
+  {
+    donor: "N080611",
+    untreated: 24448408,
+    treated: 30818215
+  },
+  {
+    donor: "N061011",
+    untreated: 19126151,
+    treated: 21164133
+  }
+]
+
+viewof selectedDonor = Inputs.select(
+  donors.map(d => d.donor),
+  {
+    label: "Biological donor",
+    value: "N052611"
+  }
+)
+
+viewof beta = Inputs.range(
+  [-2, 2],
+  {
+    label: "True log2 fold change",
+    step: 0.05,
+    value: 0
+  }
+)
+
+viewof baseline = Inputs.range(
+  [100, 5000],
+  {
+    label: "Baseline gene count",
+    step: 100,
+    value: 1000
+  }
+)
+
+donor = donors.find(
+  d => d.donor === selectedDonor
+)
+
+depthRatio = donor.treated / donor.untreated
+
+trueRatio = Math.pow(2, beta)
+
+rawTreated = baseline * depthRatio * trueRatio
+
+adjustedTreated = baseline * trueRatio
+
+plotData = [
+  {
+    condition: "Untreated",
+    count: baseline
+  },
+  {
+    condition: "Treated raw",
+    count: rawTreated
+  },
+  {
+    condition: "Treated adjusted",
+    count: adjustedTreated
+  }
+]
+
+Plot.plot({
+  height: 350,
+  marginLeft: 75,
+  marginBottom: 55,
+  style: {
+    fontSize: "13px"
+  },
+  x: {
+    label: null,
+    domain: [
+      "Untreated",
+      "Treated raw",
+      "Treated adjusted"
+    ]
+  },
+  y: {
+    label: "Expected gene count",
+    grid: true,
+    domain: [
+      0,
+      Math.max(...plotData.map(d => d.count)) * 1.2
+    ]
+  },
+  color: {
+    domain: [
+      "Untreated",
+      "Treated raw",
+      "Treated adjusted"
+    ],
+    range: [
+      "#164E63",
+      "#D97706",
+      "#0D9488"
+    ]
+  },
+  marks: [
+    Plot.barY(plotData, {
+      x: "condition",
+      y: "count",
+      fill: "condition",
+      inset: 25
+    }),
+    Plot.text(plotData, {
+      x: "condition",
+      y: "count",
+      text: d => Math.round(d.count).toLocaleString(),
+      dy: -10
+    }),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+
+Inputs.table(
+  [
+    {
+      Quantity: "Sequencing depth ratio",
+      Value: depthRatio.toFixed(3)
+    },
+    {
+      Quantity: "True biological log2 fold change",
+      Value: beta.toFixed(3)
+    },
+    {
+      Quantity: "Apparent log2 fold change",
+      Value: Math.log2(rawTreated / baseline).toFixed(3)
+    },
+    {
+      Quantity: "Sequencing-induced bias",
+      Value: Math.log2(depthRatio).toFixed(3)
+    },
+    {
+      Quantity: "Adjusted log2 fold change",
+      Value: Math.log2(adjustedTreated / baseline).toFixed(3)
+    }
+  ],
+  {
+    columns: ["Quantity", "Value"]
+  }
+)
+```
+
+## Interpretation
+
+Set the biological treatment effect to zero.
+
+Differences in sequencing exposure alone can
+produce an apparent increase or decrease in
+gene expression.
+
+Normalisation attempts to remove this nuisance
+component before biological effects are estimated.
+
+## Limitations
+
+This is a deterministic mathematical demonstration,
+not an analysis of observed gene-level treatment
+effects.
+
+Library totals are used as proxies for sequencing
+exposure. Actual RNA sequencing normalisation must
+also account for compositional differences.
+
+Sampling variability, gene-specific dispersion
+and donor heterogeneity are not modelled here.
+
+## Reference
+
+Himes BE et al. (2014). RNA-Seq Transcriptome
+Profiling Identifies CRISPLD2 as a Glucocorticoid
+Responsive Gene that Modulates Cytokine Function
+in Airway Smooth Muscle Cells.
+
+PLOS ONE, 9(6), e99625.
+
+<https://doi.org/10.1371/journal.pone.0099625>
