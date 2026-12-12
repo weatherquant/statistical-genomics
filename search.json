@@ -2,170 +2,30 @@
   {
     "objectID": "papers/01-genomic-reproducibility/index.html",
     "href": "papers/01-genomic-reproducibility/index.html",
-    "title": "Beyond Statistical Significance",
+    "title": "Genomic Inference and Statistical Robustness",
     "section": "",
-    "text": "Status: Research protocol in development."
+    "text": "This investigation examines the sensitivity of high-dimensional genomic inference to alternative statistical measurement assumptions.\nThe analysis combines mathematical derivation, negative binomial regression, empirical sensitivity analysis and interactive scientific visualisation.\nRead the complete interactive investigation"
   },
   {
-    "objectID": "papers/01-genomic-reproducibility/index.html#research-objective",
-    "href": "papers/01-genomic-reproducibility/index.html#research-objective",
-    "title": "Beyond Statistical Significance",
-    "section": "Research objective",
-    "text": "Research objective\nTo investigate whether predictive statistical methods can improve the assessment of genomic reproducibility relative to conventional significance-based approaches."
-  },
-  {
-    "objectID": "papers/01-genomic-reproducibility/index.html#proposed-methodology",
-    "href": "papers/01-genomic-reproducibility/index.html#proposed-methodology",
-    "title": "Beyond Statistical Significance",
-    "section": "Proposed methodology",
-    "text": "Proposed methodology\n\nDifferential expression analysis\nEmpirical Bayes shrinkage\nHierarchical Bayesian inference\nBetween-study heterogeneity\nIndependent external validation\nPredictive probability calibration"
-  },
-  {
-    "objectID": "papers/01-genomic-reproducibility/index.html#results",
-    "href": "papers/01-genomic-reproducibility/index.html#results",
-    "title": "Beyond Statistical Significance",
-    "section": "Results",
-    "text": "Results\nEmpirical investigations have not yet commenced."
-  },
-  {
-    "objectID": "visualisation-lab/inference/sequencing-depth.html",
-    "href": "visualisation-lab/inference/sequencing-depth.html",
-    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "objectID": "papers/01-genomic-reproducibility/index.html#research-investigation",
+    "href": "papers/01-genomic-reproducibility/index.html#research-investigation",
+    "title": "Genomic Inference and Statistical Robustness",
     "section": "",
-    "text": "How much of an observed change in gene expression can be attributed to differences in sequencing depth rather than a genuine biological response?\nThis investigation uses library sizes from the human airway smooth muscle RNA sequencing study of Himes et al. (2014), GEO accession GSE52778.\nGene-level counts in this demonstration are hypothetical."
+    "text": "This investigation examines the sensitivity of high-dimensional genomic inference to alternative statistical measurement assumptions.\nThe analysis combines mathematical derivation, negative binomial regression, empirical sensitivity analysis and interactive scientific visualisation.\nRead the complete interactive investigation"
   },
   {
-    "objectID": "visualisation-lab/inference/sequencing-depth.html#statistical-question",
-    "href": "visualisation-lab/inference/sequencing-depth.html#statistical-question",
-    "title": "Sequencing Depth and Apparent Treatment Effects",
-    "section": "",
-    "text": "How much of an observed change in gene expression can be attributed to differences in sequencing depth rather than a genuine biological response?\nThis investigation uses library sizes from the human airway smooth muscle RNA sequencing study of Himes et al. (2014), GEO accession GSE52778.\nGene-level counts in this demonstration are hypothetical."
+    "objectID": "papers/01-genomic-reproducibility/index.html#research-areas",
+    "href": "papers/01-genomic-reproducibility/index.html#research-areas",
+    "title": "Genomic Inference and Statistical Robustness",
+    "section": "Research areas",
+    "text": "Research areas\n\nRNA sequencing normalisation\nHigh-dimensional statistical inference\nRegression offset perturbations\nStability of estimated treatment effects\nMultiple hypothesis testing\nScientific reproducibility"
   },
   {
-    "objectID": "visualisation-lab/inference/sequencing-depth.html#mathematical-framework",
-    "href": "visualisation-lab/inference/sequencing-depth.html#mathematical-framework",
-    "title": "Sequencing Depth and Apparent Treatment Effects",
-    "section": "Mathematical framework",
-    "text": "Mathematical framework\nLet the expected untreated and treated counts be\n\\[\nE[Y_U] = s_U q\n\\]\n\\[\nE[Y_T] = s_T q 2^\\beta\n\\]\nwhere \\(q\\) represents baseline expression, \\(s\\) represents sequencing exposure, and \\(\\beta\\) is the biological log-fold change.\nConsequently,\n\\[\n\\log_2\\left(\\frac{E[Y_T]}{E[Y_U]}\\right)\n=\n\\beta+\\log_2\\left(\\frac{s_T}{s_U}\\right).\n\\]"
-  },
-  {
-    "objectID": "visualisation-lab/inference/sequencing-depth.html#interactive-experiment",
-    "href": "visualisation-lab/inference/sequencing-depth.html#interactive-experiment",
-    "title": "Sequencing Depth and Apparent Treatment Effects",
-    "section": "Interactive experiment",
-    "text": "Interactive experiment\nSelect a biological donor and vary the assumed treatment effect.\n\n\nCode\ndonors = [\n  {\n    donor: \"N61311\",\n    untreated: 20637971,\n    treated: 18809481\n  },\n  {\n    donor: \"N052611\",\n    untreated: 25348649,\n    treated: 15163415\n  },\n  {\n    donor: \"N080611\",\n    untreated: 24448408,\n    treated: 30818215\n  },\n  {\n    donor: \"N061011\",\n    untreated: 19126151,\n    treated: 21164133\n  }\n]\n\nviewof selectedDonor = Inputs.select(\n  donors.map(d =&gt; d.donor),\n  {\n    label: \"Biological donor\",\n    value: \"N052611\"\n  }\n)\n\nviewof beta = Inputs.range(\n  [-2, 2],\n  {\n    label: \"True log2 fold change\",\n    step: 0.05,\n    value: 0\n  }\n)\n\nviewof baseline = Inputs.range(\n  [100, 5000],\n  {\n    label: \"Baseline gene count\",\n    step: 100,\n    value: 1000\n  }\n)\n\ndonor = donors.find(\n  d =&gt; d.donor === selectedDonor\n)\n\ndepthRatio = donor.treated / donor.untreated\n\ntrueRatio = Math.pow(2, beta)\n\nrawTreated = baseline * depthRatio * trueRatio\n\nadjustedTreated = baseline * trueRatio\n\nplotData = [\n  {\n    condition: \"Untreated\",\n    count: baseline\n  },\n  {\n    condition: \"Treated raw\",\n    count: rawTreated\n  },\n  {\n    condition: \"Treated adjusted\",\n    count: adjustedTreated\n  }\n]\n\nPlot.plot({\n  height: 350,\n  marginLeft: 75,\n  marginBottom: 55,\n  style: {\n    fontSize: \"13px\"\n  },\n  x: {\n    label: null,\n    domain: [\n      \"Untreated\",\n      \"Treated raw\",\n      \"Treated adjusted\"\n    ]\n  },\n  y: {\n    label: \"Expected gene count\",\n    grid: true,\n    domain: [\n      0,\n      Math.max(...plotData.map(d =&gt; d.count)) * 1.2\n    ]\n  },\n  color: {\n    domain: [\n      \"Untreated\",\n      \"Treated raw\",\n      \"Treated adjusted\"\n    ],\n    range: [\n      \"#164E63\",\n      \"#D97706\",\n      \"#0D9488\"\n    ]\n  },\n  marks: [\n    Plot.barY(plotData, {\n      x: \"condition\",\n      y: \"count\",\n      fill: \"condition\",\n      inset: 25\n    }),\n    Plot.text(plotData, {\n      x: \"condition\",\n      y: \"count\",\n      text: d =&gt; Math.round(d.count).toLocaleString(),\n      dy: -10\n    }),\n    Plot.ruleY([0])\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nInputs.table(\n  [\n    {\n      Quantity: \"Sequencing depth ratio\",\n      Value: depthRatio.toFixed(3)\n    },\n    {\n      Quantity: \"True biological log2 fold change\",\n      Value: beta.toFixed(3)\n    },\n    {\n      Quantity: \"Apparent log2 fold change\",\n      Value: Math.log2(rawTreated / baseline).toFixed(3)\n    },\n    {\n      Quantity: \"Sequencing-induced bias\",\n      Value: Math.log2(depthRatio).toFixed(3)\n    },\n    {\n      Quantity: \"Adjusted log2 fold change\",\n      Value: Math.log2(adjustedTreated / baseline).toFixed(3)\n    }\n  ],\n  {\n    columns: [\"Quantity\", \"Value\"]\n  }\n)"
-  },
-  {
-    "objectID": "visualisation-lab/inference/sequencing-depth.html#interpretation",
-    "href": "visualisation-lab/inference/sequencing-depth.html#interpretation",
-    "title": "Sequencing Depth and Apparent Treatment Effects",
-    "section": "Interpretation",
-    "text": "Interpretation\nSet the biological treatment effect to zero.\nDifferences in sequencing exposure alone can produce an apparent increase or decrease in gene expression.\nNormalisation attempts to remove this nuisance component before biological effects are estimated."
-  },
-  {
-    "objectID": "visualisation-lab/inference/sequencing-depth.html#limitations",
-    "href": "visualisation-lab/inference/sequencing-depth.html#limitations",
-    "title": "Sequencing Depth and Apparent Treatment Effects",
-    "section": "Limitations",
-    "text": "Limitations\nThis is a deterministic mathematical demonstration, not an analysis of observed gene-level treatment effects.\nLibrary totals are used as proxies for sequencing exposure. Actual RNA sequencing normalisation must also account for compositional differences.\nSampling variability, gene-specific dispersion and donor heterogeneity are not modelled here."
-  },
-  {
-    "objectID": "visualisation-lab/inference/sequencing-depth.html#reference",
-    "href": "visualisation-lab/inference/sequencing-depth.html#reference",
-    "title": "Sequencing Depth and Apparent Treatment Effects",
-    "section": "Reference",
-    "text": "Reference\nHimes BE et al. (2014). RNA-Seq Transcriptome Profiling Identifies CRISPLD2 as a Glucocorticoid Responsive Gene that Modulates Cytokine Function in Airway Smooth Muscle Cells.\nPLOS ONE, 9(6), e99625.\nhttps://doi.org/10.1371/journal.pone.0099625"
-  },
-  {
-    "objectID": "laboratory.html",
-    "href": "laboratory.html",
-    "title": "Computational Laboratory",
-    "section": "",
-    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
-  },
-  {
-    "objectID": "laboratory.html#statistical-experiments",
-    "href": "laboratory.html#statistical-experiments",
-    "title": "Computational Laboratory",
-    "section": "",
-    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
-  },
-  {
-    "objectID": "research.html",
-    "href": "research.html",
-    "title": "Research Programme",
-    "section": "",
-    "text": "Beyond Statistical Significance\nInvestigating the predictive reliability of differential gene expression across independent studies."
-  },
-  {
-    "objectID": "research.html#genomic-reproducibility",
-    "href": "research.html#genomic-reproducibility",
-    "title": "Research Programme",
-    "section": "",
-    "text": "Beyond Statistical Significance\nInvestigating the predictive reliability of differential gene expression across independent studies."
-  },
-  {
-    "objectID": "research.html#future-research",
-    "href": "research.html#future-research",
-    "title": "Research Programme",
-    "section": "Future research",
-    "text": "Future research\n\nHigh-dimensional statistical inference\nHierarchical Bayesian modelling\nGenomic heterogeneity\nSurvival and longitudinal analysis\nCausal inference in biological systems"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Statistical Genomics & Biostatistics",
-    "section": "",
-    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
-  },
-  {
-    "objectID": "index.html#statistical-inference-in-complex-biological-systems",
-    "href": "index.html#statistical-inference-in-complex-biological-systems",
-    "title": "Statistical Genomics & Biostatistics",
-    "section": "",
-    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
-  },
-  {
-    "objectID": "index.html#research-programme",
-    "href": "index.html#research-programme",
-    "title": "Statistical Genomics & Biostatistics",
-    "section": "Research programme",
-    "text": "Research programme\n\nAcademic research\nStatistical Visualisation Atlas\nStatistical methods\nComputational laboratory"
-  },
-  {
-    "objectID": "methods.html",
-    "href": "methods.html",
-    "title": "Statistical Methods",
-    "section": "",
-    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
-  },
-  {
-    "objectID": "methods.html#mathematical-foundations",
-    "href": "methods.html#mathematical-foundations",
-    "title": "Statistical Methods",
-    "section": "",
-    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
-  },
-  {
-    "objectID": "visualisation-lab/index.html",
-    "href": "visualisation-lab/index.html",
-    "title": "Statistical Visualisation Atlas",
-    "section": "",
-    "text": "A visual investigation of statistical principles, designed for general, professional and academic audiences."
-  },
-  {
-    "objectID": "visualisation-lab/index.html#statistical-inference",
-    "href": "visualisation-lab/index.html#statistical-inference",
-    "title": "Statistical Visualisation Atlas",
-    "section": "Statistical inference",
-    "text": "Statistical inference\n\nThe anatomy of the winner’s curse"
-  },
-  {
-    "objectID": "visualisation-lab/index.html#forthcoming-investigations",
-    "href": "visualisation-lab/index.html#forthcoming-investigations",
-    "title": "Statistical Visualisation Atlas",
-    "section": "Forthcoming investigations",
-    "text": "Forthcoming investigations\n\nThe anatomy of a false discovery\nStatistical significance and reproducibility\nBayesian learning\nConfounding and causal inference\nConfidence and prediction intervals"
+    "objectID": "papers/01-genomic-reproducibility/index.html#research-status",
+    "href": "papers/01-genomic-reproducibility/index.html#research-status",
+    "title": "Genomic Inference and Statistical Robustness",
+    "section": "Research status",
+    "text": "Research status\nThe initial empirical and mathematical investigation is available online.\nFurther independent validation and methodological extensions may form the basis of subsequent research."
   },
   {
     "objectID": "visualisation-lab/inference/winners-curse.html",
@@ -222,5 +82,243 @@
     "title": "The Anatomy of the Winner’s Curse",
     "section": "Research extensions",
     "text": "Research extensions\nSubsequent investigations will consider:\n\nMultiple hypothesis testing.\nCorrelated genomic measurements.\nHeterogeneous effect sizes.\nEmpirical Bayes shrinkage.\nIndependent replication.\nPredictive probability calibration."
+  },
+  {
+    "objectID": "visualisation-lab/index.html",
+    "href": "visualisation-lab/index.html",
+    "title": "Statistical Visualisation Atlas",
+    "section": "",
+    "text": "A visual investigation of statistical principles, designed for general, professional and academic audiences."
+  },
+  {
+    "objectID": "visualisation-lab/index.html#statistical-inference",
+    "href": "visualisation-lab/index.html#statistical-inference",
+    "title": "Statistical Visualisation Atlas",
+    "section": "Statistical inference",
+    "text": "Statistical inference\n\nThe anatomy of the winner’s curse"
+  },
+  {
+    "objectID": "visualisation-lab/index.html#forthcoming-investigations",
+    "href": "visualisation-lab/index.html#forthcoming-investigations",
+    "title": "Statistical Visualisation Atlas",
+    "section": "Forthcoming investigations",
+    "text": "Forthcoming investigations\n\nThe anatomy of a false discovery\nStatistical significance and reproducibility\nBayesian learning\nConfounding and causal inference\nConfidence and prediction intervals"
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Statistical Methods",
+    "section": "",
+    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
+  },
+  {
+    "objectID": "methods.html#mathematical-foundations",
+    "href": "methods.html#mathematical-foundations",
+    "title": "Statistical Methods",
+    "section": "",
+    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Statistical Genomics & Biostatistics",
+    "section": "",
+    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
+  },
+  {
+    "objectID": "index.html#statistical-inference-in-complex-biological-systems",
+    "href": "index.html#statistical-inference-in-complex-biological-systems",
+    "title": "Statistical Genomics & Biostatistics",
+    "section": "",
+    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
+  },
+  {
+    "objectID": "index.html#research-programme",
+    "href": "index.html#research-programme",
+    "title": "Statistical Genomics & Biostatistics",
+    "section": "Research programme",
+    "text": "Research programme\n\nAcademic research\nStatistical Visualisation Atlas\nStatistical methods\nComputational laboratory"
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research Investigations",
+    "section": "",
+    "text": "This research programme explores statistical problems arising in biological science, scientific discovery and quantitative analysis.\nEach investigation combines mathematical formulation, reproducible statistical computation and interactive visualisation to examine the mechanisms underlying scientific and statistical inference."
+  },
+  {
+    "objectID": "research.html#published-investigations",
+    "href": "research.html#published-investigations",
+    "title": "Research Investigations",
+    "section": "Published investigations",
+    "text": "Published investigations\n\n01 — The Sensitivity of Genomic Discoveries to Statistical Assumptions\nHigh-dimensional inference · Genomics · Mathematical sensitivity analysis\nAn empirical and mathematical investigation of how alternative normalisation assumptions influence the interpretation of RNA sequencing experiments.\nUsing 16,139 genomic features from a paired glucocorticoid treatment experiment, the analysis examines the propagation of statistical perturbations through negative binomial regression models and the resulting stability of scientific discoveries.\nThe investigation demonstrates that approximately 35% of genes identified as significant under at least one normalisation method are not significant under every method.\nExplore the research investigation"
+  },
+  {
+    "objectID": "research.html#research-in-development",
+    "href": "research.html#research-in-development",
+    "title": "Research Investigations",
+    "section": "Research in development",
+    "text": "Research in development\n\n02 — The Winner’s Curse and Scientific Replication\nConditional distributions · Selection bias · Bayesian inference\nA mathematical investigation of why statistically significant discoveries can exaggerate underlying effects and how statistical inference can improve the prediction of scientific replication.\n\n\nFuture research directions\n\nStatistical learning and predictive calibration\nHierarchical Bayesian inference\nCausal inference and treatment effectiveness\nSurvival and longitudinal analysis\nExtreme value theory\nHigh-dimensional statistical inference"
+  },
+  {
+    "objectID": "research.html#statistical-visualisation",
+    "href": "research.html#statistical-visualisation",
+    "title": "Research Investigations",
+    "section": "Statistical visualisation",
+    "text": "Statistical visualisation\nThe Visualisation Atlas provides complementary interactive demonstrations of fundamental and advanced statistical concepts."
+  },
+  {
+    "objectID": "laboratory.html",
+    "href": "laboratory.html",
+    "title": "Computational Laboratory",
+    "section": "",
+    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
+  },
+  {
+    "objectID": "laboratory.html#statistical-experiments",
+    "href": "laboratory.html#statistical-experiments",
+    "title": "Computational Laboratory",
+    "section": "",
+    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html",
+    "href": "visualisation-lab/inference/sequencing-depth.html",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "",
+    "text": "How much of an observed change in gene expression can be attributed to differences in sequencing depth rather than a genuine biological response?\nThis investigation uses library sizes from the human airway smooth muscle RNA sequencing study of Himes et al. (2014), GEO accession GSE52778.\nGene-level counts in this demonstration are hypothetical."
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#statistical-question",
+    "href": "visualisation-lab/inference/sequencing-depth.html#statistical-question",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "",
+    "text": "How much of an observed change in gene expression can be attributed to differences in sequencing depth rather than a genuine biological response?\nThis investigation uses library sizes from the human airway smooth muscle RNA sequencing study of Himes et al. (2014), GEO accession GSE52778.\nGene-level counts in this demonstration are hypothetical."
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#mathematical-framework",
+    "href": "visualisation-lab/inference/sequencing-depth.html#mathematical-framework",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Mathematical framework",
+    "text": "Mathematical framework\nLet the expected untreated and treated counts be\n\\[\nE[Y_U] = s_U q\n\\]\n\\[\nE[Y_T] = s_T q 2^\\beta\n\\]\nwhere \\(q\\) represents baseline expression, \\(s\\) represents sequencing exposure, and \\(\\beta\\) is the biological log-fold change.\nConsequently,\n\\[\n\\log_2\\left(\\frac{E[Y_T]}{E[Y_U]}\\right)\n=\n\\beta+\\log_2\\left(\\frac{s_T}{s_U}\\right).\n\\]"
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#interactive-experiment",
+    "href": "visualisation-lab/inference/sequencing-depth.html#interactive-experiment",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Interactive experiment",
+    "text": "Interactive experiment\nSelect a biological donor and vary the assumed treatment effect.\n\n\nCode\ndonors = [\n  {\n    donor: \"N61311\",\n    untreated: 20637971,\n    treated: 18809481\n  },\n  {\n    donor: \"N052611\",\n    untreated: 25348649,\n    treated: 15163415\n  },\n  {\n    donor: \"N080611\",\n    untreated: 24448408,\n    treated: 30818215\n  },\n  {\n    donor: \"N061011\",\n    untreated: 19126151,\n    treated: 21164133\n  }\n]\n\nviewof selectedDonor = Inputs.select(\n  donors.map(d =&gt; d.donor),\n  {\n    label: \"Biological donor\",\n    value: \"N052611\"\n  }\n)\n\nviewof beta = Inputs.range(\n  [-2, 2],\n  {\n    label: \"True log2 fold change\",\n    step: 0.05,\n    value: 0\n  }\n)\n\nviewof baseline = Inputs.range(\n  [100, 5000],\n  {\n    label: \"Baseline gene count\",\n    step: 100,\n    value: 1000\n  }\n)\n\ndonor = donors.find(\n  d =&gt; d.donor === selectedDonor\n)\n\ndepthRatio = donor.treated / donor.untreated\n\ntrueRatio = Math.pow(2, beta)\n\nrawTreated = baseline * depthRatio * trueRatio\n\nadjustedTreated = baseline * trueRatio\n\nplotData = [\n  {\n    condition: \"Untreated\",\n    count: baseline\n  },\n  {\n    condition: \"Treated raw\",\n    count: rawTreated\n  },\n  {\n    condition: \"Treated adjusted\",\n    count: adjustedTreated\n  }\n]\n\nPlot.plot({\n  height: 350,\n  marginLeft: 75,\n  marginBottom: 55,\n  style: {\n    fontSize: \"13px\"\n  },\n  x: {\n    label: null,\n    domain: [\n      \"Untreated\",\n      \"Treated raw\",\n      \"Treated adjusted\"\n    ]\n  },\n  y: {\n    label: \"Expected gene count\",\n    grid: true,\n    domain: [\n      0,\n      Math.max(...plotData.map(d =&gt; d.count)) * 1.2\n    ]\n  },\n  color: {\n    domain: [\n      \"Untreated\",\n      \"Treated raw\",\n      \"Treated adjusted\"\n    ],\n    range: [\n      \"#164E63\",\n      \"#D97706\",\n      \"#0D9488\"\n    ]\n  },\n  marks: [\n    Plot.barY(plotData, {\n      x: \"condition\",\n      y: \"count\",\n      fill: \"condition\",\n      inset: 25\n    }),\n    Plot.text(plotData, {\n      x: \"condition\",\n      y: \"count\",\n      text: d =&gt; Math.round(d.count).toLocaleString(),\n      dy: -10\n    }),\n    Plot.ruleY([0])\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nInputs.table(\n  [\n    {\n      Quantity: \"Sequencing depth ratio\",\n      Value: depthRatio.toFixed(3)\n    },\n    {\n      Quantity: \"True biological log2 fold change\",\n      Value: beta.toFixed(3)\n    },\n    {\n      Quantity: \"Apparent log2 fold change\",\n      Value: Math.log2(rawTreated / baseline).toFixed(3)\n    },\n    {\n      Quantity: \"Sequencing-induced bias\",\n      Value: Math.log2(depthRatio).toFixed(3)\n    },\n    {\n      Quantity: \"Adjusted log2 fold change\",\n      Value: Math.log2(adjustedTreated / baseline).toFixed(3)\n    }\n  ],\n  {\n    columns: [\"Quantity\", \"Value\"]\n  }\n)"
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#interpretation",
+    "href": "visualisation-lab/inference/sequencing-depth.html#interpretation",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Interpretation",
+    "text": "Interpretation\nSet the biological treatment effect to zero.\nDifferences in sequencing exposure alone can produce an apparent increase or decrease in gene expression.\nNormalisation attempts to remove this nuisance component before biological effects are estimated."
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#limitations",
+    "href": "visualisation-lab/inference/sequencing-depth.html#limitations",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Limitations",
+    "text": "Limitations\nThis is a deterministic mathematical demonstration, not an analysis of observed gene-level treatment effects.\nLibrary totals are used as proxies for sequencing exposure. Actual RNA sequencing normalisation must also account for compositional differences.\nSampling variability, gene-specific dispersion and donor heterogeneity are not modelled here."
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#reference",
+    "href": "visualisation-lab/inference/sequencing-depth.html#reference",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Reference",
+    "text": "Reference\nHimes BE et al. (2014). RNA-Seq Transcriptome Profiling Identifies CRISPLD2 as a Glucocorticoid Responsive Gene that Modulates Cytokine Function in Airway Smooth Muscle Cells.\nPLOS ONE, 9(6), e99625.\nhttps://doi.org/10.1371/journal.pone.0099625"
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "",
+    "text": "Scientific discoveries depend not only on the observations collected during an experiment, but also on the statistical assumptions used to interpret them.\nThis investigation examines how alternative statistical normalisation methods influence the estimation and interpretation of gene expression responses.\nUsing actual RNA sequencing observations, we combine mathematical analysis, high-dimensional statistical modelling and interactive visualisation to investigate three questions:\n\nCan different statistical assumptions change the scientific conclusions drawn from the same experiment?\nWhy can relatively small statistical adjustments affect thousands of estimated biological responses?\nCan these consequences be predicted mathematically without repeatedly fitting statistical models?\n\nThe investigation reveals a close relationship between normalisation, regression model structure and the distribution of estimated treatment effects."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#research-overview",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#research-overview",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "",
+    "text": "Scientific discoveries depend not only on the observations collected during an experiment, but also on the statistical assumptions used to interpret them.\nThis investigation examines how alternative statistical normalisation methods influence the estimation and interpretation of gene expression responses.\nUsing actual RNA sequencing observations, we combine mathematical analysis, high-dimensional statistical modelling and interactive visualisation to investigate three questions:\n\nCan different statistical assumptions change the scientific conclusions drawn from the same experiment?\nWhy can relatively small statistical adjustments affect thousands of estimated biological responses?\nCan these consequences be predicted mathematically without repeatedly fitting statistical models?\n\nThe investigation reveals a close relationship between normalisation, regression model structure and the distribution of estimated treatment effects."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#biological-motivation",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#biological-motivation",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Biological motivation",
+    "text": "Biological motivation\nAsthma is a heterogeneous inflammatory disease involving airway inflammation, variable airflow obstruction and altered airway responsiveness.\nGlucocorticoids are widely used in asthma management. Understanding how these drugs influence gene expression can help researchers investigate the molecular mechanisms underlying their therapeutic effects.\nIn 2014, Himes et al. investigated the transcriptional response of human airway smooth muscle cells to pharmacological treatment using RNA sequencing.\nTheir research identified CRISPLD2 as a glucocorticoid- responsive gene and investigated its potential role in the modulation of cytokine function.\nWe revisit a curated subset of these experimental observations, comprising paired untreated and dexamethasone-treated samples from four biological donors.\nOur objective is statistical rather than clinical. We use this biological experiment to investigate the robustness of scientific inference to alternative measurement assumptions."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#principal-findings",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#principal-findings",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Principal findings",
+    "text": "Principal findings\nThe analysis identifies substantial sensitivity to normalisation despite almost identical rankings of estimated gene expression responses.\nAmong genes identified as statistically significant by at least one method, approximately 35% are not significant under every method.\nFurthermore, an approximately constant mathematical displacement explains almost all observed changes in estimated effect direction across the alternative normalisation models.\nThe interactive investigations below allow readers to explore these findings using the actual fitted statistical results.\n\n\nCode\ngenes = FileAttachment(\n  \"data/asthma-gene-effects.csv\"\n).csv({typed: true})\n\nannotations = FileAttachment(\n  \"data/asthma-gene-annotation.csv\"\n).csv()\n\nexamples = FileAttachment(\n  \"data/asthma-guided-examples.csv\"\n).csv({typed: true})\n\nprofiles = FileAttachment(\n  \"data/asthma-gene-profiles.csv\"\n).csv({typed: true})\n\ncurve = FileAttachment(\n  \"data/asthma-displacement-curve.csv\"\n).csv({typed: true})\n\nmethods = [\n  \"Total count\",\n  \"Upper quartile\",\n  \"Median of ratios\",\n  \"TMM\"\n]\n\ncolours = ({\n  primary: \"#164E63\",\n  positive: \"#0D9488\",\n  negative: \"#933B52\",\n  sensitivity: \"#D97706\",\n  neutral: \"#64748B\",\n  uncertainty: \"#DCE8EF\"\n})\n\nmethodDescriptions = ({\n  \"Total count\":\n    \"Adjusts for the total number of sequencing reads in each sample. This method can be sensitive to changes in the composition of expressed genes.\",\n\n  \"Upper quartile\":\n    \"Uses the 75th percentile of the count distribution after excluding features that are zero in every sample. This reduces the influence of exceptionally abundant genes.\",\n\n  \"Median of ratios\":\n    \"Compares each sample with a constructed reference expression profile and uses the median of gene-level ratios to estimate relative exposure.\",\n\n  \"TMM\":\n    \"Uses a trimmed and weighted comparison of gene expression between samples, reducing the influence of extreme expression differences.\"\n})\n\nfmt = x =&gt; x.toLocaleString(\"en-AU\")\n\npct = x =&gt; (100 * x).toFixed(1) + \"%\"\n\nexpressionChange = x =&gt; 100 * (2 ** x - 1)\n\nsigned = x =&gt; (x &gt; 0 ? \"+\" : \"\") + x.toFixed(1)\n\nmetric = (label, value, detail = \"\") =&gt; html`\n  &lt;div class=\"research-metric\"&gt;\n    &lt;div class=\"research-metric-label\"&gt;${label}&lt;/div&gt;\n    &lt;div class=\"research-metric-value\"&gt;${value}&lt;/div&gt;\n    &lt;div class=\"research-metric-detail\"&gt;${detail}&lt;/div&gt;\n  &lt;/div&gt;\n`\n\ninterpretation = (heading, content) =&gt; html`\n  &lt;div class=\"research-interpretation\"&gt;\n    &lt;strong&gt;${heading}&lt;/strong&gt;\n    &lt;p&gt;${content}&lt;/p&gt;\n  &lt;/div&gt;\n`\n\ngeneCount = profiles.length\n\nrobustCount = profiles.filter(\n  d =&gt; d.SignificantMethods === 4\n).length\n\nsensitiveCount = profiles.filter(\n  d =&gt; d.SignificantMethods &gt; 0 &&\n       d.SignificantMethods &lt; 4\n).length\n\nanyDiscoveryCount = robustCount + sensitiveCount\n\ndirectionSensitiveCount = profiles.filter(\n  d =&gt; d.PositiveMethods &gt; 0 &&\n       d.NegativeMethods &gt; 0\n).length\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`\n&lt;div class=\"research-metrics\"&gt;\n  ${metric(\"Genomic features\", fmt(geneCount))}\n  ${metric(\"Normalisation methods\", \"4\")}\n  ${metric(\"Biological donors\", \"4\")}\n  ${metric(\n    \"Method-sensitive discoveries\",\n    pct(sensitiveCount / anyDiscoveryCount),\n    \"Among genes significant under at least one method\"\n  )}\n&lt;/div&gt;\n`\n\n\n\n\n\n\n\nMore than one-third of the genes identified as statistically significant by at least one normalisation method are not significant under every method.\nThe following experiments investigate why this happens and what it means for scientific interpretation."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#mathematical-foundations",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#mathematical-foundations",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Mathematical foundations",
+    "text": "Mathematical foundations\n\nThe statistical measurement problem\nRNA sequencing measures relative rather than directly observable absolute gene abundance.\nLet \\(A_{gi}\\) denote the absolute abundance of gene \\(g\\) in sample \\(i\\).\nUnder an idealised sequencing model, its relative abundance is\n\\[\np_{gi} =\n\\frac{A_{gi}}{\\sum_{h=1}^{G} A_{hi}}.\n\\]\nConditional on sequencing \\(N_i\\) reads, the expected gene count is\n\\[\n\\mathbb{E}[Y_{gi}\\mid N_i] = N_i p_{gi}.\n\\]\nAn important identification problem follows immediately.\nIf all genes increase their absolute abundance by the same factor \\(c&gt;0\\), then\n\\[\n\\frac{cA_{gi}}{\\sum_h cA_{hi}}\n=\n\\frac{A_{gi}}{\\sum_h A_{hi}}.\n\\]\nThe relative abundances remain unchanged.\nConsequently, conventional RNA sequencing cannot identify a uniform change in absolute cellular RNA abundance from relative counts alone.\nNormalisation therefore requires assumptions about the underlying biological expression distribution.\n\n\nInteractive demonstration of relative measurement\nSuppose four genes have different absolute expression levels. Increase or decrease the expression of every gene by the same proportion.\nObserve whether the relative expression profile changes.\n\n\nCode\nviewof globalMultiplier = Inputs.range(\n  [0.5, 4],\n  {\n    label: \"Global expression multiplier\",\n    value: 1,\n    step: 0.1\n  }\n)\n\nillustrativeGenes = [\n  {Gene: \"Gene A\", Baseline: 100},\n  {Gene: \"Gene B\", Baseline: 200},\n  {Gene: \"Gene C\", Baseline: 300},\n  {Gene: \"Gene D\", Baseline: 400}\n]\n\nillustrativeExpression = illustrativeGenes.map(\n  d =&gt; ({\n    ...d,\n    Absolute: d.Baseline * globalMultiplier,\n    Relative: d.Baseline / 1000\n  })\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`\n&lt;div class=\"research-metrics\"&gt;\n  ${metric(\n    \"Total absolute expression\",\n    fmt(Math.round(1000 * globalMultiplier))\n  )}\n  ${metric(\n    \"Change in relative proportions\",\n    \"0%\"\n  )}\n&lt;/div&gt;\n`\n\n\n\n\n\n\n\n\n\nCode\nPlot.plot({\n  width: 760,\n  height: 300,\n  marginTop: 35,\n  marginBottom: 45,\n  marginLeft: 85,\n  marginRight: 25,\n  style: {fontSize: \"13px\"},\n  x: {\n    label: null\n  },\n  y: {\n    label: \"Absolute abundance\",\n    labelAnchor: \"center\",\n    domain: [0, 1800],\n    grid: true\n  },\n  color: {\n    domain: illustrativeGenes.map(d =&gt; d.Gene),\n    range: [\n      colours.primary,\n      colours.positive,\n      colours.sensitivity,\n      colours.negative\n    ]\n  },\n  marks: [\n    Plot.barY(illustrativeExpression, {\n      x: \"Gene\",\n      y: \"Absolute\",\n      fill: \"Gene\",\n      insetLeft: 18,\n      insetRight: 18\n    }),\n    Plot.text(illustrativeExpression, {\n      x: \"Gene\",\n      y: \"Absolute\",\n      text: d =&gt; Math.round(d.Absolute),\n      dy: -10\n    }),\n    Plot.ruleY([0])\n  ]\n})\n\n\n\n\n\n\n\n\n\nCode\nPlot.plot({\n  width: 760,\n  height: 300,\n  marginTop: 35,\n  marginBottom: 45,\n  marginLeft: 85,\n  marginRight: 25,\n  style: {fontSize: \"13px\"},\n  x: {\n    label: null\n  },\n  y: {\n    label: \"Relative abundance (%)\",\n    labelAnchor: \"center\",\n    domain: [0, 0.5],\n    ticks: 5,\n    tickFormat: d =&gt; Math.round(d * 100) + \"%\",\n    grid: true\n  },\n  color: {\n    domain: illustrativeGenes.map(d =&gt; d.Gene),\n    range: [\n      colours.primary,\n      colours.positive,\n      colours.sensitivity,\n      colours.negative\n    ]\n  },\n  marks: [\n    Plot.barY(illustrativeExpression, {\n      x: \"Gene\",\n      y: \"Relative\",\n      fill: \"Gene\",\n      insetLeft: 18,\n      insetRight: 18\n    }),\n    Plot.text(illustrativeExpression, {\n      x: \"Gene\",\n      y: \"Relative\",\n      text: d =&gt; Math.round(d.Relative * 100) + \"%\",\n      dy: -10\n    }),\n    Plot.ruleY([0])\n  ]\n})\n\n\n\n\n\n\n\n\n\nCode\ninterpretation(\n  \"Why normalisation matters\",\n  `Total absolute abundance is now ${fmt(Math.round(1000 * globalMultiplier))} units. However, the relative expression profile remains unchanged. Under this idealised measurement model, sequencing alone cannot identify the global change.`\n)\n\n\n\n\n\n\n\nThis is an illustrative mathematical experiment, not an analysis of observed gene expression data.\n\n\nStatistical modelling of gene expression\nFor each gene \\(g\\) and sample \\(i\\), we assume a negative binomial sampling model:\n\\[\nY_{gi}\\sim\\operatorname{NB}(\\mu_{gi},\\phi_g),\n\\]\nwith\n\\[\n\\mathbb{E}[Y_{gi}]=\\mu_{gi}\n\\]\nand\n\\[\n\\operatorname{Var}(Y_{gi})\n=\n\\mu_{gi}+\\phi_g\\mu_{gi}^{2}.\n\\]\nThe dispersion parameter \\(\\phi_g\\) accommodates variation beyond that represented by a Poisson distribution.\nThe paired experimental design is represented by\n\\[\n\\log\\mu_{gi}\n=\n\\log s_i+\n\\alpha_g+\n\\gamma_{g,d(i)}+\n\\beta_gT_i.\n\\]\nHere:\n\n\\(s_i\\) is the estimated normalisation factor.\n\\(\\alpha_g\\) represents baseline expression.\n\\(\\gamma_{g,d(i)}\\) accounts for donor-specific effects.\n\\(T_i\\) indicates whether the sample received treatment.\n\\(\\beta_g\\) represents the log treatment effect.\n\nDonor effects are parameterised using a reference donor to ensure model identifiability.\nThe estimated treatment effect on the log2 scale is\n\\[\nb_g=\\frac{\\widehat{\\beta}_g}{\\log 2}.\n\\]\nThe corresponding expression ratio is\n\\[\nR_g=2^{b_g},\n\\]\nand the estimated percentage change is\n\\[\nC_g=100(2^{b_g}-1).\n\\]\n\n\nAlternative normalisation estimators\nWe compare four established approaches to estimating relative sample exposure.\n\nTotal count\nLet\n\\[\nL_i=\\sum_g Y_{gi}.\n\\]\nThe normalisation factor is\n\\[\ns_i^{\\mathrm{TC}}\n=\n\\frac{L_i}\n{\\left(\\prod_j L_j\\right)^{1/n}}.\n\\]\n\n\nUpper quartile\nLet \\(Q_i\\) denote the 75th percentile of the sample’s count distribution after excluding features that are zero across all samples.\nThen\n\\[\ns_i^{\\mathrm{UQ}}\n=\n\\frac{Q_i}\n{\\left(\\prod_j Q_j\\right)^{1/n}}.\n\\]\n\n\nMedian of ratios\nDefine the geometric reference expression\n\\[\nR_g^{*}\n=\n\\left(\\prod_iY_{gi}\\right)^{1/n}.\n\\]\nThe initial size factor estimate is\n\\[\n\\widetilde{s}_i\n=\n\\operatorname{median}_{g:R_g^{*}&gt;0}\n\\left(\\frac{Y_{gi}}{R_g^{*}}\\right).\n\\]\nThe factors are subsequently rescaled to geometric mean one.\n\n\nTrimmed mean of M-values\nFor sample \\(i\\) and reference sample \\(r\\), define\n\\[\nM_{gi}\n=\n\\log_2\n\\left(\n\\frac{Y_{gi}/L_i}{Y_{gr}/L_r}\n\\right).\n\\]\nThe TMM adjustment is estimated from a trimmed, precision-weighted mean of these log ratios:\n\\[\n\\log_2 f_i\n=\n\\frac{\n\\sum_{g\\in\\mathcal{T}_i}w_{gi}M_{gi}\n}{\n\\sum_{g\\in\\mathcal{T}_i}w_{gi}\n}.\n\\]\nThe effective library size is \\(L_i f_i\\).\nAll four estimators attempt to account for systematic differences between samples, but they impose different assumptions about the distribution of gene expression.\nThe following interactive experiments investigate the empirical consequences of those assumptions."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#experiment-1-can-the-same-data-produce-different-conclusions",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#experiment-1-can-the-same-data-produce-different-conclusions",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Experiment 1 — Can the same data produce different conclusions?",
+    "text": "Experiment 1 — Can the same data produce different conclusions?\nWhen a gene responds to treatment, its relative expression may increase or decrease.\nResearchers often summarise an experiment by counting the number of genes that exhibit statistically significant increases and decreases.\nBut does this summary depend on how the sequencing observations are normalised?\n\nTry this: select total count normalisation, then compare it with each of the other methods.\nThe biological observations remain unchanged. Only the statistical adjustment changes.\n\n\n\nCode\nviewof method = Inputs.radio(\n  methods,\n  {\n    label: \"Normalisation method\",\n    value: \"Total count\"\n  }\n)\n\n\n\n\n\n\n\n\n\nCode\ninterpretation(\n  \"How this method works\",\n  methodDescriptions[method]\n)\n\n\n\n\n\n\n\n\n\nCode\nmethodDiscoveries = genes.filter(\n  d =&gt; d.Method === method &&\n       d.padj &lt; 0.05\n)\n\nup = methodDiscoveries.filter(\n  d =&gt; d.log2FoldChange &gt; 0\n).length\n\ndown = methodDiscoveries.filter(\n  d =&gt; d.log2FoldChange &lt; 0\n).length\n\ntotal = methodDiscoveries.length\n\nhtml`\n&lt;div class=\"research-metrics\"&gt;\n  ${metric(\"Significant genes\", fmt(total))}\n  ${metric(\n    \"Increased expression\",\n    fmt(up),\n    pct(up / total) + \" of discoveries\"\n  )}\n  ${metric(\n    \"Decreased expression\",\n    fmt(down),\n    pct(down / total) + \" of discoveries\"\n  )}\n&lt;/div&gt;\n`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nPlot.plot({\n  width: 760,\n  height: 240,\n  marginLeft: 155,\n  marginRight: 70,\n  style: {fontSize: \"14px\"},\n  x: {\n    label: \"Number of significant genes\",\n    domain: [0, 3000],\n    grid: true\n  },\n  y: {\n    label: null,\n    domain: [\n      \"Increased expression\",\n      \"Decreased expression\"\n    ]\n  },\n  color: {\n    domain: [\n      \"Increased expression\",\n      \"Decreased expression\"\n    ],\n    range: [\n      colours.positive,\n      colours.negative\n    ]\n  },\n  marks: [\n    Plot.barX(\n      [\n        {\n          Direction: \"Increased expression\",\n          Count: up\n        },\n        {\n          Direction: \"Decreased expression\",\n          Count: down\n        }\n      ],\n      {\n        x: \"Count\",\n        y: \"Direction\",\n        fill: \"Direction\",\n        insetTop: 18,\n        insetBottom: 18,\n        tip: true\n      }\n    ),\n    Plot.text(\n      [\n        {\n          Direction: \"Increased expression\",\n          Count: up\n        },\n        {\n          Direction: \"Decreased expression\",\n          Count: down\n        }\n      ],\n      {\n        x: \"Count\",\n        y: \"Direction\",\n        text: d =&gt; fmt(d.Count),\n        dx: 8,\n        textAnchor: \"start\"\n      }\n    ),\n    Plot.ruleX([0])\n  ]\n})\n\n\n\n\n\n\n\n\n\nCode\ninterpretation(\n  \"What have we learned?\",\n  up &gt; down\n    ? `Under ${method} normalisation, most statistically significant genes exhibit increased relative expression. Select total count normalisation to see how this conclusion reverses.`\n    : `Under ${method} normalisation, most statistically significant genes exhibit decreased relative expression. Each of the other three methods produces the opposite majority direction.`\n)\n\n\n\n\n\n\n\nAll results in this experiment use a fixed BH-adjusted significance threshold of 5%.\nThe result concerns the balance of increased and decreased relative expression among significant genes. It does not establish whether total cellular RNA production increases or decreases."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#experiment-2-are-researchers-discovering-the-same-genes",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#experiment-2-are-researchers-discovering-the-same-genes",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Experiment 2 — Are researchers discovering the same genes?",
+    "text": "Experiment 2 — Are researchers discovering the same genes?\nTwo statistical methods can identify approximately the same number of significant genes while identifying different individual genes.\nThis distinction matters because subsequent biological research may focus on the genes classified as significant.\nWe now investigate how the discovery sets change when we alter the statistical evidence requirement and the minimum estimated magnitude of a biological response.\n\nChoose the statistical assumptions\n\n\nCode\nviewof selectedMethod = Inputs.select(\n  methods,\n  {\n    label: \"Method to investigate\",\n    value: \"Total count\"\n  }\n)\n\nviewof referenceMethod = Inputs.select(\n  methods,\n  {\n    label: \"Comparison method\",\n    value: \"Median of ratios\"\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHow strong must the statistical evidence be?\nA stricter significance threshold requires stronger statistical evidence before a gene is classified as a discovery.\nThe adjusted p-values account for the large number of statistical tests performed using the Benjamini-Hochberg procedure.\n\n\nCode\nviewof alpha = Inputs.radio(\n  [0.01, 0.05, 0.10],\n  {\n    label: \"Adjusted p-value threshold\",\n    value: 0.05,\n    format: x =&gt; ({\n      0.01: \"1% — stricter\",\n      0.05: \"5% — conventional\",\n      0.10: \"10% — more permissive\"\n    })[x]\n  }\n)\n\n\n\n\n\n\n\n\n\nHow large must the estimated response be?\nStatistical significance and biological magnitude are different concepts.\nA small estimated response can be statistically significant, while a large estimated response can remain uncertain.\n\n\nCode\nviewof fold = Inputs.select(\n  [1, 1.1, 1.25, 1.5, 2, 4],\n  {\n    label: \"Minimum estimated response\",\n    value: 1,\n    format: x =&gt; x === 1\n      ? \"Any estimated magnitude\"\n      : \"At least \" + x + \"-fold\"\n  }\n)\n\n\n\n\n\n\n\n\n\nCode\ninterpretation(\n  \"Your selected magnitude requirement\",\n  fold === 1\n    ? \"No minimum magnitude is imposed. Genes are classified using the selected adjusted significance threshold alone.\"\n    : `A gene must exhibit an estimated increase of at least ${(100 * (fold - 1)).toFixed(1)}% or a decrease of at least ${(100 * (1 - 1 / fold)).toFixed(1)}%, as well as meeting the adjusted significance threshold.`\n)\n\n\n\n\n\n\n\n\n\nCompare the resulting discoveries\n\n\nCode\nqualifies = d =&gt;\n  d.padj &lt; alpha &&\n  Math.abs(d.log2FoldChange) &gt;= Math.log2(fold)\n\nselectedDiscoveries = genes.filter(\n  d =&gt; d.Method === selectedMethod &&\n       qualifies(d)\n)\n\ncomparisonDiscoveries = genes.filter(\n  d =&gt; d.Method === referenceMethod &&\n       qualifies(d)\n)\n\nselectedSet = new Set(\n  selectedDiscoveries.map(d =&gt; d.Gene)\n)\n\ncomparisonSet = new Set(\n  comparisonDiscoveries.map(d =&gt; d.Gene)\n)\n\nshared = selectedDiscoveries.filter(\n  d =&gt; comparisonSet.has(d.Gene)\n).length\n\ngained = selectedSet.size - shared\n\nlost = comparisonSet.size - shared\n\nunion = shared + gained + lost\n\nagreement = union &gt; 0\n  ? shared / union\n  : null\n\nhtml`\n&lt;div class=\"research-metrics\"&gt;\n  ${metric(\n    selectedMethod + \" discoveries\",\n    fmt(selectedSet.size)\n  )}\n  ${metric(\n    referenceMethod + \" discoveries\",\n    fmt(comparisonSet.size)\n  )}\n  ${metric(\"Shared discoveries\", fmt(shared))}\n  ${metric(\n    \"Discovery-set agreement\",\n    agreement === null\n      ? \"Undefined\"\n      : pct(agreement),\n    \"Jaccard similarity\"\n  )}\n&lt;/div&gt;\n`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\noverlap = [\n  {\n    Category: \"Comparison method only\",\n    Count: lost\n  },\n  {\n    Category: \"Both methods\",\n    Count: shared\n  },\n  {\n    Category: \"Selected method only\",\n    Count: gained\n  }\n]\n\nPlot.plot({\n  width: 760,\n  height: 290,\n  marginLeft: 175,\n  marginRight: 70,\n  style: {fontSize: \"13px\"},\n  x: {\n    label: \"Number of genes\",\n    grid: true\n  },\n  y: {\n    label: null,\n    domain: overlap.map(d =&gt; d.Category)\n  },\n  color: {\n    domain: overlap.map(d =&gt; d.Category),\n    range: [\n      colours.negative,\n      colours.neutral,\n      colours.positive\n    ]\n  },\n  marks: [\n    Plot.barX(overlap, {\n      x: \"Count\",\n      y: \"Category\",\n      fill: \"Category\",\n      insetTop: 12,\n      insetBottom: 12,\n      tip: true\n    }),\n    Plot.text(overlap, {\n      x: \"Count\",\n      y: \"Category\",\n      text: d =&gt; fmt(d.Count),\n      dx: 8,\n      textAnchor: \"start\"\n    }),\n    Plot.ruleX([0])\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\ninterpretation(\n  \"What have we learned?\",\n  union === 0\n    ? \"Neither method identifies genes satisfying your selected criteria. Relax the significance or magnitude requirement to investigate their agreement.\"\n    : `Of the ${fmt(union)} genes identified by at least one of these methods, ${fmt(shared)} (${pct(agreement)}) are identified by both. Changing the normalisation method changes the classification of ${fmt(gained + lost)} genes under your selected criteria.`\n)\n\n\n\n\n\n\n\n\n\nHow robust are discoveries across all four methods?\nThe preceding comparison examines two methods at a time.\nWe can also investigate how many genes satisfy your selected criteria under all four normalisation methods.\n\n\nCode\nqualifyingCounts = {\n  const counts = new Map()\n  for (const d of genes) {\n    if (qualifies(d)) {\n      counts.set(\n        d.Gene,\n        (counts.get(d.Gene) || 0) + 1\n      )\n    }\n  }\n  return counts\n}\n\nallFour = Array.from(\n  qualifyingCounts.values()\n).filter(n =&gt; n === 4).length\n\nsomeMethods = Array.from(\n  qualifyingCounts.values()\n).filter(n =&gt; n &gt; 0 && n &lt; 4).length\n\nnone = geneCount - allFour - someMethods\n\nrobustnessData = [\n  {\n    Category: \"All four methods\",\n    Count: allFour\n  },\n  {\n    Category: \"Some methods only\",\n    Count: someMethods\n  },\n  {\n    Category: \"No methods\",\n    Count: none\n  }\n]\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nrobustnessSegments = {\n  let cumulative = 0\n\n  return robustnessData.map(d =&gt; {\n    const start = cumulative\n    const proportion = d.Count / geneCount\n\n    cumulative += proportion\n\n    return {\n      ...d,\n      Start: start,\n      End: cumulative,\n      Midpoint: (start + cumulative) / 2,\n      Proportion: proportion\n    }\n  })\n}\n\nPlot.plot({\n  width: 760,\n  height: 165,\n  marginTop: 15,\n  marginBottom: 45,\n  marginLeft: 25,\n  marginRight: 25,\n  style: {fontSize: \"13px\"},\n  x: {\n    label: \"Proportion of tested genes\",\n    labelAnchor: \"center\",\n    domain: [0, 1],\n    ticks: 5,\n    tickFormat: d =&gt; Math.round(d * 100) + \"%\"\n  },\n  y: {\n    axis: null\n  },\n  color: {\n    domain: [\n      \"All four methods\",\n      \"Some methods only\",\n      \"No methods\"\n    ],\n    range: [\n      colours.positive,\n      colours.sensitivity,\n      colours.neutral\n    ],\n    legend: true\n  },\n  marks: [\n    Plot.barX(robustnessSegments, {\n      x1: \"Start\",\n      x2: \"End\",\n      y: () =&gt; \"Genes\",\n      fill: \"Category\",\n      insetTop: 15,\n      insetBottom: 15\n    }),\n    Plot.text(\n      robustnessSegments.filter(\n        d =&gt; d.Proportion &gt;= 0.07\n      ),\n      {\n        x: \"Midpoint\",\n        y: () =&gt; \"Genes\",\n        text: d =&gt;\n          (100 * d.Proportion).toFixed(1) + \"%\",\n        fill: \"white\",\n        fontWeight: \"bold\",\n        fontSize: 13\n      }\n    )\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`\n&lt;div class=\"research-metrics\"&gt;\n  ${metric(\"All four methods\", fmt(allFour))}\n  ${metric(\"Some methods only\", fmt(someMethods))}\n  ${metric(\"No methods\", fmt(none))}\n&lt;/div&gt;\n`\n\n\n\n\n\n\n\n\n\nCode\ninterpretation(\n  \"Why does this matter?\",\n  allFour + someMethods === 0\n    ? \"No genes satisfy the current discovery criteria.\"\n    : `${pct(someMethods / (allFour + someMethods))} of genes satisfying your criteria under at least one method do not satisfy them under every method. These discoveries are sensitive to the choice of normalisation.`\n)\n\n\n\n\n\n\n\nAgreement does not establish biological accuracy. The additional magnitude restriction is a descriptive filter on estimated effects, not a formal test against a nonzero biological effect threshold."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#experiment-3-how-does-this-affect-individual-genes",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#experiment-3-how-does-this-affect-individual-genes",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Experiment 3 — How does this affect individual genes?",
+    "text": "Experiment 3 — How does this affect individual genes?\nThe aggregate results demonstrate that normalisation can influence scientific conclusions.\nWe now examine five actual genes that illustrate different forms of statistical robustness and uncertainty.\nYou do not need to know any gene identifiers to use this experiment.\n\nChoose a guided scientific example\n\n\nCode\nviewof exampleGene = Inputs.radio(\n  examples.map(d =&gt; d.Gene),\n  {\n    label: \"Choose an example\",\n    value: examples[0].Gene,\n    format: id =&gt; {\n      const d = examples.find(x =&gt; x.Gene === id)\n      return d.Symbol + \" — \" + d.Category\n    }\n  }\n)\n\n\n\n\n\n\n\n\n\nCode\nviewof geneMode = Inputs.radio(\n  [\"Guided example\", \"Search all genes\"],\n  {\n    label: \"Selection mode\",\n    value: \"Guided example\"\n  }\n)\n\nannotationByID = new Map(\n  annotations.map(d =&gt; [d.Gene, d])\n)\n\nviewof searchedGene = Inputs.select(\n  annotations.map(d =&gt; d.Gene),\n  {\n    label: \"All tested genes\",\n    value: examples[0].Gene,\n    format: id =&gt; {\n      const d = annotationByID.get(id)\n      return d.Symbol\n        ? d.Symbol + \" (\" + id + \")\"\n        : id\n    }\n  }\n)\n\nactiveGene = geneMode === \"Guided example\"\n  ? exampleGene\n  : searchedGene\n\nactiveAnnotation = annotationByID.get(activeGene)\n\nactiveExample = examples.find(\n  d =&gt; d.Gene === activeGene\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`\n&lt;div class=\"research-gene\"&gt;\n  &lt;h3&gt;${activeAnnotation.Symbol || activeGene}&lt;/h3&gt;\n  &lt;p&gt;${activeAnnotation.GeneName ||\n    \"Human-readable gene name unavailable\"}&lt;/p&gt;\n  &lt;small&gt;${activeGene}&lt;/small&gt;\n  &lt;p&gt;${activeExample\n    ? activeExample.Explanation\n    : \"Compare the estimated response across all four normalisation methods.\"}&lt;/p&gt;\n&lt;/div&gt;\n`\n\n\n\n\n\n\n\n\n\nHow strongly does this gene respond to treatment?\nEach dot in the following chart represents the estimated treatment response under a particular normalisation method.\nThe horizontal lines represent nominal 95% confidence intervals, indicating the uncertainty associated with each estimate.\nThe dashed vertical line represents no estimated treatment effect.\n\n\nCode\nviewof effectScale = Inputs.radio(\n  [\n    \"Percentage change\",\n    \"Expression ratio\",\n    \"Log2 fold change\"\n  ],\n  {\n    label: \"Display treatment effect as\",\n    value: \"Percentage change\"\n  }\n)\n\ntransformEffect = x =&gt; {\n  if (effectScale === \"Percentage change\")\n    return expressionChange(x)\n\n  if (effectScale === \"Expression ratio\")\n    return 2 ** x\n\n  return x\n}\n\nnoEffect = effectScale === \"Expression ratio\"\n  ? 1\n  : 0\n\ngeneResults = genes.filter(\n  d =&gt; d.Gene === activeGene\n).map(d =&gt; ({\n  ...d,\n  Effect: transformEffect(d.log2FoldChange),\n  Lower: transformEffect(\n    d.log2FoldChange - 1.96 * d.lfcSE\n  ),\n  Upper: transformEffect(\n    d.log2FoldChange + 1.96 * d.lfcSE\n  ),\n  Significant: d.padj &lt; 0.05\n    ? \"Significant\"\n    : \"Not significant\"\n}))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nPlot.plot({\n  width: 760,\n  height: 320,\n  marginLeft: 145,\n  marginRight: 35,\n  style: {fontSize: \"14px\"},\n  x: {\n    label: effectScale,\n    grid: true\n  },\n  y: {\n    label: null,\n    domain: methods\n  },\n  color: {\n    domain: [\n      \"Significant\",\n      \"Not significant\"\n    ],\n    range: [\n      colours.positive,\n      colours.neutral\n    ],\n    legend: true\n  },\n  marks: [\n    Plot.ruleX([noEffect], {\n      strokeDasharray: \"4,4\",\n      stroke: colours.neutral\n    }),\n    Plot.ruleY(geneResults, {\n      y: \"Method\",\n      x1: \"Lower\",\n      x2: \"Upper\",\n      stroke: colours.primary,\n      strokeWidth: 2\n    }),\n    Plot.dot(geneResults, {\n      x: \"Effect\",\n      y: \"Method\",\n      fill: \"Significant\",\n      r: 6,\n      tip: true\n    })\n  ]\n})\n\n\n\n\n\n\n\n\n\nCode\nInputs.table(\n  geneResults.map(d =&gt; ({\n    Method: d.Method,\n    \"Estimated change\":\n      signed(expressionChange(d.log2FoldChange)) + \"%\",\n    \"Expression ratio\":\n      (2 ** d.log2FoldChange).toFixed(3),\n    \"Adjusted p-value\":\n      d.padj.toExponential(3),\n    \"Significant at 5%\":\n      d.padj &lt; 0.05 ? \"Yes\" : \"No\"\n  })),\n  {\n    rows: 4,\n    select: false\n  }\n)\n\n\n\n\n\n\n\n\n\nWhat can we conclude about this gene?\n\n\nCode\nsignificantMethods = geneResults.filter(\n  d =&gt; d.padj &lt; 0.05\n).length\n\npositiveMethods = geneResults.filter(\n  d =&gt; d.log2FoldChange &gt; 0\n).length\n\nnegativeMethods = geneResults.filter(\n  d =&gt; d.log2FoldChange &lt; 0\n).length\n\nminChange = Math.min(\n  ...geneResults.map(\n    d =&gt; expressionChange(d.log2FoldChange)\n  )\n)\n\nmaxChange = Math.max(\n  ...geneResults.map(\n    d =&gt; expressionChange(d.log2FoldChange)\n  )\n)\n\ngeneInterpretation = {\n  const magnitude =\n    `The estimated change in relative expression ranges from ${signed(minChange)}% to ${signed(maxChange)}% across the four methods. `\n\n  const direction =\n    positiveMethods &gt; 0 && negativeMethods &gt; 0\n      ? \"Even the estimated direction of the response depends on the normalisation method. \"\n      : positiveMethods === 4\n        ? \"All four methods estimate increased expression. \"\n        : negativeMethods === 4\n          ? \"All four methods estimate decreased expression. \"\n          : \"Some estimates are exactly zero. \"\n\n  const evidence =\n    significantMethods === 4\n      ? \"All four methods identify a statistically significant response at the 5% adjusted significance threshold.\"\n      : significantMethods === 0\n        ? \"None of the four methods identifies a statistically significant response. This does not establish that the gene has no biological response.\"\n        : `Only ${significantMethods} of the four methods identify a statistically significant response. The discovery classification therefore depends on normalisation.`\n\n  return magnitude + direction + evidence\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\ninterpretation(\n  \"Scientific interpretation\",\n  geneInterpretation\n)\n\n\n\n\n\n\n\n\nSuggested investigation\nCompare SPARCL1 with CAPZB, then compare FN1 with CELSR1.\nNotice the distinction between:\n\nThe estimated magnitude of a response.\nThe estimated direction of a response.\nThe strength of statistical evidence.\nThe stability of these conclusions across methods.\n\nThese are related but distinct statistical properties.\n\nThe confidence intervals are nominal 95% Wald intervals. They do not incorporate uncertainty in estimated normalisation factors or adjust for multiple comparisons.\nThe guided examples were selected deliberately to illustrate different statistical behaviours. They are not a random or representative sample of genes."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#experiment-4-why-can-small-statistical-changes-affect-many-genes",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#experiment-4-why-can-small-statistical-changes-affect-many-genes",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Experiment 4 — Why can small statistical changes affect many genes?",
+    "text": "Experiment 4 — Why can small statistical changes affect many genes?\nOur empirical analysis reveals that changing normalisation methods produces an approximately constant displacement in estimated log2 treatment effects across genes.\nA relatively small displacement can change the estimated direction of many genes because their reference effects are concentrated near zero.\n\nExplore the mechanism\n\n\nCode\nviewof delta = Inputs.range(\n  [-0.25, 0.25],\n  {\n    label: \"Systematic log2 effect displacement\",\n    value: -0.082,\n    step: 0.001\n  }\n)\n\nreferenceEffects = genes.filter(\n  d =&gt; d.Method === \"Median of ratios\"\n)\n\ndirectionChanges = referenceEffects.filter(\n  d =&gt; d.log2FoldChange *\n    (d.log2FoldChange + delta) &lt; 0\n).length\n\ndirectionProportion =\n  directionChanges / referenceEffects.length\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nhtml`\n&lt;div class=\"research-metrics\"&gt;\n  ${metric(\n    \"Systematic effect multiplier\",\n    (2 ** delta).toFixed(4)\n  )}\n  ${metric(\n    \"Predicted direction changes\",\n    fmt(directionChanges)\n  )}\n  ${metric(\n    \"Proportion of tested genes\",\n    pct(directionProportion)\n  )}\n&lt;/div&gt;\n`\n\n\n\n\n\n\n\n\n\nWhere do the direction changes occur?\nThe shaded interval in the following chart contains reference treatment effects that change sign under your selected displacement.\nThe chart focuses on estimated effects close to zero, where directional instability occurs.\n\n\nCode\nnearZero = referenceEffects.filter(\n  d =&gt; Math.abs(d.log2FoldChange) &lt;= 0.5\n)\n\nPlot.plot({\n  width: 760,\n  height: 300,\n  marginLeft: 65,\n  style: {fontSize: \"13px\"},\n  x: {\n    label: \"Reference estimated log2 fold change\",\n    domain: [-0.5, 0.5],\n    grid: true\n  },\n  y: {\n    label: \"Number of genes\",\n    grid: true\n  },\n  marks: [\n    Plot.rectY(\n      nearZero,\n      Plot.binX(\n        {y: \"count\"},\n        {\n          x: \"log2FoldChange\",\n          thresholds: 50,\n          fill: colours.primary,\n          fillOpacity: 0.55\n        }\n      )\n    ),\n    Plot.rect(\n      [{\n        Left: Math.min(0, -delta),\n        Right: Math.max(0, -delta)\n      }],\n      {\n        x1: \"Left\",\n        x2: \"Right\",\n        fill: colours.sensitivity,\n        fillOpacity: 0.25\n      }\n    ),\n    Plot.ruleX([0], {\n      stroke: colours.neutral,\n      strokeDasharray: \"4,4\"\n    }),\n    Plot.ruleX([-delta], {\n      stroke: colours.sensitivity,\n      strokeWidth: 2\n    }),\n    Plot.ruleY([0])\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHow sensitive is this experiment?\nThe following curve measures the proportion of tested genes predicted to change estimated direction for different systematic displacements.\nA steep curve near zero indicates that even a small statistical adjustment can change the estimated direction of many genes.\n\n\nCode\nobservedMethods = [\n  {\n    Method: \"Total count\",\n    Displacement: -0.08185939197,\n    Proportion: 1687 / geneCount\n  },\n  {\n    Method: \"Upper quartile\",\n    Displacement: 0.02689472694,\n    Proportion: 580 / geneCount\n  },\n  {\n    Method: \"TMM\",\n    Displacement: -0.01500279434,\n    Proportion: 308 / geneCount\n  }\n]\n\nPlot.plot({\n  width: 760,\n  height: 390,\n  marginLeft: 75,\n  marginRight: 35,\n  style: {fontSize: \"13px\"},\n  x: {\n    label: \"Systematic log2 effect displacement\",\n    grid: true\n  },\n  y: {\n    label: \"Genes changing estimated direction\",\n    percent: true,\n    grid: true\n  },\n  marks: [\n    Plot.lineY(curve, {\n      x: \"Displacement\",\n      y: \"ProportionChanged\",\n      stroke: colours.primary,\n      strokeWidth: 2\n    }),\n    Plot.ruleX([delta], {\n      stroke: colours.sensitivity,\n      strokeDasharray: \"4,4\"\n    }),\n    Plot.dot(observedMethods, {\n      x: \"Displacement\",\n      y: \"Proportion\",\n      fill: colours.positive,\n      r: 5,\n      tip: true\n    }),\n    Plot.dot(\n      [{\n        x: delta,\n        y: directionProportion\n      }],\n      {\n        x: \"x\",\n        y: \"y\",\n        fill: colours.sensitivity,\n        r: 7\n      }\n    )\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe blue curve represents the mathematical prediction derived from the empirical reference effect distribution.\nThe green points represent observed direction changes from the three alternative fitted normalisation models.\nThe orange point represents your selected hypothetical displacement.\n\n\nCode\ninterpretation(\n  \"What does your selected displacement imply?\",\n  `A systematic displacement of ${delta.toFixed(3)} on the log2 scale multiplies estimated expression ratios by ${(2 ** delta).toFixed(4)}. Under the constant-displacement approximation, ${fmt(directionChanges)} of the ${fmt(geneCount)} tested genes (${pct(directionProportion)}) change estimated direction. This is not equivalent to a change in statistical significance.`\n)\n\n\n\n\n\n\n\n\n\nCan the mathematical approximation predict actual changes?\nOur analysis compares the analytical prediction against the individual gene effects obtained by refitting the negative binomial models.\n\n\n\nNormalisation\nPredicted\nObserved\nCorrectly identified\n\n\n\n\nTotal count\n1,690\n1,687\n1,686\n\n\nUpper quartile\n585\n580\n580\n\n\nTMM\n310\n308\n308\n\n\nTotal\n2,585\n2,575\n2,574\n\n\n\nThe approximation correctly identifies 2,574 of the 2,575 observed direction changes, with 11 additional incorrect predictions.\nThis suggests that much of the observed normalisation sensitivity can be represented using a comparatively simple mathematical displacement.\nThe results are an internal evaluation using the same dataset, rather than an independent validation."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#mathematical-insights-propagation-of-normalisation-perturbations",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#mathematical-insights-propagation-of-normalisation-perturbations",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Mathematical insights: propagation of normalisation perturbations",
+    "text": "Mathematical insights: propagation of normalisation perturbations\n\nRegression offset sensitivity\nWrite the negative binomial regression model in matrix form as\n\\[\n\\boldsymbol{\\eta}_g\n=\nX\\boldsymbol{\\theta}_g+\\mathbf{o},\n\\]\nwhere \\(X\\) represents the experimental design and \\(\\mathbf{o}=\\log\\mathbf{s}\\) represents the normalisation offsets.\nSuppose an alternative normalisation estimator produces an offset perturbation \\(\\mathbf{h}\\):\n\\[\n\\mathbf{o}^{*}=\\mathbf{o}+\\mathbf{h}.\n\\]\nHolding dispersion fixed, an expected-information approximation to the coefficient displacement is\n\\[\nd\\widehat{\\boldsymbol{\\theta}}_g\n\\approx\n-(X^\\top W_gX)^{-1}\nX^\\top W_g\\mathbf{h},\n\\]\nwhere\n\\[\nW_g=\n\\operatorname{diag}\n\\left(\n\\frac{\\mu_{gi}}{1+\\phi_g\\mu_{gi}}\n\\right).\n\\]\nThis expression demonstrates that normalisation sensitivity depends on the experimental design, gene-specific information and the structure of the offset perturbation.\n\n\nExact coefficient displacement\nSuppose the offset perturbation lies entirely within the column space of the experimental design:\n\\[\n\\mathbf{h}=X\\mathbf{a}.\n\\]\nThen\n\\[\nX\\boldsymbol{\\theta}_g+\\mathbf{o}\n=\nX(\\boldsymbol{\\theta}_g-\\mathbf{a})\n+\\mathbf{o}+\\mathbf{h}.\n\\]\nThe fitted linear predictor remains unchanged.\nUnder an otherwise identical, identifiable, unpenalised regression model, this implies\n\\[\n\\boxed{\n\\widehat{\\boldsymbol{\\theta}}_g^{*}\n=\n\\widehat{\\boldsymbol{\\theta}}_g-\\mathbf{a}\n}\n\\]\nThe displacement is common across genes.\nMore generally, decompose the offset perturbation as\n\\[\n\\mathbf{h}=X\\mathbf{a}+\\mathbf{r}.\n\\]\nThe approximate coefficient displacement becomes\n\\[\nd\\widehat{\\boldsymbol{\\theta}}_g\n\\approx\n-\\mathbf{a}\n-\n(X^\\top W_gX)^{-1}X^\\top W_g\\mathbf{r}.\n\\]\nThe first term represents a common displacement. The second represents a gene-specific discrepancy.\nThis provides a mathematical framework for interpreting the approximately constant displacement observed in our empirical analysis.\nThe general information-weighted approximation has not been independently evaluated in this investigation.\n\n\nEmpirical agreement\n\n\n\nNormalisation\nPredicted displacement\nObserved mean displacement\n\n\n\n\nTotal count\n-0.081859\n-0.081918\n\n\nUpper quartile\n0.026895\n0.026799\n\n\nTMM\n-0.015003\n-0.014904\n\n\n\nThe predicted displacements use the average paired normalisation-factor contrasts relative to the median-of-ratios reference.\nThe observed displacements are calculated from 16,139 fitted gene-level treatment effects.\n\n\nDirectional sensitivity\nLet \\(b_g\\) denote the reference estimated log2 treatment effect.\nUnder a common displacement \\(\\delta\\),\n\\[\nb_g^{*}=b_g+\\delta.\n\\]\nDefine the empirical directional sensitivity function\n\\[\nS_G(\\delta)\n=\n\\frac{1}{G}\n\\sum_{g=1}^{G}\n\\mathbf{1}\n\\left[b_g(b_g+\\delta)&lt;0\\right].\n\\]\nFor a continuous distribution of estimated effects with cumulative distribution function \\(F\\),\n\\[\nS(\\delta)=\n\\begin{cases}\nF(0)-F(-\\delta), & \\delta&gt;0,\\\\\nF(-\\delta)-F(0), & \\delta&lt;0,\\\\\n0, & \\delta=0.\n\\end{cases}\n\\]\nIf the density \\(f\\) is continuous near zero, a first-order Taylor expansion gives\n\\[\n\\boxed{\nS(\\delta)\\approx f(0)|\\delta|\n}\n\\]\nThis result provides a useful interpretation.\nThe sensitivity of estimated effect direction depends both on the magnitude of the statistical perturbation and on the concentration of estimated effects near zero.\nA small systematic perturbation can therefore have substantial consequences in a high-dimensional experiment containing many weak estimated responses.\nOur empirical approximation correctly identifies 2,574 of 2,575 observed gene-method direction changes, with 11 additional incorrect predictions.\nThese results demonstrate internal predictive agreement, rather than independent validation or biological accuracy."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#conclusion",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#conclusion",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Conclusion",
+    "text": "Conclusion\nThis investigation demonstrates how statistical measurement assumptions can propagate through high-dimensional regression models and influence scientific interpretation.\nUsing 16,139 genomic features from a paired glucocorticoid treatment experiment, we identify three distinct forms of inferential sensitivity: changes in estimated effect magnitude, changes in estimated effect direction and changes in statistical discovery classification.\nAlthough the alternative normalisation methods produce almost identical rankings of estimated treatment effects, approximately 35% of genes identified as significant by at least one method are not significant under every method.\nThe mathematical analysis provides an explanation for this behaviour through the relationship between regression offsets, experimental design and the distribution of estimated treatment effects.\nA simple displacement approximation correctly identifies almost every observed change in estimated effect direction across the alternative fitted models within this experiment.\nThese findings illustrate why scientific robustness cannot be assessed solely through conventional significance thresholds. Understanding how statistical assumptions propagate through an inferential system can provide additional insight into the stability and interpretation of scientific discoveries.\nThe investigation also demonstrates how mathematical reasoning, reproducible statistical computation and interactive visualisation can be combined to make complex scientific problems more accessible.\nThe results are specific to the experimental data and modelling assumptions examined. Further simulation and independent empirical validation would be required to establish their general applicability."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#limitations-and-ongoing-research",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#limitations-and-ongoing-research",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Limitations and ongoing research",
+    "text": "Limitations and ongoing research\nThis analysis examines eight samples from four biological donors within one underlying experiment.\nAgreement across normalisation methods does not establish biological accuracy, and disagreement does not establish which method is incorrect.\nConventional RNA sequencing measures relative abundance. Absolute changes in cellular RNA production cannot be identified without additional assumptions or suitable external references.\nThe mathematical displacement approximation requires further theoretical investigation, controlled simulation and independent empirical validation.\nThe analysis is a research-in-progress investigation, not a completed independent replication of the original publication."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/discovery-explorer.html#reproducibility-and-data-sources",
+    "href": "papers/01-genomic-reproducibility/discovery-explorer.html#reproducibility-and-data-sources",
+    "title": "The Sensitivity of Genomic Discoveries to Statistical Assumptions",
+    "section": "Reproducibility and data sources",
+    "text": "Reproducibility and data sources\nThe statistical analysis was performed in R using Bioconductor and paired negative binomial regression models.\nThe interactive graphics interrogate precomputed model results. Changing the controls does not refit the models.\nGene annotations were obtained using org.Hs.eg.db version 3.22.0. Human-readable gene symbols were resolved for 13,798 of the 16,139 tested features. All tested features remain in the statistical analysis.\n\nOriginal research\nHimes et al. (2014). RNA-Seq Transcriptome Profiling Identifies CRISPLD2 as a Glucocorticoid Responsive Gene that Modulates Cytokine Function in Airway Smooth Muscle Cells. PLOS ONE, 9(6), e99625.\nhttps://doi.org/10.1371/journal.pone.0099625\n\n\nData accession\nGene Expression Omnibus: GSE52778.\nhttps://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778"
   }
 ]
