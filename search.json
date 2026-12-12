@@ -28,60 +28,67 @@
     "text": "Results\nEmpirical investigations have not yet commenced."
   },
   {
-    "objectID": "visualisation-lab/index.html",
-    "href": "visualisation-lab/index.html",
-    "title": "Statistical Visualisation Atlas",
+    "objectID": "visualisation-lab/inference/sequencing-depth.html",
+    "href": "visualisation-lab/inference/sequencing-depth.html",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
     "section": "",
-    "text": "A visual investigation of statistical principles, designed for general, professional and academic audiences."
+    "text": "How much of an observed change in gene expression can be attributed to differences in sequencing depth rather than a genuine biological response?\nThis investigation uses library sizes from the human airway smooth muscle RNA sequencing study of Himes et al. (2014), GEO accession GSE52778.\nGene-level counts in this demonstration are hypothetical."
   },
   {
-    "objectID": "visualisation-lab/index.html#statistical-inference",
-    "href": "visualisation-lab/index.html#statistical-inference",
-    "title": "Statistical Visualisation Atlas",
-    "section": "Statistical inference",
-    "text": "Statistical inference\n\nThe anatomy of the winner’s curse"
-  },
-  {
-    "objectID": "visualisation-lab/index.html#forthcoming-investigations",
-    "href": "visualisation-lab/index.html#forthcoming-investigations",
-    "title": "Statistical Visualisation Atlas",
-    "section": "Forthcoming investigations",
-    "text": "Forthcoming investigations\n\nThe anatomy of a false discovery\nStatistical significance and reproducibility\nBayesian learning\nConfounding and causal inference\nConfidence and prediction intervals"
-  },
-  {
-    "objectID": "methods.html",
-    "href": "methods.html",
-    "title": "Statistical Methods",
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#statistical-question",
+    "href": "visualisation-lab/inference/sequencing-depth.html#statistical-question",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
     "section": "",
-    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
+    "text": "How much of an observed change in gene expression can be attributed to differences in sequencing depth rather than a genuine biological response?\nThis investigation uses library sizes from the human airway smooth muscle RNA sequencing study of Himes et al. (2014), GEO accession GSE52778.\nGene-level counts in this demonstration are hypothetical."
   },
   {
-    "objectID": "methods.html#mathematical-foundations",
-    "href": "methods.html#mathematical-foundations",
-    "title": "Statistical Methods",
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#mathematical-framework",
+    "href": "visualisation-lab/inference/sequencing-depth.html#mathematical-framework",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Mathematical framework",
+    "text": "Mathematical framework\nLet the expected untreated and treated counts be\n\\[\nE[Y_U] = s_U q\n\\]\n\\[\nE[Y_T] = s_T q 2^\\beta\n\\]\nwhere \\(q\\) represents baseline expression, \\(s\\) represents sequencing exposure, and \\(\\beta\\) is the biological log-fold change.\nConsequently,\n\\[\n\\log_2\\left(\\frac{E[Y_T]}{E[Y_U]}\\right)\n=\n\\beta+\\log_2\\left(\\frac{s_T}{s_U}\\right).\n\\]"
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#interactive-experiment",
+    "href": "visualisation-lab/inference/sequencing-depth.html#interactive-experiment",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Interactive experiment",
+    "text": "Interactive experiment\nSelect a biological donor and vary the assumed treatment effect.\n\n\nCode\ndonors = [\n  {\n    donor: \"N61311\",\n    untreated: 20637971,\n    treated: 18809481\n  },\n  {\n    donor: \"N052611\",\n    untreated: 25348649,\n    treated: 15163415\n  },\n  {\n    donor: \"N080611\",\n    untreated: 24448408,\n    treated: 30818215\n  },\n  {\n    donor: \"N061011\",\n    untreated: 19126151,\n    treated: 21164133\n  }\n]\n\nviewof selectedDonor = Inputs.select(\n  donors.map(d =&gt; d.donor),\n  {\n    label: \"Biological donor\",\n    value: \"N052611\"\n  }\n)\n\nviewof beta = Inputs.range(\n  [-2, 2],\n  {\n    label: \"True log2 fold change\",\n    step: 0.05,\n    value: 0\n  }\n)\n\nviewof baseline = Inputs.range(\n  [100, 5000],\n  {\n    label: \"Baseline gene count\",\n    step: 100,\n    value: 1000\n  }\n)\n\ndonor = donors.find(\n  d =&gt; d.donor === selectedDonor\n)\n\ndepthRatio = donor.treated / donor.untreated\n\ntrueRatio = Math.pow(2, beta)\n\nrawTreated = baseline * depthRatio * trueRatio\n\nadjustedTreated = baseline * trueRatio\n\nplotData = [\n  {\n    condition: \"Untreated\",\n    count: baseline\n  },\n  {\n    condition: \"Treated raw\",\n    count: rawTreated\n  },\n  {\n    condition: \"Treated adjusted\",\n    count: adjustedTreated\n  }\n]\n\nPlot.plot({\n  height: 350,\n  marginLeft: 75,\n  marginBottom: 55,\n  style: {\n    fontSize: \"13px\"\n  },\n  x: {\n    label: null,\n    domain: [\n      \"Untreated\",\n      \"Treated raw\",\n      \"Treated adjusted\"\n    ]\n  },\n  y: {\n    label: \"Expected gene count\",\n    grid: true,\n    domain: [\n      0,\n      Math.max(...plotData.map(d =&gt; d.count)) * 1.2\n    ]\n  },\n  color: {\n    domain: [\n      \"Untreated\",\n      \"Treated raw\",\n      \"Treated adjusted\"\n    ],\n    range: [\n      \"#164E63\",\n      \"#D97706\",\n      \"#0D9488\"\n    ]\n  },\n  marks: [\n    Plot.barY(plotData, {\n      x: \"condition\",\n      y: \"count\",\n      fill: \"condition\",\n      inset: 25\n    }),\n    Plot.text(plotData, {\n      x: \"condition\",\n      y: \"count\",\n      text: d =&gt; Math.round(d.count).toLocaleString(),\n      dy: -10\n    }),\n    Plot.ruleY([0])\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nInputs.table(\n  [\n    {\n      Quantity: \"Sequencing depth ratio\",\n      Value: depthRatio.toFixed(3)\n    },\n    {\n      Quantity: \"True biological log2 fold change\",\n      Value: beta.toFixed(3)\n    },\n    {\n      Quantity: \"Apparent log2 fold change\",\n      Value: Math.log2(rawTreated / baseline).toFixed(3)\n    },\n    {\n      Quantity: \"Sequencing-induced bias\",\n      Value: Math.log2(depthRatio).toFixed(3)\n    },\n    {\n      Quantity: \"Adjusted log2 fold change\",\n      Value: Math.log2(adjustedTreated / baseline).toFixed(3)\n    }\n  ],\n  {\n    columns: [\"Quantity\", \"Value\"]\n  }\n)"
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#interpretation",
+    "href": "visualisation-lab/inference/sequencing-depth.html#interpretation",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Interpretation",
+    "text": "Interpretation\nSet the biological treatment effect to zero.\nDifferences in sequencing exposure alone can produce an apparent increase or decrease in gene expression.\nNormalisation attempts to remove this nuisance component before biological effects are estimated."
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#limitations",
+    "href": "visualisation-lab/inference/sequencing-depth.html#limitations",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Limitations",
+    "text": "Limitations\nThis is a deterministic mathematical demonstration, not an analysis of observed gene-level treatment effects.\nLibrary totals are used as proxies for sequencing exposure. Actual RNA sequencing normalisation must also account for compositional differences.\nSampling variability, gene-specific dispersion and donor heterogeneity are not modelled here."
+  },
+  {
+    "objectID": "visualisation-lab/inference/sequencing-depth.html#reference",
+    "href": "visualisation-lab/inference/sequencing-depth.html#reference",
+    "title": "Sequencing Depth and Apparent Treatment Effects",
+    "section": "Reference",
+    "text": "Reference\nHimes BE et al. (2014). RNA-Seq Transcriptome Profiling Identifies CRISPLD2 as a Glucocorticoid Responsive Gene that Modulates Cytokine Function in Airway Smooth Muscle Cells.\nPLOS ONE, 9(6), e99625.\nhttps://doi.org/10.1371/journal.pone.0099625"
+  },
+  {
+    "objectID": "laboratory.html",
+    "href": "laboratory.html",
+    "title": "Computational Laboratory",
     "section": "",
-    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
+    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Statistical Genomics & Biostatistics",
+    "objectID": "laboratory.html#statistical-experiments",
+    "href": "laboratory.html#statistical-experiments",
+    "title": "Computational Laboratory",
     "section": "",
-    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
-  },
-  {
-    "objectID": "index.html#statistical-inference-in-complex-biological-systems",
-    "href": "index.html#statistical-inference-in-complex-biological-systems",
-    "title": "Statistical Genomics & Biostatistics",
-    "section": "",
-    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
-  },
-  {
-    "objectID": "index.html#research-programme",
-    "href": "index.html#research-programme",
-    "title": "Statistical Genomics & Biostatistics",
-    "section": "Research programme",
-    "text": "Research programme\n\nAcademic research\nStatistical Visualisation Atlas\nStatistical methods\nComputational laboratory"
+    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
   },
   {
     "objectID": "research.html",
@@ -105,18 +112,60 @@
     "text": "Future research\n\nHigh-dimensional statistical inference\nHierarchical Bayesian modelling\nGenomic heterogeneity\nSurvival and longitudinal analysis\nCausal inference in biological systems"
   },
   {
-    "objectID": "laboratory.html",
-    "href": "laboratory.html",
-    "title": "Computational Laboratory",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Statistical Genomics & Biostatistics",
     "section": "",
-    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
+    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
   },
   {
-    "objectID": "laboratory.html#statistical-experiments",
-    "href": "laboratory.html#statistical-experiments",
-    "title": "Computational Laboratory",
+    "objectID": "index.html#statistical-inference-in-complex-biological-systems",
+    "href": "index.html#statistical-inference-in-complex-biological-systems",
+    "title": "Statistical Genomics & Biostatistics",
     "section": "",
-    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
+    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
+  },
+  {
+    "objectID": "index.html#research-programme",
+    "href": "index.html#research-programme",
+    "title": "Statistical Genomics & Biostatistics",
+    "section": "Research programme",
+    "text": "Research programme\n\nAcademic research\nStatistical Visualisation Atlas\nStatistical methods\nComputational laboratory"
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Statistical Methods",
+    "section": "",
+    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
+  },
+  {
+    "objectID": "methods.html#mathematical-foundations",
+    "href": "methods.html#mathematical-foundations",
+    "title": "Statistical Methods",
+    "section": "",
+    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
+  },
+  {
+    "objectID": "visualisation-lab/index.html",
+    "href": "visualisation-lab/index.html",
+    "title": "Statistical Visualisation Atlas",
+    "section": "",
+    "text": "A visual investigation of statistical principles, designed for general, professional and academic audiences."
+  },
+  {
+    "objectID": "visualisation-lab/index.html#statistical-inference",
+    "href": "visualisation-lab/index.html#statistical-inference",
+    "title": "Statistical Visualisation Atlas",
+    "section": "Statistical inference",
+    "text": "Statistical inference\n\nThe anatomy of the winner’s curse"
+  },
+  {
+    "objectID": "visualisation-lab/index.html#forthcoming-investigations",
+    "href": "visualisation-lab/index.html#forthcoming-investigations",
+    "title": "Statistical Visualisation Atlas",
+    "section": "Forthcoming investigations",
+    "text": "Forthcoming investigations\n\nThe anatomy of a false discovery\nStatistical significance and reproducibility\nBayesian learning\nConfounding and causal inference\nConfidence and prediction intervals"
   },
   {
     "objectID": "visualisation-lab/inference/winners-curse.html",
