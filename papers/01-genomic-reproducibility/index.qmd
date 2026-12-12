@@ -1,0 +1,26 @@
+---
+title: "Beyond Statistical Significance"
+subtitle: "Predicting the Reproducibility of Differential Gene Expression Across Independent Studies"
+author: "Jason West"
+---
+
+**Status:** Research protocol in development.
+
+## Research objective
+
+To investigate whether predictive statistical methods
+can improve the assessment of genomic reproducibility
+relative to conventional significance-based approaches.
+
+## Proposed methodology
+
+- Differential expression analysis
+- Empirical Bayes shrinkage
+- Hierarchical Bayesian inference
+- Between-study heterogeneity
+- Independent external validation
+- Predictive probability calibration
+
+## Results
+
+Empirical investigations have not yet commenced.

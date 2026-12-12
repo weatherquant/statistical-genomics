@@ -1,0 +1,121 @@
+---
+title: "The Anatomy of the Winner's Curse"
+subtitle: "How statistical selection distorts effect-size estimation"
+author: "Jason West"
+toc: true
+---
+
+## The statistical problem
+
+An unbiased statistical estimator does not necessarily
+produce unbiased reported discoveries.
+
+When researchers select results according to statistical
+significance, the distribution of reported estimates differs
+systematically from the original sampling distribution.
+
+## Mathematical framework
+
+Suppose an estimated effect follows
+
+$$
+\hat{\beta}\mid\beta \sim N(\beta,s^2).
+$$
+
+The estimator is unbiased because
+
+$$
+E[\hat{\beta}]=\beta.
+$$
+
+However, conditional on exceeding a positive selection
+threshold $c$, its expectation becomes
+
+$$
+E[\hat{\beta}\mid\hat{\beta}>c]
+=
+\beta+s
+\frac{
+\phi((c-\beta)/s)
+}{
+1-\Phi((c-\beta)/s)
+}.
+$$
+
+The additional term represents selection-induced bias.
+
+## Computational experiment
+
+We compare the analytical expectation with 100,000
+independent Monte Carlo simulations.
+
+```{r}
+#| label: fig-winners-curse
+#| fig-cap: "Sampling distribution and selection-induced effect-size inflation."
+#| echo: false
+
+source(
+  "visualisation-lab/inference/winners-curse.R",
+  local = knitr::knit_global()
+)
+```
+
+## Statistical results
+
+```{r}
+#| echo: false
+
+comparison <- data.frame(
+  Quantity = c(
+    "Underlying effect",
+    "Selected mean",
+    "Selection probability",
+    "Effect-size inflation (%)"
+  ),
+  Analytical = c(
+    beta,
+    analytical_mean,
+    pnorm(a, lower.tail = FALSE),
+    100 * (analytical_mean / beta - 1)
+  ),
+  Simulation = c(
+    beta,
+    simulation_mean,
+    mean(selected),
+    100 * (simulation_mean / beta - 1)
+  )
+)
+
+knitr::kable(comparison, digits = 6)
+```
+
+## Interpretation
+
+The estimator itself is unbiased before selection.
+
+The bias arises because statistically significant
+positive estimates are selectively retained.
+
+Consequently, published effect sizes may substantially
+exaggerate the underlying biological effects.
+
+## Limitations
+
+This experiment assumes normally distributed estimates,
+known standard errors and independent observations.
+
+It considers positive discoveries only.
+
+The experiment illustrates an established statistical
+phenomenon rather than a novel empirical genomic finding.
+
+## Research extensions
+
+Subsequent investigations will consider:
+
+- Multiple hypothesis testing.
+- Correlated genomic measurements.
+- Heterogeneous effect sizes.
+- Empirical Bayes shrinkage.
+- Independent replication.
+- Predictive probability calibration.

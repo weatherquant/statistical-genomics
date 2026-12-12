@@ -1,0 +1,13 @@
+---
+title: "Computational Laboratory"
+---
+
+## Statistical experiments
+
+The laboratory develops and evaluates statistical
+methods through reproducible computational experiments.
+
+- Monte Carlo simulation
+- Estimator bias and efficiency
+- Multiple hypothesis testing
+- Replication and predictive calibration

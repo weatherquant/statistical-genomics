@@ -1,0 +1,21 @@
+---
+title: "Statistical Genomics & Biostatistics"
+subtitle: "An independent research programme"
+toc: false
+---
+
+## Statistical inference in complex biological systems
+
+This research programme investigates fundamental and
+advanced statistical methods in genomics, biostatistics,
+computational inference and uncertainty quantification.
+
+The emphasis is on mathematical rigour, original research,
+reproducible computation and effective visual communication.
+
+## Research programme
+
+- [Academic research](research.qmd)
+- [Statistical Visualisation Atlas](visualisation-lab/index.qmd)
+- [Statistical methods](methods.qmd)
+- [Computational laboratory](laboratory.qmd)

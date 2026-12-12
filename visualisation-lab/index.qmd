@@ -1,0 +1,18 @@
+---
+title: "Statistical Visualisation Atlas"
+---
+
+A visual investigation of statistical principles,
+designed for general, professional and academic audiences.
+
+## Statistical inference
+
+- [The anatomy of the winner's curse](inference/winners-curse.qmd)
+
+## Forthcoming investigations
+
+- The anatomy of a false discovery
+- Statistical significance and reproducibility
+- Bayesian learning
+- Confounding and causal inference
+- Confidence and prediction intervals

@@ -1,0 +1,15 @@
+---
+title: "Statistical Methods"
+---
+
+## Mathematical foundations
+
+This section will document statistical estimators,
+mathematical derivations, computational algorithms
+and their theoretical properties.
+
+- Probability and distribution theory
+- Statistical inference
+- Bayesian and empirical Bayes methods
+- High-dimensional statistics
+- Predictive inference and calibration

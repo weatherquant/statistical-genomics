@@ -1,0 +1,18 @@
+---
+title: "Research Programme"
+---
+
+## Genomic reproducibility
+
+[Beyond Statistical Significance](papers/01-genomic-reproducibility/index.qmd)
+
+Investigating the predictive reliability of differential
+gene expression across independent studies.
+
+## Future research
+
+- High-dimensional statistical inference
+- Hierarchical Bayesian modelling
+- Genomic heterogeneity
+- Survival and longitudinal analysis
+- Causal inference in biological systems

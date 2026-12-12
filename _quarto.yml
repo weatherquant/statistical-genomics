@@ -1,0 +1,47 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  render:
+    - index.qmd
+    - research.qmd
+    - methods.qmd
+    - laboratory.qmd
+    - visualisation-lab/**/*.qmd
+    - papers/**/*.qmd
+
+website:
+  title: "Statistical Genomics & Biostatistics"
+  navbar:
+    background: "#173747"
+    foreground: "#FFFFFF"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: research.qmd
+        text: Research
+      - href: visualisation-lab/index.qmd
+        text: Visualisation Atlas
+      - href: methods.qmd
+        text: Methods
+      - href: laboratory.qmd
+        text: Laboratory
+  page-footer:
+    left: "Jason West | Independent Research"
+    right: "Reproducible statistical research"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    code-fold: true
+    code-tools: true
+    fig-width: 9
+    fig-height: 5.5
+    fig-dpi: 144
+
+execute:
+  warning: false
+  message: false
+  error: false
