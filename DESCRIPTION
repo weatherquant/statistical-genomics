@@ -8,6 +8,7 @@ Description: Reproducible statistical research in genomics,
     quantification and scientific visualisation.
 Encoding: UTF-8
 Imports:
+    AnnotationDbi,
     ashr,
     BiocManager,
     data.table,
@@ -21,6 +22,7 @@ Imports:
     knitr,
     limma,
     metafor,
+    org.Hs.eg.db,
     patchwork,
     plotly,
     quarto,

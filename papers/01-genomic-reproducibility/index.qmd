@@ -1,26 +1,34 @@
 ---
-title: "Beyond Statistical Significance"
-subtitle: "Predicting the Reproducibility of Differential Gene Expression Across Independent Studies"
+title: "Genomic Inference and Statistical Robustness"
 author: "Jason West"
+toc: false
 ---
 
-**Status:** Research protocol in development.
+## Research investigation
 
-## Research objective
+This investigation examines the sensitivity of
+high-dimensional genomic inference to alternative
+statistical measurement assumptions.
 
-To investigate whether predictive statistical methods
-can improve the assessment of genomic reproducibility
-relative to conventional significance-based approaches.
+The analysis combines mathematical derivation,
+negative binomial regression, empirical sensitivity
+analysis and interactive scientific visualisation.
 
-## Proposed methodology
+[Read the complete interactive investigation](discovery-explorer.qmd){.btn .btn-primary}
 
-- Differential expression analysis
-- Empirical Bayes shrinkage
-- Hierarchical Bayesian inference
-- Between-study heterogeneity
-- Independent external validation
-- Predictive probability calibration
+## Research areas
 
-## Results
+- RNA sequencing normalisation
+- High-dimensional statistical inference
+- Regression offset perturbations
+- Stability of estimated treatment effects
+- Multiple hypothesis testing
+- Scientific reproducibility
 
-Empirical investigations have not yet commenced.
+## Research status
+
+The initial empirical and mathematical investigation
+is available online.
+
+Further independent validation and methodological
+extensions may form the basis of subsequent research.

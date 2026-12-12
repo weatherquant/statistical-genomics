@@ -1,37 +1,109 @@
 ---
-title: "Genomic Discovery Explorer"
-subtitle: "Normalisation sensitivity in human airway smooth muscle"
-format: html
+title: "The Sensitivity of Genomic Discoveries to Statistical Assumptions"
+subtitle: "Mathematical insights and interactive empirical analysis of RNA sequencing data"
+author: "Jason West"
+format:
+  html:
+    html-math-method: mathjax
 toc: true
+toc-depth: 2
 ---
 
-## Research context
+## Research overview
 
-This interactive investigation examines the sensitivity
-of differential gene expression discoveries to alternative
-RNA sequencing normalisation estimators.
+Scientific discoveries depend not only on the
+observations collected during an experiment, but also
+on the statistical assumptions used to interpret them.
 
-The analysis uses GSE52778, comprising four biological
-donors with paired untreated and dexamethasone-treated
-airway smooth muscle samples.
+This investigation examines how alternative statistical
+normalisation methods influence the estimation and
+interpretation of gene expression responses.
 
-Four negative binomial model specifications were fitted
-across a common universe of 16,139 genomic features.
+Using actual RNA sequencing observations, we combine
+mathematical analysis, high-dimensional statistical
+modelling and interactive visualisation to investigate
+three questions:
 
-## Explore the empirical results
+- Can different statistical assumptions change the
+  scientific conclusions drawn from the same experiment?
+- Why can relatively small statistical adjustments
+  affect thousands of estimated biological responses?
+- Can these consequences be predicted mathematically
+  without repeatedly fitting statistical models?
 
-Select a normalisation estimator, adjusted significance
-threshold and minimum absolute estimated log2 fold change.
+The investigation reveals a close relationship between
+normalisation, regression model structure and the
+distribution of estimated treatment effects.
 
-The statistical models have been fitted in R.
-The interactive controls interrogate the precomputed
-results rather than refitting the models.
+## Biological motivation
+
+Asthma is a heterogeneous inflammatory disease involving
+airway inflammation, variable airflow obstruction and
+altered airway responsiveness.
+
+Glucocorticoids are widely used in asthma management.
+Understanding how these drugs influence gene expression
+can help researchers investigate the molecular mechanisms
+underlying their therapeutic effects.
+
+In 2014, Himes et al. investigated the transcriptional
+response of human airway smooth muscle cells to
+pharmacological treatment using RNA sequencing.
+
+Their research identified CRISPLD2 as a glucocorticoid-
+responsive gene and investigated its potential role
+in the modulation of cytokine function.
+
+We revisit a curated subset of these experimental
+observations, comprising paired untreated and
+dexamethasone-treated samples from four biological
+donors.
+
+Our objective is statistical rather than clinical.
+We use this biological experiment to investigate the
+robustness of scientific inference to alternative
+measurement assumptions.
+
+## Principal findings
+
+The analysis identifies substantial sensitivity to
+normalisation despite almost identical rankings of
+estimated gene expression responses.
+
+Among genes identified as statistically significant
+by at least one method, approximately 35% are not
+significant under every method.
+
+Furthermore, an approximately constant mathematical
+displacement explains almost all observed changes in
+estimated effect direction across the alternative
+normalisation models.
+
+The interactive investigations below allow readers to
+explore these findings using the actual fitted
+statistical results.
 
 ```{ojs}
 //| echo: false
 
 genes = FileAttachment(
   "data/asthma-gene-effects.csv"
+).csv({typed: true})
+
+annotations = FileAttachment(
+  "data/asthma-gene-annotation.csv"
+).csv()
+
+examples = FileAttachment(
+  "data/asthma-guided-examples.csv"
+).csv({typed: true})
+
+profiles = FileAttachment(
+  "data/asthma-gene-profiles.csv"
+).csv({typed: true})
+
+curve = FileAttachment(
+  "data/asthma-displacement-curve.csv"
 ).csv({typed: true})
 
 methods = [
@@ -41,161 +113,610 @@ methods = [
   "TMM"
 ]
 
-viewof method = Inputs.select(
-  methods,
-  {
-    label: "Normalisation estimator",
-    value: "Median of ratios"
-  }
-)
+colours = ({
+  primary: "#164E63",
+  positive: "#0D9488",
+  negative: "#933B52",
+  sensitivity: "#D97706",
+  neutral: "#64748B",
+  uncertainty: "#DCE8EF"
+})
 
-viewof referenceMethod = Inputs.select(
-  methods,
-  {
-    label: "Comparison estimator",
-    value: "Median of ratios"
-  }
-)
+methodDescriptions = ({
+  "Total count":
+    "Adjusts for the total number of sequencing reads in each sample. This method can be sensitive to changes in the composition of expressed genes.",
 
-viewof fdr = Inputs.range(
-  [0.001, 0.10],
-  {
-    label: "BH-adjusted significance threshold",
-    value: 0.05,
-    step: 0.001
-  }
-)
+  "Upper quartile":
+    "Uses the 75th percentile of the count distribution after excluding features that are zero in every sample. This reduces the influence of exceptionally abundant genes.",
 
-viewof minEffect = Inputs.range(
-  [0, 3],
-  {
-    label: "Minimum absolute log2 fold change",
-    value: 0,
-    step: 0.05
-  }
-)
+  "Median of ratios":
+    "Compares each sample with a constructed reference expression profile and uses the median of gene-level ratios to estimate relative exposure.",
 
-selectedResults = genes.filter(
-  d => d.Method === method
-)
+  "TMM":
+    "Uses a trimmed and weighted comparison of gene expression between samples, reducing the influence of extreme expression differences."
+})
 
-referenceResults = genes.filter(
-  d => d.Method === referenceMethod
-)
+fmt = x => x.toLocaleString("en-AU")
 
-discoveries = selectedResults.filter(
-  d => d.padj < fdr &&
-    Math.abs(d.log2FoldChange) >= minEffect
-)
+pct = x => (100 * x).toFixed(1) + "%"
 
-referenceDiscoveries = referenceResults.filter(
-  d => d.padj < fdr &&
-    Math.abs(d.log2FoldChange) >= minEffect
-)
+expressionChange = x => 100 * (2 ** x - 1)
 
-selectedSet = new Set(
-  discoveries.map(d => d.Gene)
-)
+signed = x => (x > 0 ? "+" : "") + x.toFixed(1)
 
-referenceSet = new Set(
-  referenceDiscoveries.map(d => d.Gene)
-)
+metric = (label, value, detail = "") => html`
+  <div class="research-metric">
+    <div class="research-metric-label">${label}</div>
+    <div class="research-metric-value">${value}</div>
+    <div class="research-metric-detail">${detail}</div>
+  </div>
+`
 
-shared = discoveries.filter(
-  d => referenceSet.has(d.Gene)
+interpretation = (heading, content) => html`
+  <div class="research-interpretation">
+    <strong>${heading}</strong>
+    <p>${content}</p>
+  </div>
+`
+
+geneCount = profiles.length
+
+robustCount = profiles.filter(
+  d => d.SignificantMethods === 4
 ).length
 
-gained = discoveries.length - shared
-
-lost = referenceDiscoveries.length - shared
-
-unionSize = shared + gained + lost
-
-jaccard = unionSize > 0
-  ? shared / unionSize
-  : null
-
-upregulated = discoveries.filter(
-  d => d.log2FoldChange > 0
+sensitiveCount = profiles.filter(
+  d => d.SignificantMethods > 0 &&
+       d.SignificantMethods < 4
 ).length
 
-downregulated = discoveries.filter(
-  d => d.log2FoldChange < 0
+anyDiscoveryCount = robustCount + sensitiveCount
+
+directionSensitiveCount = profiles.filter(
+  d => d.PositiveMethods > 0 &&
+       d.NegativeMethods > 0
 ).length
 ```
 
 ```{ojs}
 //| echo: false
 
-Inputs.table([
+html`
+<div class="research-metrics">
+  ${metric("Genomic features", fmt(geneCount))}
+  ${metric("Normalisation methods", "4")}
+  ${metric("Biological donors", "4")}
+  ${metric(
+    "Method-sensitive discoveries",
+    pct(sensitiveCount / anyDiscoveryCount),
+    "Among genes significant under at least one method"
+  )}
+</div>
+`
+```
+
+More than one-third of the genes identified as statistically
+significant by at least one normalisation method are not
+significant under every method.
+
+The following experiments investigate why this happens
+and what it means for scientific interpretation.
+
+## Mathematical foundations
+
+### The statistical measurement problem
+
+RNA sequencing measures relative rather than directly
+observable absolute gene abundance.
+
+Let $A_{gi}$ denote the absolute abundance of gene $g$
+in sample $i$.
+
+Under an idealised sequencing model, its relative
+abundance is
+
+$$
+p_{gi} =
+\frac{A_{gi}}{\sum_{h=1}^{G} A_{hi}}.
+$$
+
+Conditional on sequencing $N_i$ reads, the expected
+gene count is
+
+$$
+\mathbb{E}[Y_{gi}\mid N_i] = N_i p_{gi}.
+$$
+
+An important identification problem follows immediately.
+
+If all genes increase their absolute abundance by
+the same factor $c>0$, then
+
+$$
+\frac{cA_{gi}}{\sum_h cA_{hi}}
+=
+\frac{A_{gi}}{\sum_h A_{hi}}.
+$$
+
+The relative abundances remain unchanged.
+
+Consequently, conventional RNA sequencing cannot
+identify a uniform change in absolute cellular RNA
+abundance from relative counts alone.
+
+Normalisation therefore requires assumptions about
+the underlying biological expression distribution.
+
+### Interactive demonstration of relative measurement
+
+Suppose four genes have different absolute expression
+levels. Increase or decrease the expression of every
+gene by the same proportion.
+
+Observe whether the relative expression profile changes.
+
+```{ojs}
+//| echo: false
+
+viewof globalMultiplier = Inputs.range(
+  [0.5, 4],
   {
-    Measure: "Selected method discoveries",
-    Value: discoveries.length.toLocaleString()
-  },
-  {
-    Measure: "Upregulated",
-    Value: upregulated.toLocaleString()
-  },
-  {
-    Measure: "Downregulated",
-    Value: downregulated.toLocaleString()
-  },
-  {
-    Measure: "Shared discoveries",
-    Value: shared.toLocaleString()
-  },
-  {
-    Measure: "Additional discoveries",
-    Value: gained.toLocaleString()
-  },
-  {
-    Measure: "Lost discoveries",
-    Value: lost.toLocaleString()
-  },
-  {
-    Measure: "Jaccard similarity",
-    Value: jaccard === null
-      ? "Undefined"
-      : jaccard.toFixed(4)
+    label: "Global expression multiplier",
+    value: 1,
+    step: 0.1
   }
-])
+)
+
+illustrativeGenes = [
+  {Gene: "Gene A", Baseline: 100},
+  {Gene: "Gene B", Baseline: 200},
+  {Gene: "Gene C", Baseline: 300},
+  {Gene: "Gene D", Baseline: 400}
+]
+
+illustrativeExpression = illustrativeGenes.map(
+  d => ({
+    ...d,
+    Absolute: d.Baseline * globalMultiplier,
+    Relative: d.Baseline / 1000
+  })
+)
+```
+
+```{ojs}
+//| echo: false
+
+html`
+<div class="research-metrics">
+  ${metric(
+    "Total absolute expression",
+    fmt(Math.round(1000 * globalMultiplier))
+  )}
+  ${metric(
+    "Change in relative proportions",
+    "0%"
+  )}
+</div>
+`
 ```
 
 ```{ojs}
 //| echo: false
 
 Plot.plot({
-  height: 280,
-  marginLeft: 140,
+  width: 760,
+  height: 300,
+  marginTop: 35,
+  marginBottom: 45,
+  marginLeft: 85,
+  marginRight: 25,
+  style: {fontSize: "13px"},
   x: {
-    label: "Number of genomic features",
+    label: null
+  },
+  y: {
+    label: "Absolute abundance",
+    labelAnchor: "center",
+    domain: [0, 1800],
+    grid: true
+  },
+  color: {
+    domain: illustrativeGenes.map(d => d.Gene),
+    range: [
+      colours.primary,
+      colours.positive,
+      colours.sensitivity,
+      colours.negative
+    ]
+  },
+  marks: [
+    Plot.barY(illustrativeExpression, {
+      x: "Gene",
+      y: "Absolute",
+      fill: "Gene",
+      insetLeft: 18,
+      insetRight: 18
+    }),
+    Plot.text(illustrativeExpression, {
+      x: "Gene",
+      y: "Absolute",
+      text: d => Math.round(d.Absolute),
+      dy: -10
+    }),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+
+Plot.plot({
+  width: 760,
+  height: 300,
+  marginTop: 35,
+  marginBottom: 45,
+  marginLeft: 85,
+  marginRight: 25,
+  style: {fontSize: "13px"},
+  x: {
+    label: null
+  },
+  y: {
+    label: "Relative abundance (%)",
+    labelAnchor: "center",
+    domain: [0, 0.5],
+    ticks: 5,
+    tickFormat: d => Math.round(d * 100) + "%",
+    grid: true
+  },
+  color: {
+    domain: illustrativeGenes.map(d => d.Gene),
+    range: [
+      colours.primary,
+      colours.positive,
+      colours.sensitivity,
+      colours.negative
+    ]
+  },
+  marks: [
+    Plot.barY(illustrativeExpression, {
+      x: "Gene",
+      y: "Relative",
+      fill: "Gene",
+      insetLeft: 18,
+      insetRight: 18
+    }),
+    Plot.text(illustrativeExpression, {
+      x: "Gene",
+      y: "Relative",
+      text: d => Math.round(d.Relative * 100) + "%",
+      dy: -10
+    }),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+
+interpretation(
+  "Why normalisation matters",
+  `Total absolute abundance is now ${fmt(Math.round(1000 * globalMultiplier))} units. However, the relative expression profile remains unchanged. Under this idealised measurement model, sequencing alone cannot identify the global change.`
+)
+```
+
+This is an illustrative mathematical experiment,
+not an analysis of observed gene expression data.
+
+### Statistical modelling of gene expression
+
+For each gene $g$ and sample $i$, we assume a negative
+binomial sampling model:
+
+$$
+Y_{gi}\sim\operatorname{NB}(\mu_{gi},\phi_g),
+$$
+
+with
+
+$$
+\mathbb{E}[Y_{gi}]=\mu_{gi}
+$$
+
+and
+
+$$
+\operatorname{Var}(Y_{gi})
+=
+\mu_{gi}+\phi_g\mu_{gi}^{2}.
+$$
+
+The dispersion parameter $\phi_g$ accommodates variation
+beyond that represented by a Poisson distribution.
+
+The paired experimental design is represented by
+
+$$
+\log\mu_{gi}
+=
+\log s_i+
+\alpha_g+
+\gamma_{g,d(i)}+
+\beta_gT_i.
+$$
+
+Here:
+
+- $s_i$ is the estimated normalisation factor.
+- $\alpha_g$ represents baseline expression.
+- $\gamma_{g,d(i)}$ accounts for donor-specific effects.
+- $T_i$ indicates whether the sample received treatment.
+- $\beta_g$ represents the log treatment effect.
+
+Donor effects are parameterised using a reference
+donor to ensure model identifiability.
+
+The estimated treatment effect on the log2 scale is
+
+$$
+b_g=\frac{\widehat{\beta}_g}{\log 2}.
+$$
+
+The corresponding expression ratio is
+
+$$
+R_g=2^{b_g},
+$$
+
+and the estimated percentage change is
+
+$$
+C_g=100(2^{b_g}-1).
+$$
+
+### Alternative normalisation estimators
+
+We compare four established approaches to estimating
+relative sample exposure.
+
+#### Total count
+
+Let
+
+$$
+L_i=\sum_g Y_{gi}.
+$$
+
+The normalisation factor is
+
+$$
+s_i^{\mathrm{TC}}
+=
+\frac{L_i}
+{\left(\prod_j L_j\right)^{1/n}}.
+$$
+
+#### Upper quartile
+
+Let $Q_i$ denote the 75th percentile of the sample's
+count distribution after excluding features that are
+zero across all samples.
+
+Then
+
+$$
+s_i^{\mathrm{UQ}}
+=
+\frac{Q_i}
+{\left(\prod_j Q_j\right)^{1/n}}.
+$$
+
+#### Median of ratios
+
+Define the geometric reference expression
+
+$$
+R_g^{*}
+=
+\left(\prod_iY_{gi}\right)^{1/n}.
+$$
+
+The initial size factor estimate is
+
+$$
+\widetilde{s}_i
+=
+\operatorname{median}_{g:R_g^{*}>0}
+\left(\frac{Y_{gi}}{R_g^{*}}\right).
+$$
+
+The factors are subsequently rescaled to geometric
+mean one.
+
+#### Trimmed mean of M-values
+
+For sample $i$ and reference sample $r$, define
+
+$$
+M_{gi}
+=
+\log_2
+\left(
+\frac{Y_{gi}/L_i}{Y_{gr}/L_r}
+\right).
+$$
+
+The TMM adjustment is estimated from a trimmed,
+precision-weighted mean of these log ratios:
+
+$$
+\log_2 f_i
+=
+\frac{
+\sum_{g\in\mathcal{T}_i}w_{gi}M_{gi}
+}{
+\sum_{g\in\mathcal{T}_i}w_{gi}
+}.
+$$
+
+The effective library size is $L_i f_i$.
+
+All four estimators attempt to account for systematic
+differences between samples, but they impose different
+assumptions about the distribution of gene expression.
+
+The following interactive experiments investigate the
+empirical consequences of those assumptions.
+
+## Experiment 1 — Can the same data produce different conclusions?
+
+When a gene responds to treatment, its relative expression
+may increase or decrease.
+
+Researchers often summarise an experiment by counting
+the number of genes that exhibit statistically significant
+increases and decreases.
+
+But does this summary depend on how the sequencing
+observations are normalised?
+
+::: {.research-instruction}
+
+**Try this:** select total count normalisation, then
+compare it with each of the other methods.
+
+The biological observations remain unchanged.
+Only the statistical adjustment changes.
+
+:::
+
+```{ojs}
+//| echo: false
+
+viewof method = Inputs.radio(
+  methods,
+  {
+    label: "Normalisation method",
+    value: "Total count"
+  }
+)
+```
+
+```{ojs}
+//| echo: false
+
+interpretation(
+  "How this method works",
+  methodDescriptions[method]
+)
+```
+
+```{ojs}
+//| echo: false
+
+methodDiscoveries = genes.filter(
+  d => d.Method === method &&
+       d.padj < 0.05
+)
+
+up = methodDiscoveries.filter(
+  d => d.log2FoldChange > 0
+).length
+
+down = methodDiscoveries.filter(
+  d => d.log2FoldChange < 0
+).length
+
+total = methodDiscoveries.length
+
+html`
+<div class="research-metrics">
+  ${metric("Significant genes", fmt(total))}
+  ${metric(
+    "Increased expression",
+    fmt(up),
+    pct(up / total) + " of discoveries"
+  )}
+  ${metric(
+    "Decreased expression",
+    fmt(down),
+    pct(down / total) + " of discoveries"
+  )}
+</div>
+`
+```
+
+```{ojs}
+//| echo: false
+
+Plot.plot({
+  width: 760,
+  height: 240,
+  marginLeft: 155,
+  marginRight: 70,
+  style: {fontSize: "14px"},
+  x: {
+    label: "Number of significant genes",
+    domain: [0, 3000],
     grid: true
   },
   y: {
-    label: null
+    label: null,
+    domain: [
+      "Increased expression",
+      "Decreased expression"
+    ]
   },
   color: {
-    domain: ["Upregulated", "Downregulated"],
-    range: ["#0D9488", "#933B52"]
+    domain: [
+      "Increased expression",
+      "Decreased expression"
+    ],
+    range: [
+      colours.positive,
+      colours.negative
+    ]
   },
   marks: [
     Plot.barX(
       [
         {
-          Direction: "Upregulated",
-          Count: upregulated
+          Direction: "Increased expression",
+          Count: up
         },
         {
-          Direction: "Downregulated",
-          Count: downregulated
+          Direction: "Decreased expression",
+          Count: down
         }
       ],
       {
         x: "Count",
         y: "Direction",
         fill: "Direction",
-        inset: 15,
+        insetTop: 18,
+        insetBottom: 18,
         tip: true
+      }
+    ),
+    Plot.text(
+      [
+        {
+          Direction: "Increased expression",
+          Count: up
+        },
+        {
+          Direction: "Decreased expression",
+          Count: down
+        }
+      ],
+      {
+        x: "Count",
+        y: "Direction",
+        text: d => fmt(d.Count),
+        dx: 8,
+        textAnchor: "start"
       }
     ),
     Plot.ruleX([0])
@@ -203,18 +724,195 @@ Plot.plot({
 })
 ```
 
-## Discovery-set agreement
+```{ojs}
+//| echo: false
+
+interpretation(
+  "What have we learned?",
+  up > down
+    ? `Under ${method} normalisation, most statistically significant genes exhibit increased relative expression. Select total count normalisation to see how this conclusion reverses.`
+    : `Under ${method} normalisation, most statistically significant genes exhibit decreased relative expression. Each of the other three methods produces the opposite majority direction.`
+)
+```
+
+All results in this experiment use a fixed BH-adjusted
+significance threshold of 5%.
+
+The result concerns the balance of increased and decreased
+relative expression among significant genes. It does not
+establish whether total cellular RNA production increases
+or decreases.
+
+## Experiment 2 — Are researchers discovering the same genes?
+
+Two statistical methods can identify approximately the
+same number of significant genes while identifying
+different individual genes.
+
+This distinction matters because subsequent biological
+research may focus on the genes classified as significant.
+
+We now investigate how the discovery sets change when
+we alter the statistical evidence requirement and the
+minimum estimated magnitude of a biological response.
+
+### Choose the statistical assumptions
 
 ```{ojs}
 //| echo: false
 
-overlapData = [
+viewof selectedMethod = Inputs.select(
+  methods,
   {
-    Category: "Reference only",
+    label: "Method to investigate",
+    value: "Total count"
+  }
+)
+
+viewof referenceMethod = Inputs.select(
+  methods,
+  {
+    label: "Comparison method",
+    value: "Median of ratios"
+  }
+)
+```
+
+### How strong must the statistical evidence be?
+
+A stricter significance threshold requires stronger
+statistical evidence before a gene is classified as a
+discovery.
+
+The adjusted p-values account for the large number of
+statistical tests performed using the Benjamini-Hochberg
+procedure.
+
+```{ojs}
+//| echo: false
+
+viewof alpha = Inputs.radio(
+  [0.01, 0.05, 0.10],
+  {
+    label: "Adjusted p-value threshold",
+    value: 0.05,
+    format: x => ({
+      0.01: "1% — stricter",
+      0.05: "5% — conventional",
+      0.10: "10% — more permissive"
+    })[x]
+  }
+)
+```
+
+### How large must the estimated response be?
+
+Statistical significance and biological magnitude
+are different concepts.
+
+A small estimated response can be statistically
+significant, while a large estimated response can
+remain uncertain.
+
+```{ojs}
+//| echo: false
+
+viewof fold = Inputs.select(
+  [1, 1.1, 1.25, 1.5, 2, 4],
+  {
+    label: "Minimum estimated response",
+    value: 1,
+    format: x => x === 1
+      ? "Any estimated magnitude"
+      : "At least " + x + "-fold"
+  }
+)
+```
+
+```{ojs}
+//| echo: false
+
+interpretation(
+  "Your selected magnitude requirement",
+  fold === 1
+    ? "No minimum magnitude is imposed. Genes are classified using the selected adjusted significance threshold alone."
+    : `A gene must exhibit an estimated increase of at least ${(100 * (fold - 1)).toFixed(1)}% or a decrease of at least ${(100 * (1 - 1 / fold)).toFixed(1)}%, as well as meeting the adjusted significance threshold.`
+)
+```
+
+### Compare the resulting discoveries
+
+```{ojs}
+//| echo: false
+
+qualifies = d =>
+  d.padj < alpha &&
+  Math.abs(d.log2FoldChange) >= Math.log2(fold)
+
+selectedDiscoveries = genes.filter(
+  d => d.Method === selectedMethod &&
+       qualifies(d)
+)
+
+comparisonDiscoveries = genes.filter(
+  d => d.Method === referenceMethod &&
+       qualifies(d)
+)
+
+selectedSet = new Set(
+  selectedDiscoveries.map(d => d.Gene)
+)
+
+comparisonSet = new Set(
+  comparisonDiscoveries.map(d => d.Gene)
+)
+
+shared = selectedDiscoveries.filter(
+  d => comparisonSet.has(d.Gene)
+).length
+
+gained = selectedSet.size - shared
+
+lost = comparisonSet.size - shared
+
+union = shared + gained + lost
+
+agreement = union > 0
+  ? shared / union
+  : null
+
+html`
+<div class="research-metrics">
+  ${metric(
+    selectedMethod + " discoveries",
+    fmt(selectedSet.size)
+  )}
+  ${metric(
+    referenceMethod + " discoveries",
+    fmt(comparisonSet.size)
+  )}
+  ${metric("Shared discoveries", fmt(shared))}
+  ${metric(
+    "Discovery-set agreement",
+    agreement === null
+      ? "Undefined"
+      : pct(agreement),
+    "Jaccard similarity"
+  )}
+</div>
+`
+```
+
+```{ojs}
+//| echo: false
+
+overlap = [
+  {
+    Category: "Comparison method only",
     Count: lost
   },
   {
-    Category: "Shared discoveries",
+    Category: "Both methods",
     Count: shared
   },
   {
@@ -224,139 +922,540 @@ overlapData = [
 ]
 
 Plot.plot({
-  height: 280,
-  marginLeft: 155,
+  width: 760,
+  height: 290,
+  marginLeft: 175,
+  marginRight: 70,
+  style: {fontSize: "13px"},
   x: {
-    label: "Number of discoveries",
+    label: "Number of genes",
     grid: true
   },
   y: {
     label: null,
-    domain: overlapData.map(d => d.Category)
+    domain: overlap.map(d => d.Category)
   },
   color: {
-    domain: overlapData.map(d => d.Category),
-    range: ["#933B52", "#64748B", "#0D9488"]
+    domain: overlap.map(d => d.Category),
+    range: [
+      colours.negative,
+      colours.neutral,
+      colours.positive
+    ]
   },
   marks: [
-    Plot.barX(overlapData, {
+    Plot.barX(overlap, {
       x: "Count",
       y: "Category",
       fill: "Category",
-      inset: 12,
+      insetTop: 12,
+      insetBottom: 12,
       tip: true
+    }),
+    Plot.text(overlap, {
+      x: "Count",
+      y: "Category",
+      text: d => fmt(d.Count),
+      dx: 8,
+      textAnchor: "start"
     }),
     Plot.ruleX([0])
   ]
 })
 ```
 
-## Gene-level investigation
+```{ojs}
+//| echo: false
 
-Select an individual Ensembl gene identifier to examine
-its estimated treatment effect under all four
-normalisation specifications.
+interpretation(
+  "What have we learned?",
+  union === 0
+    ? "Neither method identifies genes satisfying your selected criteria. Relax the significance or magnitude requirement to investigate their agreement."
+    : `Of the ${fmt(union)} genes identified by at least one of these methods, ${fmt(shared)} (${pct(agreement)}) are identified by both. Changing the normalisation method changes the classification of ${fmt(gained + lost)} genes under your selected criteria.`
+)
+```
+
+### How robust are discoveries across all four methods?
+
+The preceding comparison examines two methods at a time.
+
+We can also investigate how many genes satisfy your
+selected criteria under all four normalisation methods.
 
 ```{ojs}
 //| echo: false
 
-geneIDs = Array.from(
-  new Set(genes.map(d => d.Gene))
-).sort()
+qualifyingCounts = {
+  const counts = new Map()
+  for (const d of genes) {
+    if (qualifies(d)) {
+      counts.set(
+        d.Gene,
+        (counts.get(d.Gene) || 0) + 1
+      )
+    }
+  }
+  return counts
+}
 
-viewof selectedGene = Inputs.text({
-  label: "Ensembl gene identifier",
-  value: geneIDs[0],
-  datalist: geneIDs
+allFour = Array.from(
+  qualifyingCounts.values()
+).filter(n => n === 4).length
+
+someMethods = Array.from(
+  qualifyingCounts.values()
+).filter(n => n > 0 && n < 4).length
+
+none = geneCount - allFour - someMethods
+
+robustnessData = [
+  {
+    Category: "All four methods",
+    Count: allFour
+  },
+  {
+    Category: "Some methods only",
+    Count: someMethods
+  },
+  {
+    Category: "No methods",
+    Count: none
+  }
+]
+```
+
+```{ojs}
+//| echo: false
+
+robustnessSegments = {
+  let cumulative = 0
+
+  return robustnessData.map(d => {
+    const start = cumulative
+    const proportion = d.Count / geneCount
+
+    cumulative += proportion
+
+    return {
+      ...d,
+      Start: start,
+      End: cumulative,
+      Midpoint: (start + cumulative) / 2,
+      Proportion: proportion
+    }
+  })
+}
+
+Plot.plot({
+  width: 760,
+  height: 165,
+  marginTop: 15,
+  marginBottom: 45,
+  marginLeft: 25,
+  marginRight: 25,
+  style: {fontSize: "13px"},
+  x: {
+    label: "Proportion of tested genes",
+    labelAnchor: "center",
+    domain: [0, 1],
+    ticks: 5,
+    tickFormat: d => Math.round(d * 100) + "%"
+  },
+  y: {
+    axis: null
+  },
+  color: {
+    domain: [
+      "All four methods",
+      "Some methods only",
+      "No methods"
+    ],
+    range: [
+      colours.positive,
+      colours.sensitivity,
+      colours.neutral
+    ],
+    legend: true
+  },
+  marks: [
+    Plot.barX(robustnessSegments, {
+      x1: "Start",
+      x2: "End",
+      y: () => "Genes",
+      fill: "Category",
+      insetTop: 15,
+      insetBottom: 15
+    }),
+    Plot.text(
+      robustnessSegments.filter(
+        d => d.Proportion >= 0.07
+      ),
+      {
+        x: "Midpoint",
+        y: () => "Genes",
+        text: d =>
+          (100 * d.Proportion).toFixed(1) + "%",
+        fill: "white",
+        fontWeight: "bold",
+        fontSize: 13
+      }
+    )
+  ]
 })
+```
+
+```{ojs}
+//| echo: false
+
+html`
+<div class="research-metrics">
+  ${metric("All four methods", fmt(allFour))}
+  ${metric("Some methods only", fmt(someMethods))}
+  ${metric("No methods", fmt(none))}
+</div>
+`
+```
+
+```{ojs}
+//| echo: false
+
+interpretation(
+  "Why does this matter?",
+  allFour + someMethods === 0
+    ? "No genes satisfy the current discovery criteria."
+    : `${pct(someMethods / (allFour + someMethods))} of genes satisfying your criteria under at least one method do not satisfy them under every method. These discoveries are sensitive to the choice of normalisation.`
+)
+```
+
+Agreement does not establish biological accuracy.
+The additional magnitude restriction is a descriptive
+filter on estimated effects, not a formal test against
+a nonzero biological effect threshold.
+
+## Experiment 3 — How does this affect individual genes?
+
+The aggregate results demonstrate that normalisation
+can influence scientific conclusions.
+
+We now examine five actual genes that illustrate
+different forms of statistical robustness and uncertainty.
+
+You do not need to know any gene identifiers to use
+this experiment.
+
+### Choose a guided scientific example
+
+```{ojs}
+//| echo: false
+
+viewof exampleGene = Inputs.radio(
+  examples.map(d => d.Gene),
+  {
+    label: "Choose an example",
+    value: examples[0].Gene,
+    format: id => {
+      const d = examples.find(x => x.Gene === id)
+      return d.Symbol + " — " + d.Category
+    }
+  }
+)
+```
+
+```{ojs}
+//| echo: false
+
+viewof geneMode = Inputs.radio(
+  ["Guided example", "Search all genes"],
+  {
+    label: "Selection mode",
+    value: "Guided example"
+  }
+)
+
+annotationByID = new Map(
+  annotations.map(d => [d.Gene, d])
+)
+
+viewof searchedGene = Inputs.select(
+  annotations.map(d => d.Gene),
+  {
+    label: "All tested genes",
+    value: examples[0].Gene,
+    format: id => {
+      const d = annotationByID.get(id)
+      return d.Symbol
+        ? d.Symbol + " (" + id + ")"
+        : id
+    }
+  }
+)
+
+activeGene = geneMode === "Guided example"
+  ? exampleGene
+  : searchedGene
+
+activeAnnotation = annotationByID.get(activeGene)
+
+activeExample = examples.find(
+  d => d.Gene === activeGene
+)
+```
+
+```{ojs}
+//| echo: false
+
+html`
+<div class="research-gene">
+  <h3>${activeAnnotation.Symbol || activeGene}</h3>
+  <p>${activeAnnotation.GeneName ||
+    "Human-readable gene name unavailable"}</p>
+  <small>${activeGene}</small>
+  <p>${activeExample
+    ? activeExample.Explanation
+    : "Compare the estimated response across all four normalisation methods."}</p>
+</div>
+`
+```
+
+### How strongly does this gene respond to treatment?
+
+Each dot in the following chart represents the estimated
+treatment response under a particular normalisation
+method.
+
+The horizontal lines represent nominal 95% confidence
+intervals, indicating the uncertainty associated with
+each estimate.
+
+The dashed vertical line represents no estimated
+treatment effect.
+
+```{ojs}
+//| echo: false
+
+viewof effectScale = Inputs.radio(
+  [
+    "Percentage change",
+    "Expression ratio",
+    "Log2 fold change"
+  ],
+  {
+    label: "Display treatment effect as",
+    value: "Percentage change"
+  }
+)
+
+transformEffect = x => {
+  if (effectScale === "Percentage change")
+    return expressionChange(x)
+
+  if (effectScale === "Expression ratio")
+    return 2 ** x
+
+  return x
+}
+
+noEffect = effectScale === "Expression ratio"
+  ? 1
+  : 0
 
 geneResults = genes.filter(
-  d => d.Gene === selectedGene.trim()
+  d => d.Gene === activeGene
 ).map(d => ({
   ...d,
-  Lower: d.log2FoldChange - 1.96 * d.lfcSE,
-  Upper: d.log2FoldChange + 1.96 * d.lfcSE
+  Effect: transformEffect(d.log2FoldChange),
+  Lower: transformEffect(
+    d.log2FoldChange - 1.96 * d.lfcSE
+  ),
+  Upper: transformEffect(
+    d.log2FoldChange + 1.96 * d.lfcSE
+  ),
+  Significant: d.padj < 0.05
+    ? "Significant"
+    : "Not significant"
 }))
 ```
 
 ```{ojs}
 //| echo: false
 
-geneResults.length === 0
-  ? "Gene identifier not found in the testing universe."
-  : Plot.plot({
-      height: 300,
-      marginLeft: 140,
-      x: {
-        label: "Estimated log2 fold change",
-        grid: true
-      },
-      y: {
-        label: null,
-        domain: methods
-      },
-      marks: [
-        Plot.ruleX([0], {
-          strokeDasharray: "4,4"
-        }),
-        Plot.ruleY(geneResults, {
-          y: "Method",
-          x1: "Lower",
-          x2: "Upper",
-          stroke: "#164E63",
-          strokeWidth: 2
-        }),
-        Plot.dot(geneResults, {
-          x: "log2FoldChange",
-          y: "Method",
-          fill: "#0D9488",
-          r: 5,
-          tip: true
-        })
-      ]
+Plot.plot({
+  width: 760,
+  height: 320,
+  marginLeft: 145,
+  marginRight: 35,
+  style: {fontSize: "14px"},
+  x: {
+    label: effectScale,
+    grid: true
+  },
+  y: {
+    label: null,
+    domain: methods
+  },
+  color: {
+    domain: [
+      "Significant",
+      "Not significant"
+    ],
+    range: [
+      colours.positive,
+      colours.neutral
+    ],
+    legend: true
+  },
+  marks: [
+    Plot.ruleX([noEffect], {
+      strokeDasharray: "4,4",
+      stroke: colours.neutral
+    }),
+    Plot.ruleY(geneResults, {
+      y: "Method",
+      x1: "Lower",
+      x2: "Upper",
+      stroke: colours.primary,
+      strokeWidth: 2
+    }),
+    Plot.dot(geneResults, {
+      x: "Effect",
+      y: "Method",
+      fill: "Significant",
+      r: 6,
+      tip: true
     })
-```
-
-```{ojs}
-//| echo: false
-
-Inputs.table(geneResults, {
-  columns: [
-    "Method",
-    "baseMean",
-    "log2FoldChange",
-    "lfcSE",
-    "pvalue",
-    "padj"
-  ],
-  format: {
-    baseMean: x => x.toFixed(2),
-    log2FoldChange: x => x.toFixed(5),
-    lfcSE: x => x.toFixed(5),
-    pvalue: x => x.toExponential(3),
-    padj: x => x.toExponential(3)
-  }
+  ]
 })
 ```
 
-The intervals are nominal 95% Wald confidence intervals.
-They do not incorporate uncertainty in estimated
-normalisation factors or adjust for multiple comparisons.
+```{ojs}
+//| echo: false
 
-## Systematic displacement and direction sensitivity
+Inputs.table(
+  geneResults.map(d => ({
+    Method: d.Method,
+    "Estimated change":
+      signed(expressionChange(d.log2FoldChange)) + "%",
+    "Expression ratio":
+      (2 ** d.log2FoldChange).toFixed(3),
+    "Adjusted p-value":
+      d.padj.toExponential(3),
+    "Significant at 5%":
+      d.padj < 0.05 ? "Yes" : "No"
+  })),
+  {
+    rows: 4,
+    select: false
+  }
+)
+```
+
+### What can we conclude about this gene?
 
 ```{ojs}
 //| echo: false
 
-curve = FileAttachment(
-  "data/asthma-displacement-curve.csv"
-).csv({typed: true})
+significantMethods = geneResults.filter(
+  d => d.padj < 0.05
+).length
+
+positiveMethods = geneResults.filter(
+  d => d.log2FoldChange > 0
+).length
+
+negativeMethods = geneResults.filter(
+  d => d.log2FoldChange < 0
+).length
+
+minChange = Math.min(
+  ...geneResults.map(
+    d => expressionChange(d.log2FoldChange)
+  )
+)
+
+maxChange = Math.max(
+  ...geneResults.map(
+    d => expressionChange(d.log2FoldChange)
+  )
+)
+
+geneInterpretation = {
+  const magnitude =
+    `The estimated change in relative expression ranges from ${signed(minChange)}% to ${signed(maxChange)}% across the four methods. `
+
+  const direction =
+    positiveMethods > 0 && negativeMethods > 0
+      ? "Even the estimated direction of the response depends on the normalisation method. "
+      : positiveMethods === 4
+        ? "All four methods estimate increased expression. "
+        : negativeMethods === 4
+          ? "All four methods estimate decreased expression. "
+          : "Some estimates are exactly zero. "
+
+  const evidence =
+    significantMethods === 4
+      ? "All four methods identify a statistically significant response at the 5% adjusted significance threshold."
+      : significantMethods === 0
+        ? "None of the four methods identifies a statistically significant response. This does not establish that the gene has no biological response."
+        : `Only ${significantMethods} of the four methods identify a statistically significant response. The discovery classification therefore depends on normalisation.`
+
+  return magnitude + direction + evidence
+}
+```
+
+```{ojs}
+//| echo: false
+
+interpretation(
+  "Scientific interpretation",
+  geneInterpretation
+)
+```
+
+::: {.research-instruction}
+
+**Suggested investigation**
+
+Compare SPARCL1 with CAPZB, then compare FN1 with CELSR1.
+
+Notice the distinction between:
+
+- The estimated magnitude of a response.
+- The estimated direction of a response.
+- The strength of statistical evidence.
+- The stability of these conclusions across methods.
+
+These are related but distinct statistical properties.
+
+:::
+
+The confidence intervals are nominal 95% Wald intervals.
+They do not incorporate uncertainty in estimated
+normalisation factors or adjust for multiple comparisons.
+
+The guided examples were selected deliberately to illustrate
+different statistical behaviours. They are not a random
+or representative sample of genes.
+
+## Experiment 4 — Why can small statistical changes affect many genes?
+
+Our empirical analysis reveals that changing normalisation
+methods produces an approximately constant displacement
+in estimated log2 treatment effects across genes.
+
+A relatively small displacement can change the estimated
+direction of many genes because their reference effects
+are concentrated near zero.
+
+### Explore the mechanism
+
+```{ojs}
+//| echo: false
 
 viewof delta = Inputs.range(
   [-0.25, 0.25],
   {
-    label: "Hypothetical log2 effect displacement",
-    value: -0.081859,
+    label: "Systematic log2 effect displacement",
+    value: -0.082,
     step: 0.001
   }
 )
@@ -372,16 +1471,140 @@ directionChanges = referenceEffects.filter(
 
 directionProportion =
   directionChanges / referenceEffects.length
+```
+
+```{ojs}
+//| echo: false
+
+html`
+<div class="research-metrics">
+  ${metric(
+    "Systematic effect multiplier",
+    (2 ** delta).toFixed(4)
+  )}
+  ${metric(
+    "Predicted direction changes",
+    fmt(directionChanges)
+  )}
+  ${metric(
+    "Proportion of tested genes",
+    pct(directionProportion)
+  )}
+</div>
+`
+```
+
+### Where do the direction changes occur?
+
+The shaded interval in the following chart contains
+reference treatment effects that change sign under
+your selected displacement.
+
+The chart focuses on estimated effects close to zero,
+where directional instability occurs.
+
+```{ojs}
+//| echo: false
+
+nearZero = referenceEffects.filter(
+  d => Math.abs(d.log2FoldChange) <= 0.5
+)
 
 Plot.plot({
-  height: 350,
-  marginLeft: 75,
+  width: 760,
+  height: 300,
+  marginLeft: 65,
+  style: {fontSize: "13px"},
   x: {
-    label: "Systematic log2 displacement",
+    label: "Reference estimated log2 fold change",
+    domain: [-0.5, 0.5],
     grid: true
   },
   y: {
-    label: "Proportion changing direction",
+    label: "Number of genes",
+    grid: true
+  },
+  marks: [
+    Plot.rectY(
+      nearZero,
+      Plot.binX(
+        {y: "count"},
+        {
+          x: "log2FoldChange",
+          thresholds: 50,
+          fill: colours.primary,
+          fillOpacity: 0.55
+        }
+      )
+    ),
+    Plot.rect(
+      [{
+        Left: Math.min(0, -delta),
+        Right: Math.max(0, -delta)
+      }],
+      {
+        x1: "Left",
+        x2: "Right",
+        fill: colours.sensitivity,
+        fillOpacity: 0.25
+      }
+    ),
+    Plot.ruleX([0], {
+      stroke: colours.neutral,
+      strokeDasharray: "4,4"
+    }),
+    Plot.ruleX([-delta], {
+      stroke: colours.sensitivity,
+      strokeWidth: 2
+    }),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+### How sensitive is this experiment?
+
+The following curve measures the proportion of tested
+genes predicted to change estimated direction for
+different systematic displacements.
+
+A steep curve near zero indicates that even a small
+statistical adjustment can change the estimated direction
+of many genes.
+
+```{ojs}
+//| echo: false
+
+observedMethods = [
+  {
+    Method: "Total count",
+    Displacement: -0.08185939197,
+    Proportion: 1687 / geneCount
+  },
+  {
+    Method: "Upper quartile",
+    Displacement: 0.02689472694,
+    Proportion: 580 / geneCount
+  },
+  {
+    Method: "TMM",
+    Displacement: -0.01500279434,
+    Proportion: 308 / geneCount
+  }
+]
+
+Plot.plot({
+  width: 760,
+  height: 390,
+  marginLeft: 75,
+  marginRight: 35,
+  style: {fontSize: "13px"},
+  x: {
+    label: "Systematic log2 effect displacement",
+    grid: true
+  },
+  y: {
+    label: "Genes changing estimated direction",
     percent: true,
     grid: true
   },
@@ -389,12 +1612,19 @@ Plot.plot({
     Plot.lineY(curve, {
       x: "Displacement",
       y: "ProportionChanged",
-      stroke: "#164E63",
+      stroke: colours.primary,
       strokeWidth: 2
     }),
     Plot.ruleX([delta], {
-      stroke: "#D97706",
+      stroke: colours.sensitivity,
       strokeDasharray: "4,4"
+    }),
+    Plot.dot(observedMethods, {
+      x: "Displacement",
+      y: "Proportion",
+      fill: colours.positive,
+      r: 5,
+      tip: true
     }),
     Plot.dot(
       [{
@@ -404,54 +1634,304 @@ Plot.plot({
       {
         x: "x",
         y: "y",
-        fill: "#D97706",
-        r: 6
+        fill: colours.sensitivity,
+        r: 7
       }
     )
   ]
 })
 ```
 
+The blue curve represents the mathematical prediction
+derived from the empirical reference effect distribution.
+
+The green points represent observed direction changes
+from the three alternative fitted normalisation models.
+
+The orange point represents your selected hypothetical
+displacement.
+
 ```{ojs}
 //| echo: false
 
-Inputs.table([
-  {
-    Measure: "Predicted direction changes",
-    Value: directionChanges.toLocaleString()
-  },
-  {
-    Measure: "Proportion of tested genes",
-    Value: (100 * directionProportion).toFixed(2) + "%"
-  }
-])
+interpretation(
+  "What does your selected displacement imply?",
+  `A systematic displacement of ${delta.toFixed(3)} on the log2 scale multiplies estimated expression ratios by ${(2 ** delta).toFixed(4)}. Under the constant-displacement approximation, ${fmt(directionChanges)} of the ${fmt(geneCount)} tested genes (${pct(directionProportion)}) change estimated direction. This is not equivalent to a change in statistical significance.`
+)
 ```
 
-## Interpretation and limitations
+### Can the mathematical approximation predict actual changes?
 
-The analyses demonstrate sensitivity to alternative
-normalisation assumptions within the same biological
-experiment.
+Our analysis compares the analytical prediction against
+the individual gene effects obtained by refitting the
+negative binomial models.
 
-Agreement between methods does not establish biological
-accuracy. Similarly, disagreement does not establish
+| Normalisation | Predicted | Observed | Correctly identified |
+|---|---:|---:|---:|
+| Total count | 1,690 | 1,687 | 1,686 |
+| Upper quartile | 585 | 580 | 580 |
+| TMM | 310 | 308 | 308 |
+| Total | 2,585 | 2,575 | 2,574 |
+
+The approximation correctly identifies 2,574 of the
+2,575 observed direction changes, with 11 additional
+incorrect predictions.
+
+This suggests that much of the observed normalisation
+sensitivity can be represented using a comparatively
+simple mathematical displacement.
+
+The results are an internal evaluation using the same
+dataset, rather than an independent validation.
+
+## Mathematical insights: propagation of normalisation perturbations
+
+### Regression offset sensitivity
+
+Write the negative binomial regression model in matrix
+form as
+
+$$
+\boldsymbol{\eta}_g
+=
+X\boldsymbol{\theta}_g+\mathbf{o},
+$$
+
+where $X$ represents the experimental design and
+$\mathbf{o}=\log\mathbf{s}$ represents the normalisation
+offsets.
+
+Suppose an alternative normalisation estimator produces
+an offset perturbation $\mathbf{h}$:
+
+$$
+\mathbf{o}^{*}=\mathbf{o}+\mathbf{h}.
+$$
+
+Holding dispersion fixed, an expected-information
+approximation to the coefficient displacement is
+
+$$
+d\widehat{\boldsymbol{\theta}}_g
+\approx
+-(X^\top W_gX)^{-1}
+X^\top W_g\mathbf{h},
+$$
+
+where
+
+$$
+W_g=
+\operatorname{diag}
+\left(
+\frac{\mu_{gi}}{1+\phi_g\mu_{gi}}
+\right).
+$$
+
+This expression demonstrates that normalisation
+sensitivity depends on the experimental design,
+gene-specific information and the structure of the
+offset perturbation.
+
+### Exact coefficient displacement
+
+Suppose the offset perturbation lies entirely within
+the column space of the experimental design:
+
+$$
+\mathbf{h}=X\mathbf{a}.
+$$
+
+Then
+
+$$
+X\boldsymbol{\theta}_g+\mathbf{o}
+=
+X(\boldsymbol{\theta}_g-\mathbf{a})
++\mathbf{o}+\mathbf{h}.
+$$
+
+The fitted linear predictor remains unchanged.
+
+Under an otherwise identical, identifiable,
+unpenalised regression model, this implies
+
+$$
+\boxed{
+\widehat{\boldsymbol{\theta}}_g^{*}
+=
+\widehat{\boldsymbol{\theta}}_g-\mathbf{a}
+}
+$$
+
+The displacement is common across genes.
+
+More generally, decompose the offset perturbation as
+
+$$
+\mathbf{h}=X\mathbf{a}+\mathbf{r}.
+$$
+
+The approximate coefficient displacement becomes
+
+$$
+d\widehat{\boldsymbol{\theta}}_g
+\approx
+-\mathbf{a}
+-
+(X^\top W_gX)^{-1}X^\top W_g\mathbf{r}.
+$$
+
+The first term represents a common displacement.
+The second represents a gene-specific discrepancy.
+
+This provides a mathematical framework for interpreting
+the approximately constant displacement observed in
+our empirical analysis.
+
+The general information-weighted approximation has
+not been independently evaluated in this investigation.
+
+### Empirical agreement
+
+| Normalisation | Predicted displacement | Observed mean displacement |
+|---|---:|---:|
+| Total count | -0.081859 | -0.081918 |
+| Upper quartile | 0.026895 | 0.026799 |
+| TMM | -0.015003 | -0.014904 |
+
+The predicted displacements use the average paired
+normalisation-factor contrasts relative to the
+median-of-ratios reference.
+
+The observed displacements are calculated from
+16,139 fitted gene-level treatment effects.
+
+### Directional sensitivity
+
+Let $b_g$ denote the reference estimated log2
+treatment effect.
+
+Under a common displacement $\delta$,
+
+$$
+b_g^{*}=b_g+\delta.
+$$
+
+Define the empirical directional sensitivity function
+
+$$
+S_G(\delta)
+=
+\frac{1}{G}
+\sum_{g=1}^{G}
+\mathbf{1}
+\left[b_g(b_g+\delta)<0\right].
+$$
+
+For a continuous distribution of estimated effects
+with cumulative distribution function $F$,
+
+$$
+S(\delta)=
+\begin{cases}
+F(0)-F(-\delta), & \delta>0,\\
+F(-\delta)-F(0), & \delta<0,\\
+0, & \delta=0.
+\end{cases}
+$$
+
+If the density $f$ is continuous near zero, a
+first-order Taylor expansion gives
+
+$$
+\boxed{
+S(\delta)\approx f(0)|\delta|
+}
+$$
+
+This result provides a useful interpretation.
+
+The sensitivity of estimated effect direction depends
+both on the magnitude of the statistical perturbation
+and on the concentration of estimated effects near zero.
+
+A small systematic perturbation can therefore have
+substantial consequences in a high-dimensional
+experiment containing many weak estimated responses.
+
+Our empirical approximation correctly identifies
+2,574 of 2,575 observed gene-method direction changes,
+with 11 additional incorrect predictions.
+
+These results demonstrate internal predictive agreement,
+rather than independent validation or biological accuracy.
+
+## Conclusion
+
+This investigation demonstrates how statistical measurement assumptions can propagate through high-dimensional regression models and influence scientific interpretation.
+
+Using 16,139 genomic features from a paired glucocorticoid treatment experiment, we identify three distinct forms of inferential sensitivity: changes in estimated effect magnitude, changes in estimated effect direction and changes in statistical discovery classification.
+
+Although the alternative normalisation methods produce almost identical rankings of estimated treatment effects, approximately 35% of genes identified as significant by at least one method are not significant under every method.
+
+The mathematical analysis provides an explanation for this behaviour through the relationship between regression offsets, experimental design and the distribution of estimated treatment effects.
+
+A simple displacement approximation correctly identifies almost every observed change in estimated effect direction across the alternative fitted models within this experiment.
+
+These findings illustrate why scientific robustness cannot be assessed solely through conventional significance thresholds. Understanding how statistical assumptions propagate through an inferential system can provide additional insight into the stability and interpretation of scientific discoveries.
+
+The investigation also demonstrates how mathematical reasoning, reproducible statistical computation and interactive visualisation can be combined to make complex scientific problems more accessible.
+
+The results are specific to the experimental data and modelling assumptions examined. Further simulation and independent empirical validation would be required to establish their general applicability.
+
+## Limitations and ongoing research
+
+This analysis examines eight samples from four biological
+donors within one underlying experiment.
+
+Agreement across normalisation methods does not establish
+biological accuracy, and disagreement does not establish
 which method is incorrect.
 
-The minimum effect-size control applies a descriptive
-filter to the estimated effects. It is not a formal
-hypothesis test against a nonzero effect-size threshold,
-nor does it establish FDR control within the filtered
-subset.
+Conventional RNA sequencing measures relative abundance.
+Absolute changes in cellular RNA production cannot be
+identified without additional assumptions or suitable
+external references.
 
-The study contains four biological donors. Independent
-validation and controlled simulation are required before
-generalising the findings.
+The mathematical displacement approximation requires
+further theoretical investigation, controlled simulation
+and independent empirical validation.
 
-## Data source
+The analysis is a research-in-progress investigation,
+not a completed independent replication of the original
+publication.
+
+## Reproducibility and data sources
+
+The statistical analysis was performed in R using
+Bioconductor and paired negative binomial regression
+models.
+
+The interactive graphics interrogate precomputed model
+results. Changing the controls does not refit the models.
+
+Gene annotations were obtained using `org.Hs.eg.db`
+version 3.22.0. Human-readable gene symbols were resolved
+for 13,798 of the 16,139 tested features. All tested
+features remain in the statistical analysis.
+
+### Original research
 
 Himes et al. (2014). RNA-Seq Transcriptome Profiling
 Identifies CRISPLD2 as a Glucocorticoid Responsive Gene
 that Modulates Cytokine Function in Airway Smooth Muscle
-Cells. PLOS ONE, 9(6), e99625.
+Cells. *PLOS ONE*, 9(6), e99625.
 
-https://doi.org/10.1371/journal.pone.0099625
+<https://doi.org/10.1371/journal.pone.0099625>
+
+### Data accession
+
+Gene Expression Omnibus: GSE52778.
+
+<https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778>

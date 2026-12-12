@@ -1,18 +1,63 @@
 ---
-title: "Research Programme"
+title: "Research Investigations"
+subtitle: "Mathematical reasoning, statistical computation and scientific insight"
+toc: false
 ---
 
-## Genomic reproducibility
+This research programme explores statistical problems
+arising in biological science, scientific discovery
+and quantitative analysis.
 
-[Beyond Statistical Significance](papers/01-genomic-reproducibility/index.qmd)
+Each investigation combines mathematical formulation,
+reproducible statistical computation and interactive
+visualisation to examine the mechanisms underlying
+scientific and statistical inference.
 
-Investigating the predictive reliability of differential
-gene expression across independent studies.
+## Published investigations
 
-## Future research
+### 01 — The Sensitivity of Genomic Discoveries to Statistical Assumptions
 
-- High-dimensional statistical inference
-- Hierarchical Bayesian modelling
-- Genomic heterogeneity
+**High-dimensional inference · Genomics · Mathematical sensitivity analysis**
+
+An empirical and mathematical investigation of how
+alternative normalisation assumptions influence the
+interpretation of RNA sequencing experiments.
+
+Using 16,139 genomic features from a paired glucocorticoid
+treatment experiment, the analysis examines the propagation
+of statistical perturbations through negative binomial
+regression models and the resulting stability of
+scientific discoveries.
+
+The investigation demonstrates that approximately 35%
+of genes identified as significant under at least one
+normalisation method are not significant under every
+method.
+
+[Explore the research investigation](papers/01-genomic-reproducibility/discovery-explorer.qmd){.btn .btn-primary}
+
+## Research in development
+
+### 02 — The Winner's Curse and Scientific Replication
+
+**Conditional distributions · Selection bias · Bayesian inference**
+
+A mathematical investigation of why statistically
+significant discoveries can exaggerate underlying
+effects and how statistical inference can improve
+the prediction of scientific replication.
+
+### Future research directions
+
+- Statistical learning and predictive calibration
+- Hierarchical Bayesian inference
+- Causal inference and treatment effectiveness
 - Survival and longitudinal analysis
-- Causal inference in biological systems
+- Extreme value theory
+- High-dimensional statistical inference
+
+## Statistical visualisation
+
+The [Visualisation Atlas](visualisation-lab/index.qmd)
+provides complementary interactive demonstrations
+of fundamental and advanced statistical concepts.
