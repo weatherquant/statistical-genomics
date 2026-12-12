@@ -1,0 +1,457 @@
+---
+title: "Genomic Discovery Explorer"
+subtitle: "Normalisation sensitivity in human airway smooth muscle"
+format: html
+toc: true
+---
+
+## Research context
+
+This interactive investigation examines the sensitivity
+of differential gene expression discoveries to alternative
+RNA sequencing normalisation estimators.
+
+The analysis uses GSE52778, comprising four biological
+donors with paired untreated and dexamethasone-treated
+airway smooth muscle samples.
+
+Four negative binomial model specifications were fitted
+across a common universe of 16,139 genomic features.
+
+## Explore the empirical results
+
+Select a normalisation estimator, adjusted significance
+threshold and minimum absolute estimated log2 fold change.
+
+The statistical models have been fitted in R.
+The interactive controls interrogate the precomputed
+results rather than refitting the models.
+
+```{ojs}
+//| echo: false
+
+genes = FileAttachment(
+  "data/asthma-gene-effects.csv"
+).csv({typed: true})
+
+methods = [
+  "Total count",
+  "Upper quartile",
+  "Median of ratios",
+  "TMM"
+]
+
+viewof method = Inputs.select(
+  methods,
+  {
+    label: "Normalisation estimator",
+    value: "Median of ratios"
+  }
+)
+
+viewof referenceMethod = Inputs.select(
+  methods,
+  {
+    label: "Comparison estimator",
+    value: "Median of ratios"
+  }
+)
+
+viewof fdr = Inputs.range(
+  [0.001, 0.10],
+  {
+    label: "BH-adjusted significance threshold",
+    value: 0.05,
+    step: 0.001
+  }
+)
+
+viewof minEffect = Inputs.range(
+  [0, 3],
+  {
+    label: "Minimum absolute log2 fold change",
+    value: 0,
+    step: 0.05
+  }
+)
+
+selectedResults = genes.filter(
+  d => d.Method === method
+)
+
+referenceResults = genes.filter(
+  d => d.Method === referenceMethod
+)
+
+discoveries = selectedResults.filter(
+  d => d.padj < fdr &&
+    Math.abs(d.log2FoldChange) >= minEffect
+)
+
+referenceDiscoveries = referenceResults.filter(
+  d => d.padj < fdr &&
+    Math.abs(d.log2FoldChange) >= minEffect
+)
+
+selectedSet = new Set(
+  discoveries.map(d => d.Gene)
+)
+
+referenceSet = new Set(
+  referenceDiscoveries.map(d => d.Gene)
+)
+
+shared = discoveries.filter(
+  d => referenceSet.has(d.Gene)
+).length
+
+gained = discoveries.length - shared
+
+lost = referenceDiscoveries.length - shared
+
+unionSize = shared + gained + lost
+
+jaccard = unionSize > 0
+  ? shared / unionSize
+  : null
+
+upregulated = discoveries.filter(
+  d => d.log2FoldChange > 0
+).length
+
+downregulated = discoveries.filter(
+  d => d.log2FoldChange < 0
+).length
+```
+
+```{ojs}
+//| echo: false
+
+Inputs.table([
+  {
+    Measure: "Selected method discoveries",
+    Value: discoveries.length.toLocaleString()
+  },
+  {
+    Measure: "Upregulated",
+    Value: upregulated.toLocaleString()
+  },
+  {
+    Measure: "Downregulated",
+    Value: downregulated.toLocaleString()
+  },
+  {
+    Measure: "Shared discoveries",
+    Value: shared.toLocaleString()
+  },
+  {
+    Measure: "Additional discoveries",
+    Value: gained.toLocaleString()
+  },
+  {
+    Measure: "Lost discoveries",
+    Value: lost.toLocaleString()
+  },
+  {
+    Measure: "Jaccard similarity",
+    Value: jaccard === null
+      ? "Undefined"
+      : jaccard.toFixed(4)
+  }
+])
+```
+
+```{ojs}
+//| echo: false
+
+Plot.plot({
+  height: 280,
+  marginLeft: 140,
+  x: {
+    label: "Number of genomic features",
+    grid: true
+  },
+  y: {
+    label: null
+  },
+  color: {
+    domain: ["Upregulated", "Downregulated"],
+    range: ["#0D9488", "#933B52"]
+  },
+  marks: [
+    Plot.barX(
+      [
+        {
+          Direction: "Upregulated",
+          Count: upregulated
+        },
+        {
+          Direction: "Downregulated",
+          Count: downregulated
+        }
+      ],
+      {
+        x: "Count",
+        y: "Direction",
+        fill: "Direction",
+        inset: 15,
+        tip: true
+      }
+    ),
+    Plot.ruleX([0])
+  ]
+})
+```
+
+## Discovery-set agreement
+
+```{ojs}
+//| echo: false
+
+overlapData = [
+  {
+    Category: "Reference only",
+    Count: lost
+  },
+  {
+    Category: "Shared discoveries",
+    Count: shared
+  },
+  {
+    Category: "Selected method only",
+    Count: gained
+  }
+]
+
+Plot.plot({
+  height: 280,
+  marginLeft: 155,
+  x: {
+    label: "Number of discoveries",
+    grid: true
+  },
+  y: {
+    label: null,
+    domain: overlapData.map(d => d.Category)
+  },
+  color: {
+    domain: overlapData.map(d => d.Category),
+    range: ["#933B52", "#64748B", "#0D9488"]
+  },
+  marks: [
+    Plot.barX(overlapData, {
+      x: "Count",
+      y: "Category",
+      fill: "Category",
+      inset: 12,
+      tip: true
+    }),
+    Plot.ruleX([0])
+  ]
+})
+```
+
+## Gene-level investigation
+
+Select an individual Ensembl gene identifier to examine
+its estimated treatment effect under all four
+normalisation specifications.
+
+```{ojs}
+//| echo: false
+
+geneIDs = Array.from(
+  new Set(genes.map(d => d.Gene))
+).sort()
+
+viewof selectedGene = Inputs.text({
+  label: "Ensembl gene identifier",
+  value: geneIDs[0],
+  datalist: geneIDs
+})
+
+geneResults = genes.filter(
+  d => d.Gene === selectedGene.trim()
+).map(d => ({
+  ...d,
+  Lower: d.log2FoldChange - 1.96 * d.lfcSE,
+  Upper: d.log2FoldChange + 1.96 * d.lfcSE
+}))
+```
+
+```{ojs}
+//| echo: false
+
+geneResults.length === 0
+  ? "Gene identifier not found in the testing universe."
+  : Plot.plot({
+      height: 300,
+      marginLeft: 140,
+      x: {
+        label: "Estimated log2 fold change",
+        grid: true
+      },
+      y: {
+        label: null,
+        domain: methods
+      },
+      marks: [
+        Plot.ruleX([0], {
+          strokeDasharray: "4,4"
+        }),
+        Plot.ruleY(geneResults, {
+          y: "Method",
+          x1: "Lower",
+          x2: "Upper",
+          stroke: "#164E63",
+          strokeWidth: 2
+        }),
+        Plot.dot(geneResults, {
+          x: "log2FoldChange",
+          y: "Method",
+          fill: "#0D9488",
+          r: 5,
+          tip: true
+        })
+      ]
+    })
+```
+
+```{ojs}
+//| echo: false
+
+Inputs.table(geneResults, {
+  columns: [
+    "Method",
+    "baseMean",
+    "log2FoldChange",
+    "lfcSE",
+    "pvalue",
+    "padj"
+  ],
+  format: {
+    baseMean: x => x.toFixed(2),
+    log2FoldChange: x => x.toFixed(5),
+    lfcSE: x => x.toFixed(5),
+    pvalue: x => x.toExponential(3),
+    padj: x => x.toExponential(3)
+  }
+})
+```
+
+The intervals are nominal 95% Wald confidence intervals.
+They do not incorporate uncertainty in estimated
+normalisation factors or adjust for multiple comparisons.
+
+## Systematic displacement and direction sensitivity
+
+```{ojs}
+//| echo: false
+
+curve = FileAttachment(
+  "data/asthma-displacement-curve.csv"
+).csv({typed: true})
+
+viewof delta = Inputs.range(
+  [-0.25, 0.25],
+  {
+    label: "Hypothetical log2 effect displacement",
+    value: -0.081859,
+    step: 0.001
+  }
+)
+
+referenceEffects = genes.filter(
+  d => d.Method === "Median of ratios"
+)
+
+directionChanges = referenceEffects.filter(
+  d => d.log2FoldChange *
+    (d.log2FoldChange + delta) < 0
+).length
+
+directionProportion =
+  directionChanges / referenceEffects.length
+
+Plot.plot({
+  height: 350,
+  marginLeft: 75,
+  x: {
+    label: "Systematic log2 displacement",
+    grid: true
+  },
+  y: {
+    label: "Proportion changing direction",
+    percent: true,
+    grid: true
+  },
+  marks: [
+    Plot.lineY(curve, {
+      x: "Displacement",
+      y: "ProportionChanged",
+      stroke: "#164E63",
+      strokeWidth: 2
+    }),
+    Plot.ruleX([delta], {
+      stroke: "#D97706",
+      strokeDasharray: "4,4"
+    }),
+    Plot.dot(
+      [{
+        x: delta,
+        y: directionProportion
+      }],
+      {
+        x: "x",
+        y: "y",
+        fill: "#D97706",
+        r: 6
+      }
+    )
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+
+Inputs.table([
+  {
+    Measure: "Predicted direction changes",
+    Value: directionChanges.toLocaleString()
+  },
+  {
+    Measure: "Proportion of tested genes",
+    Value: (100 * directionProportion).toFixed(2) + "%"
+  }
+])
+```
+
+## Interpretation and limitations
+
+The analyses demonstrate sensitivity to alternative
+normalisation assumptions within the same biological
+experiment.
+
+Agreement between methods does not establish biological
+accuracy. Similarly, disagreement does not establish
+which method is incorrect.
+
+The minimum effect-size control applies a descriptive
+filter to the estimated effects. It is not a formal
+hypothesis test against a nonzero effect-size threshold,
+nor does it establish FDR control within the filtered
+subset.
+
+The study contains four biological donors. Independent
+validation and controlled simulation are required before
+generalising the findings.
+
+## Data source
+
+Himes et al. (2014). RNA-Seq Transcriptome Profiling
+Identifies CRISPLD2 as a Glucocorticoid Responsive Gene
+that Modulates Cytokine Function in Airway Smooth Muscle
+Cells. PLOS ONE, 9(6), e99625.
+
+https://doi.org/10.1371/journal.pone.0099625
