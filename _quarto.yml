@@ -12,6 +12,9 @@ project:
 
 website:
   title: "Statistical Genomics & Biostatistics"
+  site-url: https://weatherquant.github.io/statistical-genomics/
+  repo-url: https://github.com/weatherquant/statistical-genomics
+  repo-actions: [source, issue]
   navbar:
     background: "#173747"
     foreground: "#FFFFFF"
