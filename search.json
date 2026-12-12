@@ -1,0 +1,177 @@
+[
+  {
+    "objectID": "papers/01-genomic-reproducibility/index.html",
+    "href": "papers/01-genomic-reproducibility/index.html",
+    "title": "Beyond Statistical Significance",
+    "section": "",
+    "text": "Status: Research protocol in development."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/index.html#research-objective",
+    "href": "papers/01-genomic-reproducibility/index.html#research-objective",
+    "title": "Beyond Statistical Significance",
+    "section": "Research objective",
+    "text": "Research objective\nTo investigate whether predictive statistical methods can improve the assessment of genomic reproducibility relative to conventional significance-based approaches."
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/index.html#proposed-methodology",
+    "href": "papers/01-genomic-reproducibility/index.html#proposed-methodology",
+    "title": "Beyond Statistical Significance",
+    "section": "Proposed methodology",
+    "text": "Proposed methodology\n\nDifferential expression analysis\nEmpirical Bayes shrinkage\nHierarchical Bayesian inference\nBetween-study heterogeneity\nIndependent external validation\nPredictive probability calibration"
+  },
+  {
+    "objectID": "papers/01-genomic-reproducibility/index.html#results",
+    "href": "papers/01-genomic-reproducibility/index.html#results",
+    "title": "Beyond Statistical Significance",
+    "section": "Results",
+    "text": "Results\nEmpirical investigations have not yet commenced."
+  },
+  {
+    "objectID": "visualisation-lab/index.html",
+    "href": "visualisation-lab/index.html",
+    "title": "Statistical Visualisation Atlas",
+    "section": "",
+    "text": "A visual investigation of statistical principles, designed for general, professional and academic audiences."
+  },
+  {
+    "objectID": "visualisation-lab/index.html#statistical-inference",
+    "href": "visualisation-lab/index.html#statistical-inference",
+    "title": "Statistical Visualisation Atlas",
+    "section": "Statistical inference",
+    "text": "Statistical inference\n\nThe anatomy of the winner’s curse"
+  },
+  {
+    "objectID": "visualisation-lab/index.html#forthcoming-investigations",
+    "href": "visualisation-lab/index.html#forthcoming-investigations",
+    "title": "Statistical Visualisation Atlas",
+    "section": "Forthcoming investigations",
+    "text": "Forthcoming investigations\n\nThe anatomy of a false discovery\nStatistical significance and reproducibility\nBayesian learning\nConfounding and causal inference\nConfidence and prediction intervals"
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Statistical Methods",
+    "section": "",
+    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
+  },
+  {
+    "objectID": "methods.html#mathematical-foundations",
+    "href": "methods.html#mathematical-foundations",
+    "title": "Statistical Methods",
+    "section": "",
+    "text": "This section will document statistical estimators, mathematical derivations, computational algorithms and their theoretical properties.\n\nProbability and distribution theory\nStatistical inference\nBayesian and empirical Bayes methods\nHigh-dimensional statistics\nPredictive inference and calibration"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Statistical Genomics & Biostatistics",
+    "section": "",
+    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
+  },
+  {
+    "objectID": "index.html#statistical-inference-in-complex-biological-systems",
+    "href": "index.html#statistical-inference-in-complex-biological-systems",
+    "title": "Statistical Genomics & Biostatistics",
+    "section": "",
+    "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
+  },
+  {
+    "objectID": "index.html#research-programme",
+    "href": "index.html#research-programme",
+    "title": "Statistical Genomics & Biostatistics",
+    "section": "Research programme",
+    "text": "Research programme\n\nAcademic research\nStatistical Visualisation Atlas\nStatistical methods\nComputational laboratory"
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research Programme",
+    "section": "",
+    "text": "Beyond Statistical Significance\nInvestigating the predictive reliability of differential gene expression across independent studies."
+  },
+  {
+    "objectID": "research.html#genomic-reproducibility",
+    "href": "research.html#genomic-reproducibility",
+    "title": "Research Programme",
+    "section": "",
+    "text": "Beyond Statistical Significance\nInvestigating the predictive reliability of differential gene expression across independent studies."
+  },
+  {
+    "objectID": "research.html#future-research",
+    "href": "research.html#future-research",
+    "title": "Research Programme",
+    "section": "Future research",
+    "text": "Future research\n\nHigh-dimensional statistical inference\nHierarchical Bayesian modelling\nGenomic heterogeneity\nSurvival and longitudinal analysis\nCausal inference in biological systems"
+  },
+  {
+    "objectID": "laboratory.html",
+    "href": "laboratory.html",
+    "title": "Computational Laboratory",
+    "section": "",
+    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
+  },
+  {
+    "objectID": "laboratory.html#statistical-experiments",
+    "href": "laboratory.html#statistical-experiments",
+    "title": "Computational Laboratory",
+    "section": "",
+    "text": "The laboratory develops and evaluates statistical methods through reproducible computational experiments.\n\nMonte Carlo simulation\nEstimator bias and efficiency\nMultiple hypothesis testing\nReplication and predictive calibration"
+  },
+  {
+    "objectID": "visualisation-lab/inference/winners-curse.html",
+    "href": "visualisation-lab/inference/winners-curse.html",
+    "title": "The Anatomy of the Winner’s Curse",
+    "section": "",
+    "text": "An unbiased statistical estimator does not necessarily produce unbiased reported discoveries.\nWhen researchers select results according to statistical significance, the distribution of reported estimates differs systematically from the original sampling distribution."
+  },
+  {
+    "objectID": "visualisation-lab/inference/winners-curse.html#the-statistical-problem",
+    "href": "visualisation-lab/inference/winners-curse.html#the-statistical-problem",
+    "title": "The Anatomy of the Winner’s Curse",
+    "section": "",
+    "text": "An unbiased statistical estimator does not necessarily produce unbiased reported discoveries.\nWhen researchers select results according to statistical significance, the distribution of reported estimates differs systematically from the original sampling distribution."
+  },
+  {
+    "objectID": "visualisation-lab/inference/winners-curse.html#mathematical-framework",
+    "href": "visualisation-lab/inference/winners-curse.html#mathematical-framework",
+    "title": "The Anatomy of the Winner’s Curse",
+    "section": "Mathematical framework",
+    "text": "Mathematical framework\nSuppose an estimated effect follows\n\\[\n\\hat{\\beta}\\mid\\beta \\sim N(\\beta,s^2).\n\\]\nThe estimator is unbiased because\n\\[\nE[\\hat{\\beta}]=\\beta.\n\\]\nHowever, conditional on exceeding a positive selection threshold \\(c\\), its expectation becomes\n\\[\nE[\\hat{\\beta}\\mid\\hat{\\beta}&gt;c]\n=\n\\beta+s\n\\frac{\n\\phi((c-\\beta)/s)\n}{\n1-\\Phi((c-\\beta)/s)\n}.\n\\]\nThe additional term represents selection-induced bias."
+  },
+  {
+    "objectID": "visualisation-lab/inference/winners-curse.html#computational-experiment",
+    "href": "visualisation-lab/inference/winners-curse.html#computational-experiment",
+    "title": "The Anatomy of the Winner’s Curse",
+    "section": "Computational experiment",
+    "text": "Computational experiment\nWe compare the analytical expectation with 100,000 independent Monte Carlo simulations.\n\n\n\nStatistical verification\n------------------------\nTrue effect: 0.3 \nAnalytical selected mean: 0.6341119 \nSimulated selected mean: 0.6343787 \nAnalytical selection probability: 0.2236381 \nSimulated selection probability: 0.225 \nExpected inflation: 111.3706 %\n\n\n\n\n\n\n\n\nFigure 1: Sampling distribution and selection-induced effect-size inflation."
+  },
+  {
+    "objectID": "visualisation-lab/inference/winners-curse.html#statistical-results",
+    "href": "visualisation-lab/inference/winners-curse.html#statistical-results",
+    "title": "The Anatomy of the Winner’s Curse",
+    "section": "Statistical results",
+    "text": "Statistical results\n\n\n\n\n\nQuantity\nAnalytical\nSimulation\n\n\n\n\nUnderlying effect\n0.300000\n0.300000\n\n\nSelected mean\n0.634112\n0.634379\n\n\nSelection probability\n0.223638\n0.225000\n\n\nEffect-size inflation (%)\n111.370649\n111.459565"
+  },
+  {
+    "objectID": "visualisation-lab/inference/winners-curse.html#interpretation",
+    "href": "visualisation-lab/inference/winners-curse.html#interpretation",
+    "title": "The Anatomy of the Winner’s Curse",
+    "section": "Interpretation",
+    "text": "Interpretation\nThe estimator itself is unbiased before selection.\nThe bias arises because statistically significant positive estimates are selectively retained.\nConsequently, published effect sizes may substantially exaggerate the underlying biological effects."
+  },
+  {
+    "objectID": "visualisation-lab/inference/winners-curse.html#limitations",
+    "href": "visualisation-lab/inference/winners-curse.html#limitations",
+    "title": "The Anatomy of the Winner’s Curse",
+    "section": "Limitations",
+    "text": "Limitations\nThis experiment assumes normally distributed estimates, known standard errors and independent observations.\nIt considers positive discoveries only.\nThe experiment illustrates an established statistical phenomenon rather than a novel empirical genomic finding."
+  },
+  {
+    "objectID": "visualisation-lab/inference/winners-curse.html#research-extensions",
+    "href": "visualisation-lab/inference/winners-curse.html#research-extensions",
+    "title": "The Anatomy of the Winner’s Curse",
+    "section": "Research extensions",
+    "text": "Research extensions\nSubsequent investigations will consider:\n\nMultiple hypothesis testing.\nCorrelated genomic measurements.\nHeterogeneous effect sizes.\nEmpirical Bayes shrinkage.\nIndependent replication.\nPredictive probability calibration."
+  }
+]
