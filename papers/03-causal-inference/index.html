@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+
+<title>When the Data Tell the Wrong Story – Statistical Genomics &amp; Biostatistics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5d5b0afbce8b10ebccab9663d2db2bba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Statistical Genomics &amp; Biostatistics</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../visualisation-lab/index.html"> 
+<span class="menu-text">Visualisation Atlas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../methods.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../laboratory.html"> 
+<span class="menu-text">Laboratory</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-clinical-evidence" id="toc-the-clinical-evidence" class="nav-link active" data-scroll-target="#the-clinical-evidence">1. The clinical evidence</a>
+  <ul class="collapse">
+  <li><a href="#patient-prognosis" id="toc-patient-prognosis" class="nav-link" data-scroll-target="#patient-prognosis">Patient prognosis</a></li>
+  </ul></li>
+  <li><a href="#when-more-data-reinforce-the-wrong-answer" id="toc-when-more-data-reinforce-the-wrong-answer" class="nav-link" data-scroll-target="#when-more-data-reinforce-the-wrong-answer">2. When more data reinforce the wrong answer</a></li>
+  <li><a href="#when-adjustment-creates-bias" id="toc-when-adjustment-creates-bias" class="nav-link" data-scroll-target="#when-adjustment-creates-bias">3. When adjustment creates bias</a>
+  <ul class="collapse">
+  <li><a href="#why-does-this-happen" id="toc-why-does-this-happen" class="nav-link" data-scroll-target="#why-does-this-happen">Why does this happen?</a></li>
+  </ul></li>
+  <li><a href="#simpsons-paradox" id="toc-simpsons-paradox" class="nav-link" data-scroll-target="#simpsons-paradox">4. Simpson’s paradox</a></li>
+  <li><a href="#recovering-causal-effects" id="toc-recovering-causal-effects" class="nav-link" data-scroll-target="#recovering-causal-effects">5. Recovering causal effects</a></li>
+  <li><a href="#overlap-and-extreme-weights" id="toc-overlap-and-extreme-weights" class="nav-link" data-scroll-target="#overlap-and-extreme-weights">6. Overlap and extreme weights</a></li>
+  <li><a href="#reconstructing-clinical-evidence" id="toc-reconstructing-clinical-evidence" class="nav-link" data-scroll-target="#reconstructing-clinical-evidence">7. Reconstructing clinical evidence</a>
+  <ul class="collapse">
+  <li><a href="#comparing-adjusted-estimates-in-detail" id="toc-comparing-adjusted-estimates-in-detail" class="nav-link" data-scroll-target="#comparing-adjusted-estimates-in-detail">Comparing adjusted estimates in detail</a></li>
+  <li><a href="#a-large-sample-is-not-necessarily-informative" id="toc-a-large-sample-is-not-necessarily-informative" class="nav-link" data-scroll-target="#a-large-sample-is-not-necessarily-informative">A large sample is not necessarily informative</a></li>
+  </ul></li>
+  <li><a href="#what-the-evidence-cannot-establish" id="toc-what-the-evidence-cannot-establish" class="nav-link" data-scroll-target="#what-the-evidence-cannot-establish">8. What the evidence cannot establish</a></li>
+  <li><a href="#reproducibility-and-sources" id="toc-reproducibility-and-sources" class="nav-link" data-scroll-target="#reproducibility-and-sources">Reproducibility and sources</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/weatherquant/statistical-genomics/blob/main/papers/03-causal-inference/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/weatherquant/statistical-genomics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">When the Data Tell the Wrong Story</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">The mathematics of causation, clinical evidence and medical decision-making</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A constructed medical study involving more than 10,000 patients suggests that aspirin increases the risk of death or dependency following stroke. The original randomised comparison, using the same underlying trial records, points in the opposite direction. No clinical outcomes have been fabricated: the difference is how patients are selected.</p>
+<p>This investigation separates three concepts that are easily confused: statistical precision, predictive accuracy and causal validity.</p>
+<div class="research-metrics">
+<div class="research-metric">
+<p><span class="research-metric-value">19,435</span> <span class="research-metric-label">Clinical patients</span></p>
+</div>
+<div class="research-metric">
+<p><span class="research-metric-value">5,000</span> <span class="research-metric-label">Simulated populations</span></p>
+</div>
+<div class="research-metric">
+<p><span class="research-metric-value">1,000</span> <span class="research-metric-label">Constructed clinical experiments</span></p>
+</div>
+</div>
+<section id="the-clinical-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="the-clinical-evidence">1. The clinical evidence</h2>
+<p>The International Stroke Trial randomised patients with suspected acute ischaemic stroke to aspirin and heparin allocations in a factorial design. Our primary endpoint is death or dependency at six months. Dependency refers to needing assistance in daily life. We compare patients according to their original aspirin allocation, irrespective of subsequent adherence.</p>
+<p>Among patients with known outcomes, 62.25% of those allocated aspirin and 63.50% of controls experienced the primary endpoint. The difference is −1.25 percentage points, or approximately 12.5 fewer adverse outcomes per thousand. The unadjusted 95% confidence interval includes zero; the trial estimate is an uncertain reference, not a known true effect.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="40" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 39;"><span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>trial <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/stroke-benchmark.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">300</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span><span class="dv">230</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Risk difference (percentage points)"</span>}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="kw">null</span>}<span class="op">,</span> <span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleY</span>(trial<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Endpoint"</span><span class="op">,</span><span class="dt">x1</span><span class="op">:</span><span class="st">"LowerPP"</span><span class="op">,</span><span class="dt">x2</span><span class="op">:</span><span class="st">"UpperPP"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"#64748b"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(trial<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Endpoint"</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span><span class="st">"RiskDifferencePP"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#0d9488"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>Negative values favour aspirin. Secondary endpoints are exploratory, with no multiplicity adjustment. Derived early event indicators are used as supplied in the dataset.</p>
+<p>The 150 unknown primary outcomes create a separate uncertainty: assigning every missing outcome in the most favourable or unfavourable way yields observed risk differences between −2.03 and −0.49 percentage points. These are missing-outcome bounds, not confidence intervals.</p>
+<section id="patient-prognosis" class="level3">
+<h3 class="anchored" data-anchor-id="patient-prognosis">Patient prognosis</h3>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="52" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 51;"><span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>prognosis <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/stroke-prognosis.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">240</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">100</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="st">"Under 60"</span><span class="op">,</span><span class="st">"60-69"</span><span class="op">,</span><span class="st">"70-79"</span><span class="op">,</span><span class="st">"80 and over"</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Age"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="st">"Fully alert"</span><span class="op">,</span><span class="st">"Drowsy"</span><span class="op">,</span><span class="st">"Unconscious"</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="kw">null</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">scheme</span><span class="op">:</span><span class="st">"oranges"</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="dv">1</span>]<span class="op">,</span><span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">cell</span>(prognosis<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"AgeGroup"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Consciousness"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Risk"</span><span class="op">,</span><span class="dt">inset</span><span class="op">:</span><span class="dv">2</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">text</span>(prognosis<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"AgeGroup"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Consciousness"</span><span class="op">,</span><span class="dt">text</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="vs">`</span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">Risk</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Risk</span><span class="op">&gt;.</span><span class="dv">75</span><span class="op">?</span><span class="st">"white"</span><span class="op">:</span><span class="st">"black"</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>These are observed risks pooled across treatment arms, not causal effects of age or consciousness. Some unconscious-patient groups are small. The large differences in prognosis explain why even modest selection imbalances matter.</p>
+<p>Grouping by recorded aspirin use instead of randomised allocation gives an apparent reduction of 3.40 percentage points, 2.72 times the randomised estimate. This does not establish greater efficacy: adherence and clinical deterioration can influence recorded use after randomisation.</p>
+</section>
+</section>
+<section id="when-more-data-reinforce-the-wrong-answer" class="level2">
+<h2 class="anchored" data-anchor-id="when-more-data-reinforce-the-wrong-answer">2. When more data reinforce the wrong answer</h2>
+<p>Imagine a treatment that improves a continuous health score, but is preferentially given to sicker patients. A simple comparison may then suggest that treatment worsens health. A confounder is a pre-treatment common cause of treatment and outcome. Here positive coefficients mean better health; the exposure is continuous, not a binary treatment. Consider a standardised baseline variable <span class="math inline">\(Z\)</span>, treatment exposure <span class="math inline">\(X\)</span> and outcome <span class="math inline">\(Y\)</span>:</p>
+<p><span class="math display">\[Y=\beta X+\gamma Z+\epsilon,\qquad \operatorname{Corr}(X,Z)=\rho.\]</span></p>
+<p>With unit variances for <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> and independent mean-zero errors, the unadjusted population regression coefficient is</p>
+<p><span class="math display">\[\beta_{\mathrm{unadjusted}}=\beta+\gamma\rho.\]</span></p>
+<p>The omitted-variable bias does not disappear with sample size. In our simulation, <span class="math inline">\(\beta=0.5\)</span>, <span class="math inline">\(\gamma=1.5\)</span> and <span class="math inline">\(\rho=-0.6\)</span>, giving an unadjusted limit of −0.4.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="74" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 73;"><span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>viewof sampleN <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="dv">100</span><span class="op">,</span><span class="dv">500</span><span class="op">,</span><span class="dv">1000</span><span class="op">,</span><span class="dv">5000</span><span class="op">,</span><span class="dv">10000</span><span class="op">,</span><span class="dv">50000</span><span class="op">,</span><span class="dv">100000</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:</span><span class="dv">1000</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Number of patients"</span>})</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>viewof confRho <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="fl">0.9</span><span class="op">,</span><span class="fl">0.9</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:-</span><span class="fl">0.6</span><span class="op">,</span><span class="dt">step</span><span class="op">:</span><span class="fl">0.05</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Exposure–confounder correlation"</span>})</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>confN <span class="op">=</span> sampleN</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>confDemo <span class="op">=</span> [{<span class="dt">method</span><span class="op">:</span><span class="st">"Unadjusted"</span><span class="op">,</span><span class="dt">estimate</span><span class="op">:</span><span class="fl">0.5</span><span class="op">+</span><span class="fl">1.5</span><span class="op">*</span>confRho<span class="op">,</span><span class="dt">se</span><span class="op">:</span><span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>((<span class="dv">1</span><span class="op">+</span><span class="fl">2.25</span><span class="op">*</span>(<span class="dv">1</span><span class="op">-</span>confRho<span class="op">**</span><span class="dv">2</span>))<span class="op">/</span>confN)}<span class="op">,</span>{<span class="dt">method</span><span class="op">:</span><span class="st">"Adjusted"</span><span class="op">,</span><span class="dt">estimate</span><span class="op">:</span><span class="fl">0.5</span><span class="op">,</span><span class="dt">se</span><span class="op">:</span><span class="dv">1</span><span class="op">/</span><span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(confN<span class="op">*</span>(<span class="dv">1</span><span class="op">-</span>confRho<span class="op">**</span><span class="dv">2</span>))}]</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">180</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">95</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="op">-</span><span class="fl">1.6</span><span class="op">,</span><span class="fl">2.4</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Estimated effect (positive = better health)"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"3,3"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="fl">0.5</span>]<span class="op">,</span>{<span class="dt">stroke</span><span class="op">:</span><span class="st">"#0d9488"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleY</span>(confDemo<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"method"</span><span class="op">,</span><span class="dt">x1</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">estimate</span><span class="op">-</span><span class="fl">1.96</span><span class="op">*</span>d<span class="op">.</span><span class="at">se</span><span class="op">,</span><span class="dt">x2</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">estimate</span><span class="op">+</span><span class="fl">1.96</span><span class="op">*</span>d<span class="op">.</span><span class="at">se</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(confDemo<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"method"</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span><span class="st">"estimate"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#164e63"</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>Try increasing the number of patients while leaving the correlation at −0.6. The unadjusted estimate stays at −0.4, while the adjusted estimate stays at the true +0.5. The horizontal intervals shrink. A narrow interval measures precision, not freedom from bias. The intervals above are theoretical large-sample approximations, not newly simulated estimates. Increasing sample size narrows the interval around the wrong target if confounding is ignored.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="85" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 84;"><span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>confResults <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/confounding-performance.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">300</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">type</span><span class="op">:</span><span class="st">"log"</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Number of patients"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">type</span><span class="op">:</span><span class="st">"log"</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Typical estimation error (RMSE)"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="st">"Adjusted"</span><span class="op">,</span><span class="st">"Unadjusted"</span>]<span class="op">,</span><span class="dt">range</span><span class="op">:</span>[<span class="st">"#0d9488"</span><span class="op">,</span><span class="st">"#933b52"</span>]<span class="op">,</span><span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">line</span>([<span class="op">...</span>confResults]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span>b)<span class="kw">=&gt;</span>a<span class="op">.</span><span class="at">SampleSize</span><span class="op">-</span>b<span class="op">.</span><span class="at">SampleSize</span>)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"SampleSize"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"RMSE"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">z</span><span class="op">:</span><span class="st">"Method"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(confResults<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"SampleSize"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"RMSE"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The chart above measures how far estimates typically fall from the true effect, using root mean squared error (RMSE). Lower is better. With 100,000 patients, adjusted error is about 0.004, but unadjusted error remains about 0.90. Unlike the interactive illustration, these points are actual simulation summaries at fixed correlation −0.6. Across 1,400 simulated populations, none of the unadjusted confidence intervals covered the true coefficient. Adjusted coverage ranged from 91.5% to 97%. More data reduced sampling noise but not omitted-variable bias.</p>
+</section>
+<section id="when-adjustment-creates-bias" class="level2">
+<h2 class="anchored" data-anchor-id="when-adjustment-creates-bias">3. When adjustment creates bias</h2>
+<p>A collider is a common consequence of two variables. For example, two independent conditions may both influence admission to hospital. Restricting attention to admitted patients can induce an association between those conditions.</p>
+<p>If either condition contributes to admission, restricting the population can make the conditions appear related. Our numerical illustration is not a hospital admission model: it selects people with a combined score close to zero. The two conditions are independent before selection. Try the checkbox below and watch the scatter of points change from a cloud to a downward-sloping band.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb5" data-startfrom="99" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 98;"><span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>colliderExample <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/collider-example.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>viewof selectedOnly <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">toggle</span>({<span class="dt">label</span><span class="op">:</span><span class="st">"Restrict to selected patients"</span><span class="op">,</span><span class="dt">value</span><span class="op">:</span><span class="kw">false</span>})</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>colliderShown <span class="op">=</span> selectedOnly<span class="op">?</span>colliderExample<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Selected</span><span class="op">===</span><span class="kw">true</span><span class="op">||</span><span class="bu">String</span>(d<span class="op">.</span><span class="at">Selected</span>)<span class="op">.</span><span class="fu">toUpperCase</span>()<span class="op">===</span><span class="st">"TRUE"</span>)<span class="op">:</span>colliderExample</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;strong&gt;</span><span class="sc">${</span>selectedOnly<span class="op">?</span><span class="st">"Selected population: 1,050 observations; correlation −0.787"</span><span class="op">:</span><span class="st">"Full population: 10,000 observations; correlation +0.0084"</span><span class="sc">}</span><span class="vs">&lt;/strong&gt;. </span><span class="sc">${</span>selectedOnly<span class="op">?</span><span class="st">"The downward pattern was created by selection, not by one condition causing the other."</span><span class="op">:</span><span class="st">"There is no systematic relationship between the two conditions. Tick the box to see what selection changes."</span><span class="sc">}</span><span class="vs">&lt;/p&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb6" data-startfrom="103" data-source-offset="-686"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 102;"><span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">320</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="op">-</span><span class="fl">4.5</span><span class="op">,</span><span class="fl">4.5</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Severity of condition A (standardised)"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="op">-</span><span class="fl">4.5</span><span class="op">,</span><span class="fl">4.5</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Severity of condition B (standardised)"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">dot</span>(colliderShown<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"X"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Y"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="fl">1.6</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#164e63"</span><span class="op">,</span><span class="dt">opacity</span><span class="op">:</span><span class="fl">0.25</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<section id="why-does-this-happen" class="level3">
+<h3 class="anchored" data-anchor-id="why-does-this-happen">Why does this happen?</h3>
+<p>For independent standard normal <span class="math inline">\(X,Y\)</span> and <span class="math inline">\(C=aX+bY+\epsilon_C\)</span>, with independent Gaussian noise of variance <span class="math inline">\(\sigma_C^2\)</span>,</p>
+<p><span class="math display">\[\operatorname{Corr}(X,Y\mid C)=\frac{-ab}{\sqrt{(a^2+\sigma_C^2)(b^2+\sigma_C^2)}}.\]</span></p>
+<p>The next graph is a separate theoretical experiment. The slider changes how strongly other independent influences affect the combined score. At low noise, fixing that score forces one condition to compensate for the other. At high noise, this artificial relationship weakens. The scatterplot above uses a fixed noise SD of 0.5 and does not change with this slider.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb7" data-startfrom="116" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 115;"><span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>viewof colliderNoise <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.1</span><span class="op">,</span><span class="dv">4</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:</span><span class="fl">0.5</span><span class="op">,</span><span class="dt">step</span><span class="op">:</span><span class="fl">0.05</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Other influences (noise SD)"</span>})</span>
+<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a>colliderCurve <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span><span class="dv">100</span>}<span class="op">,</span>(_<span class="op">,</span>i)<span class="kw">=&gt;</span>({<span class="dt">noise</span><span class="op">:</span><span class="fl">0.1</span><span class="op">+</span><span class="fl">3.9</span><span class="op">*</span>i<span class="op">/</span><span class="dv">99</span><span class="op">,</span><span class="dt">correlation</span><span class="op">:-</span><span class="dv">1</span><span class="op">/</span>(<span class="dv">1</span><span class="op">+</span>(<span class="fl">0.1</span><span class="op">+</span><span class="fl">3.9</span><span class="op">*</span>i<span class="op">/</span><span class="dv">99</span>)<span class="op">**</span><span class="dv">2</span>)}))</span>
+<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">240</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Collider noise"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="op">-</span><span class="dv">1</span><span class="op">,</span><span class="fl">0.05</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Conditional correlation"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>])<span class="op">,</span>Plot<span class="op">.</span><span class="fu">line</span>(colliderCurve<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"noise"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"correlation"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"#164e63"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>([{<span class="dt">noise</span><span class="op">:</span>colliderNoise<span class="op">,</span><span class="dt">correlation</span><span class="op">:-</span><span class="dv">1</span><span class="op">/</span>(<span class="dv">1</span><span class="op">+</span>colliderNoise<span class="op">**</span><span class="dv">2</span>)}]<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"noise"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"correlation"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">6</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#d97706"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>In the simulated example, the full population correlation is 0.0084; selecting observations close to <span class="math inline">\(C=0\)</span> changes it to −0.787. The exact conditional correlation is −0.8. In 1,197 of 1,200 simulated populations, collider-adjusted coefficients were statistically significant. These are genuine conditional associations, not evidence of causal effects.</p>
+</section>
+</section>
+<section id="simpsons-paradox" class="level2">
+<h2 class="anchored" data-anchor-id="simpsons-paradox">4. Simpson’s paradox</h2>
+<p>Suppose recovery probabilities without treatment are 80% for mild illness and 30% for severe illness. Treatment improves both by ten percentage points. Let <span class="math inline">\(w_1,w_0\)</span> be the proportions of mild patients in treated and control groups.</p>
+<p><span class="math display">\[\Delta_{\mathrm{observed}}=0.10+0.50(w_1-w_0).\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb8" data-startfrom="131" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 130;"><span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a>viewof mildT <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span><span class="dv">1</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:</span><span class="fl">0.2</span><span class="op">,</span><span class="dt">step</span><span class="op">:</span><span class="fl">0.01</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Mild patients in treatment group"</span>})</span>
+<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a>viewof mildC <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span><span class="dv">1</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:</span><span class="fl">0.8</span><span class="op">,</span><span class="dt">step</span><span class="op">:</span><span class="fl">0.01</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Mild patients in control group"</span>})</span>
+<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a>recoveryBars <span class="op">=</span> [{<span class="dt">group</span><span class="op">:</span><span class="st">"Mild illness"</span><span class="op">,</span><span class="dt">arm</span><span class="op">:</span><span class="st">"Treatment"</span><span class="op">,</span><span class="dt">risk</span><span class="op">:</span><span class="fl">0.9</span>}<span class="op">,</span>{<span class="dt">group</span><span class="op">:</span><span class="st">"Mild illness"</span><span class="op">,</span><span class="dt">arm</span><span class="op">:</span><span class="st">"Control"</span><span class="op">,</span><span class="dt">risk</span><span class="op">:</span><span class="fl">0.8</span>}<span class="op">,</span>{<span class="dt">group</span><span class="op">:</span><span class="st">"Severe illness"</span><span class="op">,</span><span class="dt">arm</span><span class="op">:</span><span class="st">"Treatment"</span><span class="op">,</span><span class="dt">risk</span><span class="op">:</span><span class="fl">0.4</span>}<span class="op">,</span>{<span class="dt">group</span><span class="op">:</span><span class="st">"Severe illness"</span><span class="op">,</span><span class="dt">arm</span><span class="op">:</span><span class="st">"Control"</span><span class="op">,</span><span class="dt">risk</span><span class="op">:</span><span class="fl">0.3</span>}<span class="op">,</span>{<span class="dt">group</span><span class="op">:</span><span class="st">"All patients"</span><span class="op">,</span><span class="dt">arm</span><span class="op">:</span><span class="st">"Treatment"</span><span class="op">,</span><span class="dt">risk</span><span class="op">:</span><span class="fl">0.4</span><span class="op">+</span><span class="fl">0.5</span><span class="op">*</span>mildT}<span class="op">,</span>{<span class="dt">group</span><span class="op">:</span><span class="st">"All patients"</span><span class="op">,</span><span class="dt">arm</span><span class="op">:</span><span class="st">"Control"</span><span class="op">,</span><span class="dt">risk</span><span class="op">:</span><span class="fl">0.3</span><span class="op">+</span><span class="fl">0.5</span><span class="op">*</span>mildC}]</span>
+<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div style="max-width:720px"&gt;</span><span class="sc">${</span>recoveryBars<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span><span class="fu">html</span><span class="vs">`&lt;div style="display:grid;grid-template-columns:minmax(110px,180px) 1fr 65px;align-items:center;gap:10px;margin:12px 0"&gt;&lt;span&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">group</span><span class="sc">}</span><span class="vs"> — </span><span class="sc">${</span>d<span class="op">.</span><span class="at">arm</span><span class="sc">}</span><span class="vs">&lt;/span&gt;&lt;div style="background:#e5e7eb;height:24px;border-radius:3px"&gt;&lt;div style="height:24px;width:</span><span class="sc">${</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">risk</span><span class="sc">}</span><span class="vs">%;background:</span><span class="sc">${</span>d<span class="op">.</span><span class="at">arm</span><span class="op">===</span><span class="st">"Treatment"</span><span class="op">?</span><span class="st">"#0d9488"</span><span class="op">:</span><span class="st">"#64748b"</span><span class="sc">}</span><span class="vs">;border-radius:3px"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;</span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">risk</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%&lt;/strong&gt;&lt;/div&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb9" data-startfrom="135" data-source-offset="-984"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 134;"><span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;Expected recoveries per 1,000 patients: &lt;strong&gt;</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">1000</span><span class="op">*</span>(<span class="fl">0.4</span><span class="op">+</span><span class="fl">0.5</span><span class="op">*</span>mildT))<span class="sc">}</span><span class="vs"> with treatment&lt;/strong&gt; versus &lt;strong&gt;</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">1000</span><span class="op">*</span>(<span class="fl">0.3</span><span class="op">+</span><span class="fl">0.5</span><span class="op">*</span>mildC))<span class="sc">}</span><span class="vs"> without treatment&lt;/strong&gt;.&lt;/p&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb10" data-startfrom="136" data-source-offset="-1184"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 135;"><span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;strong&gt;Within each severity group: +10.0 pp.&lt;/strong&gt; Overall difference: &lt;strong&gt;</span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>(<span class="fl">0.10</span><span class="op">+</span><span class="fl">0.50</span><span class="op">*</span>(mildT<span class="op">-</span>mildC)))<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs"> pp&lt;/strong&gt;. </span><span class="sc">${</span>mildT<span class="op">-</span>mildC <span class="op">&lt;</span> <span class="op">-</span><span class="fl">0.2</span> <span class="op">?</span> <span class="st">"The aggregate result reverses the benefit in both groups."</span> <span class="op">:</span> <span class="st">"The aggregate result depends on patient composition."</span><span class="sc">}</span><span class="vs">&lt;/p&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-6" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>Try 20% mild patients in the treatment group and 80% in the control group: recovery is 50% versus 70%, despite treatment improving recovery by ten points within both severity groups. Set both sliders to 50% to restore a fair comparison. The aggregate effect reverses when <span class="math inline">\(w_1-w_0&lt;-0.2\)</span>. Across the unit square of possible compositions, the reversal region occupies 32% of its area. This is a geometric result, not a probability of reversal in real studies.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb11" data-startfrom="143" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 142;"><span id="cb11-143"><a href="#cb11-143" aria-hidden="true" tabindex="-1"></a>simpsonResults <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/simpson-performance.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb11-144"><a href="#cb11-144" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">300</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">130</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Recovery difference (percentage points)"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span><span class="op">,</span><span class="dv">10</span>]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(simpsonResults<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Scenario"</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">MeanObservedEffect</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#933b52"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(simpsonResults<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Scenario"</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">MeanStandardisedEffect</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#0d9488"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>Red denotes unadjusted results; teal denotes standardised results. Standardisation compares groups using a common patient composition. Across 1,200 simulated populations, no standardised estimate reversed the positive true effect.</p>
+</section>
+<section id="recovering-causal-effects" class="level2">
+<h2 class="anchored" data-anchor-id="recovering-causal-effects">5. Recovering causal effects</h2>
+<p>Potential outcomes <span class="math inline">\(Y(1),Y(0)\)</span> describe outcomes under alternative treatments. The average causal effect is <span class="math inline">\(E[Y(1)-Y(0)]\)</span>. Identification from observational data requires consistency, conditional exchangeability and positivity. These assumptions are not guaranteed by predictive accuracy.</p>
+<p>Let <span class="math inline">\(e(X)=P(T=1\mid X)\)</span> and <span class="math inline">\(m_t(X)=E[Y\mid T=t,X]\)</span>. Outcome regression averages <span class="math inline">\(m_1(X)-m_0(X)\)</span>; weighting reconstructs comparable populations using inverse treatment probabilities. Augmented inverse probability weighting combines both:</p>
+<p><span class="math display">\[\hat\tau=\frac1n\sum_i\left[\hat m_1(X_i)-\hat m_0(X_i)+\frac{T_i(Y_i-\hat m_1(X_i))}{\hat e(X_i)}-\frac{(1-T_i)(Y_i-\hat m_0(X_i))}{1-\hat e(X_i)}\right].\]</span></p>
+<p>Under identification and regularity conditions, the population bias vanishes if either nuisance model is correct. This is double robustness, not protection against every source of bias. With fitted nuisance functions denoted by tildes, the population bias is</p>
+<p><span class="math display">\[E\left[(\tilde e-e)\left\{\frac{\tilde m_1-m_1}{\tilde e}+\frac{\tilde m_0-m_0}{1-\tilde e}\right\}\right].\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb12" data-startfrom="163" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 162;"><span id="cb12-163"><a href="#cb12-163" aria-hidden="true" tabindex="-1"></a>causalResults <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/causal-performance.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb12-164"><a href="#cb12-164" aria-hidden="true" tabindex="-1"></a>viewof causalScenario <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(causalResults<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Scenario</span>))]<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Model assumptions"</span>})</span>
+<span id="cb12-165"><a href="#cb12-165" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">280</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">130</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Mean estimated effect"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="fl">0.5</span>]<span class="op">,</span>{<span class="dt">stroke</span><span class="op">:</span><span class="st">"#0d9488"</span><span class="op">,</span><span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(causalResults<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Scenario</span><span class="op">===</span>causalScenario)<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span><span class="st">"MeanEstimate"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#164e63"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The true simulated effect is 0.5. In the hidden-confounding scenario, the nominally correct model specifications omit an unobserved common cause; they are therefore not genuinely correct nuisance models. Neither weighting nor augmentation repairs that identification failure.</p>
+</section>
+<section id="overlap-and-extreme-weights" class="level2">
+<h2 class="anchored" data-anchor-id="overlap-and-extreme-weights">6. Overlap and extreme weights</h2>
+<p>When a patient has very little probability of receiving their observed treatment, inverse weighting can give that patient enormous influence. For a residual of one unit in a population of 5,000, the absolute contribution to an augmented estimate is <span class="math inline">\(1/(5000p)\)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb13" data-startfrom="176" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 175;"><span id="cb13-176"><a href="#cb13-176" aria-hidden="true" tabindex="-1"></a>viewof logProb <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="dv">5</span><span class="op">,-</span><span class="fl">0.3</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:-</span><span class="dv">2</span><span class="op">,</span><span class="dt">step</span><span class="op">:</span><span class="fl">0.1</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Log10 probability of observed treatment"</span>})</span>
+<span id="cb13-177"><a href="#cb13-177" aria-hidden="true" tabindex="-1"></a>weightDemo <span class="op">=</span> [{<span class="dt">method</span><span class="op">:</span><span class="st">"Unclipped"</span><span class="op">,</span><span class="dt">contribution</span><span class="op">:</span><span class="dv">1</span><span class="op">/</span>(<span class="dv">5000</span><span class="op">*</span><span class="dv">10</span><span class="op">**</span>logProb)}<span class="op">,</span>{<span class="dt">method</span><span class="op">:</span><span class="st">"Clipped at 0.05"</span><span class="op">,</span><span class="dt">contribution</span><span class="op">:</span><span class="dv">1</span><span class="op">/</span>(<span class="dv">5000</span><span class="op">*</span><span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="fl">0.05</span><span class="op">,</span><span class="dv">10</span><span class="op">**</span>logProb))}]</span>
+<span id="cb13-178"><a href="#cb13-178" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(weightDemo<span class="op">,</span>{<span class="dt">format</span><span class="op">:</span>{<span class="dt">contribution</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">5</span>)}})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-10-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-10-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-10-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>In the poor-overlap simulation, one augmented estimate was −11.04 despite a true effect of 0.5. This single population accounts for about 97% of the method’s squared error. We cannot attribute the extreme estimate to one specific patient because individual simulation records were not retained. Clipping reduced RMSE from 0.827 to 0.042 in this setting; it is not a universally unbiased remedy.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb14" data-startfrom="185" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 184;"><span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a>errorConcentration <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/causal-error-concentration.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">280</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">type</span><span class="op">:</span><span class="st">"log"</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Number of largest errors"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">percent</span><span class="op">:</span><span class="kw">true</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Cumulative squared error"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">line</span>(errorConcentration<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>[<span class="st">"AIPW"</span><span class="op">,</span><span class="st">"Clipped AIPW"</span><span class="op">,</span><span class="st">"Outcome regression"</span><span class="op">,</span><span class="st">"IPW"</span>]<span class="op">.</span><span class="fu">includes</span>(d<span class="op">.</span><span class="at">Method</span>))<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span>b)<span class="kw">=&gt;</span>a<span class="op">.</span><span class="at">Rank</span><span class="op">-</span>b<span class="op">.</span><span class="at">Rank</span>)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Rank"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"CumulativeErrorShare"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">z</span><span class="op">:</span><span class="st">"Method"</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-11-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-11-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="reconstructing-clinical-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="reconstructing-clinical-evidence">7. Reconstructing clinical evidence</h2>
+<p>We retain the 19,285 trial patients with known primary outcomes as a fixed reference. In each experiment, patients are independently retained with probability</p>
+<p><span class="math display">\[\pi_i=\operatorname{logit}^{-1}\{0.4+s(2T_i-1)z_i\},\]</span></p>
+<p>where <span class="math inline">\(z_i\)</span> is a standardised constructed index of age, consciousness, recorded deficits and atrial fibrillation. It is not a validated clinical severity score. The selection strength <span class="math inline">\(s\)</span> takes values 0, 0.25, 0.5, 1 and 2. Each scenario is repeated 200 times.</p>
+<p>We preserve the original allocation and outcome of every retained patient. For each trial arm, regression predicts outcomes for the full reference arm, inverse selection weighting uses known retention probabilities, and augmentation adds weighted prediction residuals:</p>
+<p><span class="math display">\[\hat\mu_t=\frac1{N_t}\sum_{i:T_i=t}\hat m_t(X_i)+\frac1{N_t}\sum_{i:T_i=t,S_i=1}\frac{Y_i-\hat m_t(X_i)}{\pi_i}.\]</span></p>
+<p>The contrast is <span class="math inline">\(\hat\mu_1-\hat\mu_0\)</span>. The weighting-only estimator uses normalised weights. Clipped augmentation floors retention probabilities at 0.05. Separate logistic models are fitted by arm; stroke classification was removed after a rare category was absent in a selected sample.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb15" data-startfrom="205" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 204;"><span id="cb15-205"><a href="#cb15-205" aria-hidden="true" tabindex="-1"></a>selectionResults <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/stroke-selection-performance.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb15-206"><a href="#cb15-206" aria-hidden="true" tabindex="-1"></a>selectionSummary <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/stroke-selection-summary.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb15-207"><a href="#cb15-207" aria-hidden="true" tabindex="-1"></a>viewof selectionStrength <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="dv">0</span><span class="op">,</span><span class="fl">0.25</span><span class="op">,</span><span class="fl">0.5</span><span class="op">,</span><span class="dv">1</span><span class="op">,</span><span class="dv">2</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:</span><span class="dv">2</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Patient selection"</span><span class="op">,</span><span class="dt">format</span><span class="op">:</span>d<span class="kw">=&gt;</span>({<span class="dv">0</span><span class="op">:</span><span class="st">"Random"</span><span class="op">,</span><span class="fl">0.25</span><span class="op">:</span><span class="st">"Mild"</span><span class="op">,</span><span class="fl">0.5</span><span class="op">:</span><span class="st">"Moderate"</span><span class="op">,</span><span class="dv">1</span><span class="op">:</span><span class="st">"Strong"</span><span class="op">,</span><span class="dv">2</span><span class="op">:</span><span class="st">"Severe"</span>})[d]})</span>
+<span id="cb15-208"><a href="#cb15-208" aria-hidden="true" tabindex="-1"></a>selectedSummary <span class="op">=</span> selectionSummary<span class="op">.</span><span class="fu">find</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Strength</span><span class="op">===</span>selectionStrength)</span>
+<span id="cb15-209"><a href="#cb15-209" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;Mean age difference: &lt;strong&gt;</span><span class="sc">${</span>selectedSummary<span class="op">.</span><span class="at">MeanAgeDifference</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> years&lt;/strong&gt;; difference in impaired consciousness: &lt;strong&gt;</span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>selectedSummary<span class="op">.</span><span class="at">MeanSevereDifference</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> pp&lt;/strong&gt;; retained patients: &lt;strong&gt;</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(selectedSummary<span class="op">.</span><span class="at">MeanPatients</span>)<span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs">&lt;/strong&gt;.&lt;/p&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb16" data-startfrom="210" data-source-offset="-749"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 209;"><span id="cb16-210"><a href="#cb16-210" aria-hidden="true" tabindex="-1"></a>selectedMethods <span class="op">=</span> selectionResults<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Strength</span><span class="op">===</span>selectionStrength)</span>
+<span id="cb16-211"><a href="#cb16-211" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;strong&gt;Trial reference: −1.25 pp.&lt;/strong&gt; Unadjusted comparison: &lt;strong&gt;</span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>selectedMethods<span class="op">.</span><span class="fu">find</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span><span class="op">===</span><span class="st">"Unadjusted"</span>)<span class="op">.</span><span class="at">MeanEstimate</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> pp&lt;/strong&gt;. Negative means fewer deaths or dependency; positive means more. These are averages across 200 constructed samples, not new clinical trials.&lt;/p&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb17" data-startfrom="212" data-source-offset="-1149"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 211;"><span id="cb17-212"><a href="#cb17-212" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">240</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">145</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Mean error relative to trial (percentage points)"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>]<span class="op">,</span>{<span class="dt">stroke</span><span class="op">:</span><span class="st">"#0d9488"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="dv">2</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(selectedMethods<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span><span class="op">!==</span><span class="st">"Unadjusted"</span>)<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">MeanError</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">6</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#164e63"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-8" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb18" data-startfrom="213" data-source-offset="-1429"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 212;"><span id="cb18-213"><a href="#cb18-213" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;The chart isolates adjusted methods. Zero means exact recovery of the original trial estimate on average. Positive error means less apparent benefit; negative error means more apparent benefit. The unadjusted result is shown separately above so it cannot compress this scale.&lt;/p&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-9" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb19" data-startfrom="214" data-source-offset="-1718"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 213;"><span id="cb19-214"><a href="#cb19-214" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">240</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">145</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="op">...</span>selectedMethods<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span><span class="op">!==</span><span class="st">"Unadjusted"</span>)<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">RMSE</span>))<span class="op">*</span><span class="fl">1.15</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Typical error (RMSE, percentage points)"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>])<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(selectedMethods<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span><span class="op">!==</span><span class="st">"Unadjusted"</span>)<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">RMSE</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">6</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#d97706"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-10" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb20" data-startfrom="215" data-source-offset="-2050"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 214;"><span id="cb20-215"><a href="#cb20-215" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;Lower typical error is better. A method can recover the benchmark on average yet still give unreliable estimates in individual samples. Reversal in the table means the estimate has the opposite sign to the trial benchmark.&lt;/p&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-11" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb21" data-startfrom="216" data-source-offset="-2286"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 215;"><span id="cb21-216"><a href="#cb21-216" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(selectionResults<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Strength</span><span class="op">===</span>selectionStrength)<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span>({<span class="dt">Method</span><span class="op">:</span>d<span class="op">.</span><span class="at">Method</span><span class="op">,</span><span class="st">"Mean effect (pp)"</span><span class="op">:</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">MeanEstimate</span><span class="op">,</span><span class="st">"RMSE (pp)"</span><span class="op">:</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">RMSE</span><span class="op">,</span><span class="st">"Reversal (%)"</span><span class="op">:</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">DirectionReversalRate</span>}))<span class="op">,</span>{<span class="dt">format</span><span class="op">:</span>{<span class="st">"Mean effect (pp)"</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span><span class="st">"RMSE (pp)"</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span><span class="st">"Reversal (%)"</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)}})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-12" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>All 800 unadjusted experiments with nonzero selection strength reverse the original trial estimate. Under severe selection, the mean unadjusted difference is +22.75 percentage points; augmentation recovers −1.34, removing 99.62% of absolute mean error relative to the reference. This is not a claim that 99.62% of individual estimation error disappears.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb22" data-startfrom="222" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 221;"><span id="cb22-222"><a href="#cb22-222" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">280</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Selection strength"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Mean risk difference (pp)"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="op">-</span><span class="fl">1.250702</span>]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">line</span>([<span class="op">...</span>selectionResults]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span>b)<span class="kw">=&gt;</span>a<span class="op">.</span><span class="at">Strength</span><span class="op">-</span>b<span class="op">.</span><span class="at">Strength</span>)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Strength"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">MeanEstimate</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">z</span><span class="op">:</span><span class="st">"Method"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(selectionResults<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Strength"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">MeanEstimate</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-13" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<section id="comparing-adjusted-estimates-in-detail" class="level3">
+<h3 class="anchored" data-anchor-id="comparing-adjusted-estimates-in-detail">Comparing adjusted estimates in detail</h3>
+<p>The unadjusted result dominates the preceding scale. The following chart excludes that method so that differences between adjusted estimates remain visible. The dashed line is the original trial benchmark.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb23" data-startfrom="232" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 231;"><span id="cb23-232"><a href="#cb23-232" aria-hidden="true" tabindex="-1"></a>adjustedSelection <span class="op">=</span> selectionResults<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span><span class="op">!==</span><span class="st">"Unadjusted"</span>)<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span>b)<span class="kw">=&gt;</span>a<span class="op">.</span><span class="at">Strength</span><span class="op">-</span>b<span class="op">.</span><span class="at">Strength</span>)</span>
+<span id="cb23-233"><a href="#cb23-233" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">280</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Selection strength"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Mean risk difference (pp)"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="op">-</span><span class="fl">1.250702</span>]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">line</span>(adjustedSelection<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Strength"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">MeanEstimate</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">z</span><span class="op">:</span><span class="st">"Method"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(adjustedSelection<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Strength"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">MeanEstimate</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-14-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-14-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="a-large-sample-is-not-necessarily-informative" class="level3">
+<h3 class="anchored" data-anchor-id="a-large-sample-is-not-necessarily-informative">A large sample is not necessarily informative</h3>
+<p><span class="math display">\[N_{\mathrm{eff}}=\frac{(\sum_i w_i)^2}{\sum_i w_i^2}.\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb24" data-startfrom="241" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 240;"><span id="cb24-241"><a href="#cb24-241" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">250</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Selection strength"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Patients"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">line</span>([<span class="op">...</span>selectionSummary]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span>b)<span class="kw">=&gt;</span>a<span class="op">.</span><span class="at">Strength</span><span class="op">-</span>b<span class="op">.</span><span class="at">Strength</span>)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Strength"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"MeanPatients"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"#64748b"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">line</span>([<span class="op">...</span>selectionSummary]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span>b)<span class="kw">=&gt;</span>a<span class="op">.</span><span class="at">Strength</span><span class="op">-</span>b<span class="op">.</span><span class="at">Strength</span>)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Strength"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">MeanEffectiveAspirinSize</span><span class="op">+</span>d<span class="op">.</span><span class="at">MeanEffectiveControlSize</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"#0d9488"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(selectionSummary<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Strength"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">MeanEffectiveAspirinSize</span><span class="op">+</span>d<span class="op">.</span><span class="at">MeanEffectiveControlSize</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#0d9488"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-15" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>Grey: retained patients. Teal: sum of arm-specific effective sample sizes. Under severe selection, approximately 10,821 retained patients yield a combined weighting effective size of 3,911, a 63.85% reduction. This is a diagnostic, not an exact equivalent sample size for every estimator.</p>
+<p>Outcome regression has the lowest severe-selection RMSE (0.88 percentage points); augmentation has lower absolute mean error and fewer directional reversals. The methods exhibit different bias–variance trade-offs.</p>
+</section>
+</section>
+<section id="what-the-evidence-cannot-establish" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-evidence-cannot-establish">8. What the evidence cannot establish</h2>
+<p>The clinical experiments are constructed selection studies, not independent observational cohorts or replications. They reuse the same patients and target the observed trial-arm means, not an exactly known causal effect. Known retention probabilities and access to the full baseline reference population make this an unusually favourable setting for adjustment. Unknown outcomes are excluded from this experiment. The simulation experiments isolate mechanisms under specified mathematical assumptions; they do not establish their prevalence in clinical practice.</p>
+<p>The broader implication for medical research and AI is that a highly accurate prediction of observed outcomes need not identify the consequences of changing treatment. Causal conclusions require a defensible study design and identification assumptions, not simply a larger dataset or more elaborate model.</p>
+</section>
+<section id="reproducibility-and-sources" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility-and-sources">Reproducibility and sources</h2>
+<p>The analysis uses R scripts in the <a href="https://github.com/weatherquant/statistical-genomics/tree/main/papers/03-causal-inference/analysis">analysis directory</a>. The <a href="data/publication-manifest.csv">data manifest</a> records the 38 exported datasets and checksums. The interactive graphics use aggregate clinical data and simulated records, not individual trial patient records. Simulation seeds and model specifications are recorded in the scripts.</p>
+<ul>
+<li>International Stroke Trial Collaborative Group (1997). The International Stroke Trial (IST): a randomised trial of aspirin, subcutaneous heparin, both, or neither among 19,435 patients with acute ischaemic stroke. <em>The Lancet</em>, 349, 1569–1581. <a href="https://doi.org/10.1016/S0140-6736(97)04011-7">DOI</a>.</li>
+<li>Sandercock et al.&nbsp;(2011). The International Stroke Trial database. <em>Trials</em>, 12, 101. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3104487/">Article and documentation</a>. <a href="https://doi.org/10.7488/ds/104">Corrected dataset</a>.</li>
+<li>Hernán and Robins (2020). <em>Causal Inference: What If</em>. <a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">Open textbook</a>.</li>
+<li>Bang and Robins (2005). Doubly robust estimation in missing data and causal inference models. <em>Biometrics</em>, 61, 962–973.</li>
+</ul>
+<p>This investigation is a statistical research demonstration, not clinical guidance or a new clinical efficacy trial.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRyaWFsID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3N0cm9rZS1iZW5jaG1hcmsuY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG5QbG90LnBsb3Qoe2hlaWdodDozMDAsIG1hcmdpbkxlZnQ6MjMwLCB4OntsYWJlbDpcIlJpc2sgZGlmZmVyZW5jZSAocGVyY2VudGFnZSBwb2ludHMpXCJ9LCB5OntsYWJlbDpudWxsfSwgbWFya3M6W1Bsb3QucnVsZVgoWzBdLHtzdHJva2VEYXNoYXJyYXk6XCI0LDRcIn0pLFBsb3QucnVsZVkodHJpYWwse3k6XCJFbmRwb2ludFwiLHgxOlwiTG93ZXJQUFwiLHgyOlwiVXBwZXJQUFwiLHN0cm9rZTpcIiM2NDc0OGJcIn0pLFBsb3QuZG90KHRyaWFsLHt5OlwiRW5kcG9pbnRcIix4OlwiUmlza0RpZmZlcmVuY2VQUFwiLGZpbGw6XCIjMGQ5NDg4XCIscjo1LHRpcDp0cnVlfSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InByb2dub3NpcyA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9zdHJva2UtcHJvZ25vc2lzLmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxuUGxvdC5wbG90KHtoZWlnaHQ6MjQwLG1hcmdpbkxlZnQ6MTAwLHg6e2RvbWFpbjpbXCJVbmRlciA2MFwiLFwiNjAtNjlcIixcIjcwLTc5XCIsXCI4MCBhbmQgb3ZlclwiXSxsYWJlbDpcIkFnZVwifSx5Ontkb21haW46W1wiRnVsbHkgYWxlcnRcIixcIkRyb3dzeVwiLFwiVW5jb25zY2lvdXNcIl0sbGFiZWw6bnVsbH0sY29sb3I6e3NjaGVtZTpcIm9yYW5nZXNcIixkb21haW46WzAsMV0sbGVnZW5kOnRydWV9LG1hcmtzOltQbG90LmNlbGwocHJvZ25vc2lzLHt4OlwiQWdlR3JvdXBcIix5OlwiQ29uc2Npb3VzbmVzc1wiLGZpbGw6XCJSaXNrXCIsaW5zZXQ6Mix0aXA6dHJ1ZX0pLFBsb3QudGV4dChwcm9nbm9zaXMse3g6XCJBZ2VHcm91cFwiLHk6XCJDb25zY2lvdXNuZXNzXCIsdGV4dDpkPT5gJHsoMTAwKmQuUmlzaykudG9GaXhlZCgxKX0lYCxmaWxsOmQ9PmQuUmlzaz4uNzU/XCJ3aGl0ZVwiOlwiYmxhY2tcIn0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygc2FtcGxlTiA9IElucHV0cy5zZWxlY3QoWzEwMCw1MDAsMTAwMCw1MDAwLDEwMDAwLDUwMDAwLDEwMDAwMF0se3ZhbHVlOjEwMDAsbGFiZWw6XCJOdW1iZXIgb2YgcGF0aWVudHNcIn0pXG52aWV3b2YgY29uZlJobyA9IElucHV0cy5yYW5nZShbLTAuOSwwLjldLHt2YWx1ZTotMC42LHN0ZXA6MC4wNSxsYWJlbDpcIkV4cG9zdXJl4oCTY29uZm91bmRlciBjb3JyZWxhdGlvblwifSlcbmNvbmZOID0gc2FtcGxlTlxuY29uZkRlbW8gPSBbe21ldGhvZDpcIlVuYWRqdXN0ZWRcIixlc3RpbWF0ZTowLjUrMS41KmNvbmZSaG8sc2U6TWF0aC5zcXJ0KCgxKzIuMjUqKDEtY29uZlJobyoqMikpL2NvbmZOKX0se21ldGhvZDpcIkFkanVzdGVkXCIsZXN0aW1hdGU6MC41LHNlOjEvTWF0aC5zcXJ0KGNvbmZOKigxLWNvbmZSaG8qKjIpKX1dXG5QbG90LnBsb3Qoe2hlaWdodDoxODAsbWFyZ2luTGVmdDo5NSx4Ontkb21haW46Wy0xLjYsMi40XSxsYWJlbDpcIkVzdGltYXRlZCBlZmZlY3QgKHBvc2l0aXZlID0gYmV0dGVyIGhlYWx0aClcIn0sbWFya3M6W1Bsb3QucnVsZVgoWzBdLHtzdHJva2VEYXNoYXJyYXk6XCIzLDNcIn0pLFBsb3QucnVsZVgoWzAuNV0se3N0cm9rZTpcIiMwZDk0ODhcIn0pLFBsb3QucnVsZVkoY29uZkRlbW8se3k6XCJtZXRob2RcIix4MTpkPT5kLmVzdGltYXRlLTEuOTYqZC5zZSx4MjpkPT5kLmVzdGltYXRlKzEuOTYqZC5zZX0pLFBsb3QuZG90KGNvbmZEZW1vLHt5OlwibWV0aG9kXCIseDpcImVzdGltYXRlXCIscjo1LGZpbGw6XCIjMTY0ZTYzXCJ9KV19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiY29uZlJlc3VsdHMgPSBGaWxlQXR0YWNobWVudChcImRhdGEvY29uZm91bmRpbmctcGVyZm9ybWFuY2UuY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG5QbG90LnBsb3Qoe2hlaWdodDozMDAseDp7dHlwZTpcImxvZ1wiLGxhYmVsOlwiTnVtYmVyIG9mIHBhdGllbnRzXCJ9LHk6e3R5cGU6XCJsb2dcIixsYWJlbDpcIlR5cGljYWwgZXN0aW1hdGlvbiBlcnJvciAoUk1TRSlcIn0sY29sb3I6e2RvbWFpbjpbXCJBZGp1c3RlZFwiLFwiVW5hZGp1c3RlZFwiXSxyYW5nZTpbXCIjMGQ5NDg4XCIsXCIjOTMzYjUyXCJdLGxlZ2VuZDp0cnVlfSxtYXJrczpbUGxvdC5saW5lKFsuLi5jb25mUmVzdWx0c10uc29ydCgoYSxiKT0+YS5TYW1wbGVTaXplLWIuU2FtcGxlU2l6ZSkse3g6XCJTYW1wbGVTaXplXCIseTpcIlJNU0VcIixzdHJva2U6XCJNZXRob2RcIix6OlwiTWV0aG9kXCJ9KSxQbG90LmRvdChjb25mUmVzdWx0cyx7eDpcIlNhbXBsZVNpemVcIix5OlwiUk1TRVwiLGZpbGw6XCJNZXRob2RcIix0aXA6dHJ1ZX0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJjb2xsaWRlckV4YW1wbGUgPSBGaWxlQXR0YWNobWVudChcImRhdGEvY29sbGlkZXItZXhhbXBsZS5jc3ZcIikuY3N2KHt0eXBlZDp0cnVlfSlcbnZpZXdvZiBzZWxlY3RlZE9ubHkgPSBJbnB1dHMudG9nZ2xlKHtsYWJlbDpcIlJlc3RyaWN0IHRvIHNlbGVjdGVkIHBhdGllbnRzXCIsdmFsdWU6ZmFsc2V9KVxuY29sbGlkZXJTaG93biA9IHNlbGVjdGVkT25seT9jb2xsaWRlckV4YW1wbGUuZmlsdGVyKGQ9PmQuU2VsZWN0ZWQ9PT10cnVlfHxTdHJpbmcoZC5TZWxlY3RlZCkudG9VcHBlckNhc2UoKT09PVwiVFJVRVwiKTpjb2xsaWRlckV4YW1wbGVcbmh0bWxgPHA+PHN0cm9uZz4ke3NlbGVjdGVkT25seT9cIlNlbGVjdGVkIHBvcHVsYXRpb246IDEsMDUwIG9ic2VydmF0aW9uczsgY29ycmVsYXRpb24g4oiSMC43ODdcIjpcIkZ1bGwgcG9wdWxhdGlvbjogMTAsMDAwIG9ic2VydmF0aW9uczsgY29ycmVsYXRpb24gKzAuMDA4NFwifTwvc3Ryb25nPi4gJHtzZWxlY3RlZE9ubHk/XCJUaGUgZG93bndhcmQgcGF0dGVybiB3YXMgY3JlYXRlZCBieSBzZWxlY3Rpb24sIG5vdCBieSBvbmUgY29uZGl0aW9uIGNhdXNpbmcgdGhlIG90aGVyLlwiOlwiVGhlcmUgaXMgbm8gc3lzdGVtYXRpYyByZWxhdGlvbnNoaXAgYmV0d2VlbiB0aGUgdHdvIGNvbmRpdGlvbnMuIFRpY2sgdGhlIGJveCB0byBzZWUgd2hhdCBzZWxlY3Rpb24gY2hhbmdlcy5cIn08L3A+YFxuUGxvdC5wbG90KHtoZWlnaHQ6MzIwLHg6e2RvbWFpbjpbLTQuNSw0LjVdLGxhYmVsOlwiU2V2ZXJpdHkgb2YgY29uZGl0aW9uIEEgKHN0YW5kYXJkaXNlZClcIn0seTp7ZG9tYWluOlstNC41LDQuNV0sbGFiZWw6XCJTZXZlcml0eSBvZiBjb25kaXRpb24gQiAoc3RhbmRhcmRpc2VkKVwifSxtYXJrczpbUGxvdC5kb3QoY29sbGlkZXJTaG93bix7eDpcIlhcIix5OlwiWVwiLHI6MS42LGZpbGw6XCIjMTY0ZTYzXCIsb3BhY2l0eTowLjI1fSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBjb2xsaWRlck5vaXNlID0gSW5wdXRzLnJhbmdlKFswLjEsNF0se3ZhbHVlOjAuNSxzdGVwOjAuMDUsbGFiZWw6XCJPdGhlciBpbmZsdWVuY2VzIChub2lzZSBTRClcIn0pXG5jb2xsaWRlckN1cnZlID0gQXJyYXkuZnJvbSh7bGVuZ3RoOjEwMH0sKF8saSk9Pih7bm9pc2U6MC4xKzMuOSppLzk5LGNvcnJlbGF0aW9uOi0xLygxKygwLjErMy45KmkvOTkpKioyKX0pKVxuUGxvdC5wbG90KHtoZWlnaHQ6MjQwLHg6e2xhYmVsOlwiQ29sbGlkZXIgbm9pc2VcIn0seTp7ZG9tYWluOlstMSwwLjA1XSxsYWJlbDpcIkNvbmRpdGlvbmFsIGNvcnJlbGF0aW9uXCJ9LG1hcmtzOltQbG90LnJ1bGVZKFswXSksUGxvdC5saW5lKGNvbGxpZGVyQ3VydmUse3g6XCJub2lzZVwiLHk6XCJjb3JyZWxhdGlvblwiLHN0cm9rZTpcIiMxNjRlNjNcIn0pLFBsb3QuZG90KFt7bm9pc2U6Y29sbGlkZXJOb2lzZSxjb3JyZWxhdGlvbjotMS8oMStjb2xsaWRlck5vaXNlKioyKX1dLHt4Olwibm9pc2VcIix5OlwiY29ycmVsYXRpb25cIixyOjYsZmlsbDpcIiNkOTc3MDZcIix0aXA6dHJ1ZX0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgbWlsZFQgPSBJbnB1dHMucmFuZ2UoWzAsMV0se3ZhbHVlOjAuMixzdGVwOjAuMDEsbGFiZWw6XCJNaWxkIHBhdGllbnRzIGluIHRyZWF0bWVudCBncm91cFwifSlcbnZpZXdvZiBtaWxkQyA9IElucHV0cy5yYW5nZShbMCwxXSx7dmFsdWU6MC44LHN0ZXA6MC4wMSxsYWJlbDpcIk1pbGQgcGF0aWVudHMgaW4gY29udHJvbCBncm91cFwifSlcbnJlY292ZXJ5QmFycyA9IFt7Z3JvdXA6XCJNaWxkIGlsbG5lc3NcIixhcm06XCJUcmVhdG1lbnRcIixyaXNrOjAuOX0se2dyb3VwOlwiTWlsZCBpbGxuZXNzXCIsYXJtOlwiQ29udHJvbFwiLHJpc2s6MC44fSx7Z3JvdXA6XCJTZXZlcmUgaWxsbmVzc1wiLGFybTpcIlRyZWF0bWVudFwiLHJpc2s6MC40fSx7Z3JvdXA6XCJTZXZlcmUgaWxsbmVzc1wiLGFybTpcIkNvbnRyb2xcIixyaXNrOjAuM30se2dyb3VwOlwiQWxsIHBhdGllbnRzXCIsYXJtOlwiVHJlYXRtZW50XCIscmlzazowLjQrMC41Km1pbGRUfSx7Z3JvdXA6XCJBbGwgcGF0aWVudHNcIixhcm06XCJDb250cm9sXCIscmlzazowLjMrMC41Km1pbGRDfV1cbmh0bWxgPGRpdiBzdHlsZT1cIm1heC13aWR0aDo3MjBweFwiPiR7cmVjb3ZlcnlCYXJzLm1hcChkPT5odG1sYDxkaXYgc3R5bGU9XCJkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOm1pbm1heCgxMTBweCwxODBweCkgMWZyIDY1cHg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMHB4O21hcmdpbjoxMnB4IDBcIj48c3Bhbj4ke2QuZ3JvdXB9IOKAlCAke2QuYXJtfTwvc3Bhbj48ZGl2IHN0eWxlPVwiYmFja2dyb3VuZDojZTVlN2ViO2hlaWdodDoyNHB4O2JvcmRlci1yYWRpdXM6M3B4XCI+PGRpdiBzdHlsZT1cImhlaWdodDoyNHB4O3dpZHRoOiR7MTAwKmQucmlza30lO2JhY2tncm91bmQ6JHtkLmFybT09PVwiVHJlYXRtZW50XCI/XCIjMGQ5NDg4XCI6XCIjNjQ3NDhiXCJ9O2JvcmRlci1yYWRpdXM6M3B4XCI+PC9kaXY+PC9kaXY+PHN0cm9uZz4keygxMDAqZC5yaXNrKS50b0ZpeGVkKDEpfSU8L3N0cm9uZz48L2Rpdj5gKX08L2Rpdj5gXG5odG1sYDxwPkV4cGVjdGVkIHJlY292ZXJpZXMgcGVyIDEsMDAwIHBhdGllbnRzOiA8c3Ryb25nPiR7TWF0aC5yb3VuZCgxMDAwKigwLjQrMC41Km1pbGRUKSl9IHdpdGggdHJlYXRtZW50PC9zdHJvbmc+IHZlcnN1cyA8c3Ryb25nPiR7TWF0aC5yb3VuZCgxMDAwKigwLjMrMC41Km1pbGRDKSl9IHdpdGhvdXQgdHJlYXRtZW50PC9zdHJvbmc+LjwvcD5gXG5odG1sYDxwPjxzdHJvbmc+V2l0aGluIGVhY2ggc2V2ZXJpdHkgZ3JvdXA6ICsxMC4wIHBwLjwvc3Ryb25nPiBPdmVyYWxsIGRpZmZlcmVuY2U6IDxzdHJvbmc+JHsoMTAwKigwLjEwKzAuNTAqKG1pbGRULW1pbGRDKSkpLnRvRml4ZWQoMSl9IHBwPC9zdHJvbmc+LiAke21pbGRULW1pbGRDIDwgLTAuMiA/IFwiVGhlIGFnZ3JlZ2F0ZSByZXN1bHQgcmV2ZXJzZXMgdGhlIGJlbmVmaXQgaW4gYm90aCBncm91cHMuXCIgOiBcIlRoZSBhZ2dyZWdhdGUgcmVzdWx0IGRlcGVuZHMgb24gcGF0aWVudCBjb21wb3NpdGlvbi5cIn08L3A+YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC04IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoic2ltcHNvblJlc3VsdHMgPSBGaWxlQXR0YWNobWVudChcImRhdGEvc2ltcHNvbi1wZXJmb3JtYW5jZS5jc3ZcIikuY3N2KHt0eXBlZDp0cnVlfSlcblBsb3QucGxvdCh7aGVpZ2h0OjMwMCxtYXJnaW5MZWZ0OjEzMCx4OntsYWJlbDpcIlJlY292ZXJ5IGRpZmZlcmVuY2UgKHBlcmNlbnRhZ2UgcG9pbnRzKVwifSxtYXJrczpbUGxvdC5ydWxlWChbMCwxMF0se3N0cm9rZURhc2hhcnJheTpcIjQsNFwifSksUGxvdC5kb3Qoc2ltcHNvblJlc3VsdHMse3k6XCJTY2VuYXJpb1wiLHg6ZD0+MTAwKmQuTWVhbk9ic2VydmVkRWZmZWN0LGZpbGw6XCIjOTMzYjUyXCIscjo1LHRpcDp0cnVlfSksUGxvdC5kb3Qoc2ltcHNvblJlc3VsdHMse3k6XCJTY2VuYXJpb1wiLHg6ZD0+MTAwKmQuTWVhblN0YW5kYXJkaXNlZEVmZmVjdCxmaWxsOlwiIzBkOTQ4OFwiLHI6NSx0aXA6dHJ1ZX0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTkiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJjYXVzYWxSZXN1bHRzID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL2NhdXNhbC1wZXJmb3JtYW5jZS5jc3ZcIikuY3N2KHt0eXBlZDp0cnVlfSlcbnZpZXdvZiBjYXVzYWxTY2VuYXJpbyA9IElucHV0cy5zZWxlY3QoWy4uLm5ldyBTZXQoY2F1c2FsUmVzdWx0cy5tYXAoZD0+ZC5TY2VuYXJpbykpXSx7bGFiZWw6XCJNb2RlbCBhc3N1bXB0aW9uc1wifSlcblBsb3QucGxvdCh7aGVpZ2h0OjI4MCxtYXJnaW5MZWZ0OjEzMCx4OntsYWJlbDpcIk1lYW4gZXN0aW1hdGVkIGVmZmVjdFwifSxtYXJrczpbUGxvdC5ydWxlWChbMC41XSx7c3Ryb2tlOlwiIzBkOTQ4OFwiLHN0cm9rZURhc2hhcnJheTpcIjQsNFwifSksUGxvdC5kb3QoY2F1c2FsUmVzdWx0cy5maWx0ZXIoZD0+ZC5TY2VuYXJpbz09PWNhdXNhbFNjZW5hcmlvKSx7eTpcIk1ldGhvZFwiLHg6XCJNZWFuRXN0aW1hdGVcIixyOjUsZmlsbDpcIiMxNjRlNjNcIix0aXA6dHJ1ZX0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGxvZ1Byb2IgPSBJbnB1dHMucmFuZ2UoWy01LC0wLjNdLHt2YWx1ZTotMixzdGVwOjAuMSxsYWJlbDpcIkxvZzEwIHByb2JhYmlsaXR5IG9mIG9ic2VydmVkIHRyZWF0bWVudFwifSlcbndlaWdodERlbW8gPSBbe21ldGhvZDpcIlVuY2xpcHBlZFwiLGNvbnRyaWJ1dGlvbjoxLyg1MDAwKjEwKipsb2dQcm9iKX0se21ldGhvZDpcIkNsaXBwZWQgYXQgMC4wNVwiLGNvbnRyaWJ1dGlvbjoxLyg1MDAwKk1hdGgubWF4KDAuMDUsMTAqKmxvZ1Byb2IpKX1dXG5JbnB1dHMudGFibGUod2VpZ2h0RGVtbyx7Zm9ybWF0Ontjb250cmlidXRpb246ZD0+ZC50b0ZpeGVkKDUpfX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTExIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiZXJyb3JDb25jZW50cmF0aW9uID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL2NhdXNhbC1lcnJvci1jb25jZW50cmF0aW9uLmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxuUGxvdC5wbG90KHtoZWlnaHQ6MjgwLHg6e3R5cGU6XCJsb2dcIixsYWJlbDpcIk51bWJlciBvZiBsYXJnZXN0IGVycm9yc1wifSx5OntwZXJjZW50OnRydWUsbGFiZWw6XCJDdW11bGF0aXZlIHNxdWFyZWQgZXJyb3JcIn0sY29sb3I6e2xlZ2VuZDp0cnVlfSxtYXJrczpbUGxvdC5saW5lKGVycm9yQ29uY2VudHJhdGlvbi5maWx0ZXIoZD0+W1wiQUlQV1wiLFwiQ2xpcHBlZCBBSVBXXCIsXCJPdXRjb21lIHJlZ3Jlc3Npb25cIixcIklQV1wiXS5pbmNsdWRlcyhkLk1ldGhvZCkpLnNvcnQoKGEsYik9PmEuUmFuay1iLlJhbmspLHt4OlwiUmFua1wiLHk6XCJDdW11bGF0aXZlRXJyb3JTaGFyZVwiLHN0cm9rZTpcIk1ldGhvZFwiLHo6XCJNZXRob2RcIn0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEyIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoic2VsZWN0aW9uUmVzdWx0cyA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9zdHJva2Utc2VsZWN0aW9uLXBlcmZvcm1hbmNlLmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxuc2VsZWN0aW9uU3VtbWFyeSA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9zdHJva2Utc2VsZWN0aW9uLXN1bW1hcnkuY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG52aWV3b2Ygc2VsZWN0aW9uU3RyZW5ndGggPSBJbnB1dHMuc2VsZWN0KFswLDAuMjUsMC41LDEsMl0se3ZhbHVlOjIsbGFiZWw6XCJQYXRpZW50IHNlbGVjdGlvblwiLGZvcm1hdDpkPT4oezA6XCJSYW5kb21cIiwwLjI1OlwiTWlsZFwiLDAuNTpcIk1vZGVyYXRlXCIsMTpcIlN0cm9uZ1wiLDI6XCJTZXZlcmVcIn0pW2RdfSlcbnNlbGVjdGVkU3VtbWFyeSA9IHNlbGVjdGlvblN1bW1hcnkuZmluZChkPT5kLlN0cmVuZ3RoPT09c2VsZWN0aW9uU3RyZW5ndGgpXG5odG1sYDxwPk1lYW4gYWdlIGRpZmZlcmVuY2U6IDxzdHJvbmc+JHtzZWxlY3RlZFN1bW1hcnkuTWVhbkFnZURpZmZlcmVuY2UudG9GaXhlZCgyKX0geWVhcnM8L3N0cm9uZz47IGRpZmZlcmVuY2UgaW4gaW1wYWlyZWQgY29uc2Npb3VzbmVzczogPHN0cm9uZz4keygxMDAqc2VsZWN0ZWRTdW1tYXJ5Lk1lYW5TZXZlcmVEaWZmZXJlbmNlKS50b0ZpeGVkKDIpfSBwcDwvc3Ryb25nPjsgcmV0YWluZWQgcGF0aWVudHM6IDxzdHJvbmc+JHtNYXRoLnJvdW5kKHNlbGVjdGVkU3VtbWFyeS5NZWFuUGF0aWVudHMpLnRvTG9jYWxlU3RyaW5nKCl9PC9zdHJvbmc+LjwvcD5gXG5zZWxlY3RlZE1ldGhvZHMgPSBzZWxlY3Rpb25SZXN1bHRzLmZpbHRlcihkPT5kLlN0cmVuZ3RoPT09c2VsZWN0aW9uU3RyZW5ndGgpXG5odG1sYDxwPjxzdHJvbmc+VHJpYWwgcmVmZXJlbmNlOiDiiJIxLjI1IHBwLjwvc3Ryb25nPiBVbmFkanVzdGVkIGNvbXBhcmlzb246IDxzdHJvbmc+JHsoMTAwKnNlbGVjdGVkTWV0aG9kcy5maW5kKGQ9PmQuTWV0aG9kPT09XCJVbmFkanVzdGVkXCIpLk1lYW5Fc3RpbWF0ZSkudG9GaXhlZCgyKX0gcHA8L3N0cm9uZz4uIE5lZ2F0aXZlIG1lYW5zIGZld2VyIGRlYXRocyBvciBkZXBlbmRlbmN5OyBwb3NpdGl2ZSBtZWFucyBtb3JlLiBUaGVzZSBhcmUgYXZlcmFnZXMgYWNyb3NzIDIwMCBjb25zdHJ1Y3RlZCBzYW1wbGVzLCBub3QgbmV3IGNsaW5pY2FsIHRyaWFscy48L3A+YFxuUGxvdC5wbG90KHtoZWlnaHQ6MjQwLG1hcmdpbkxlZnQ6MTQ1LHg6e2xhYmVsOlwiTWVhbiBlcnJvciByZWxhdGl2ZSB0byB0cmlhbCAocGVyY2VudGFnZSBwb2ludHMpXCJ9LG1hcmtzOltQbG90LnJ1bGVYKFswXSx7c3Ryb2tlOlwiIzBkOTQ4OFwiLHN0cm9rZVdpZHRoOjJ9KSxQbG90LmRvdChzZWxlY3RlZE1ldGhvZHMuZmlsdGVyKGQ9PmQuTWV0aG9kIT09XCJVbmFkanVzdGVkXCIpLHt5OlwiTWV0aG9kXCIseDpkPT4xMDAqZC5NZWFuRXJyb3Iscjo2LGZpbGw6XCIjMTY0ZTYzXCIsdGlwOnRydWV9KV19KVxuaHRtbGA8cD5UaGUgY2hhcnQgaXNvbGF0ZXMgYWRqdXN0ZWQgbWV0aG9kcy4gWmVybyBtZWFucyBleGFjdCByZWNvdmVyeSBvZiB0aGUgb3JpZ2luYWwgdHJpYWwgZXN0aW1hdGUgb24gYXZlcmFnZS4gUG9zaXRpdmUgZXJyb3IgbWVhbnMgbGVzcyBhcHBhcmVudCBiZW5lZml0OyBuZWdhdGl2ZSBlcnJvciBtZWFucyBtb3JlIGFwcGFyZW50IGJlbmVmaXQuIFRoZSB1bmFkanVzdGVkIHJlc3VsdCBpcyBzaG93biBzZXBhcmF0ZWx5IGFib3ZlIHNvIGl0IGNhbm5vdCBjb21wcmVzcyB0aGlzIHNjYWxlLjwvcD5gXG5QbG90LnBsb3Qoe2hlaWdodDoyNDAsbWFyZ2luTGVmdDoxNDUseDp7ZG9tYWluOlswLE1hdGgubWF4KC4uLnNlbGVjdGVkTWV0aG9kcy5maWx0ZXIoZD0+ZC5NZXRob2QhPT1cIlVuYWRqdXN0ZWRcIikubWFwKGQ9PjEwMCpkLlJNU0UpKSoxLjE1XSxsYWJlbDpcIlR5cGljYWwgZXJyb3IgKFJNU0UsIHBlcmNlbnRhZ2UgcG9pbnRzKVwifSxtYXJrczpbUGxvdC5ydWxlWChbMF0pLFBsb3QuZG90KHNlbGVjdGVkTWV0aG9kcy5maWx0ZXIoZD0+ZC5NZXRob2QhPT1cIlVuYWRqdXN0ZWRcIikse3k6XCJNZXRob2RcIix4OmQ9PjEwMCpkLlJNU0Uscjo2LGZpbGw6XCIjZDk3NzA2XCIsdGlwOnRydWV9KV19KVxuaHRtbGA8cD5Mb3dlciB0eXBpY2FsIGVycm9yIGlzIGJldHRlci4gQSBtZXRob2QgY2FuIHJlY292ZXIgdGhlIGJlbmNobWFyayBvbiBhdmVyYWdlIHlldCBzdGlsbCBnaXZlIHVucmVsaWFibGUgZXN0aW1hdGVzIGluIGluZGl2aWR1YWwgc2FtcGxlcy4gUmV2ZXJzYWwgaW4gdGhlIHRhYmxlIG1lYW5zIHRoZSBlc3RpbWF0ZSBoYXMgdGhlIG9wcG9zaXRlIHNpZ24gdG8gdGhlIHRyaWFsIGJlbmNobWFyay48L3A+YFxuSW5wdXRzLnRhYmxlKHNlbGVjdGlvblJlc3VsdHMuZmlsdGVyKGQ9PmQuU3RyZW5ndGg9PT1zZWxlY3Rpb25TdHJlbmd0aCkubWFwKGQ9Pih7TWV0aG9kOmQuTWV0aG9kLFwiTWVhbiBlZmZlY3QgKHBwKVwiOjEwMCpkLk1lYW5Fc3RpbWF0ZSxcIlJNU0UgKHBwKVwiOjEwMCpkLlJNU0UsXCJSZXZlcnNhbCAoJSlcIjoxMDAqZC5EaXJlY3Rpb25SZXZlcnNhbFJhdGV9KSkse2Zvcm1hdDp7XCJNZWFuIGVmZmVjdCAocHApXCI6ZD0+ZC50b0ZpeGVkKDIpLFwiUk1TRSAocHApXCI6ZD0+ZC50b0ZpeGVkKDIpLFwiUmV2ZXJzYWwgKCUpXCI6ZD0+ZC50b0ZpeGVkKDEpfX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEzIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiUGxvdC5wbG90KHtoZWlnaHQ6MjgwLHg6e2xhYmVsOlwiU2VsZWN0aW9uIHN0cmVuZ3RoXCJ9LHk6e2xhYmVsOlwiTWVhbiByaXNrIGRpZmZlcmVuY2UgKHBwKVwifSxjb2xvcjp7bGVnZW5kOnRydWV9LG1hcmtzOltQbG90LnJ1bGVZKFstMS4yNTA3MDJdLHtzdHJva2VEYXNoYXJyYXk6XCI0LDRcIn0pLFBsb3QubGluZShbLi4uc2VsZWN0aW9uUmVzdWx0c10uc29ydCgoYSxiKT0+YS5TdHJlbmd0aC1iLlN0cmVuZ3RoKSx7eDpcIlN0cmVuZ3RoXCIseTpkPT4xMDAqZC5NZWFuRXN0aW1hdGUsc3Ryb2tlOlwiTWV0aG9kXCIsejpcIk1ldGhvZFwifSksUGxvdC5kb3Qoc2VsZWN0aW9uUmVzdWx0cyx7eDpcIlN0cmVuZ3RoXCIseTpkPT4xMDAqZC5NZWFuRXN0aW1hdGUsZmlsbDpcIk1ldGhvZFwiLHRpcDp0cnVlfSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJhZGp1c3RlZFNlbGVjdGlvbiA9IHNlbGVjdGlvblJlc3VsdHMuZmlsdGVyKGQ9PmQuTWV0aG9kIT09XCJVbmFkanVzdGVkXCIpLnNvcnQoKGEsYik9PmEuU3RyZW5ndGgtYi5TdHJlbmd0aClcblBsb3QucGxvdCh7aGVpZ2h0OjI4MCx4OntsYWJlbDpcIlNlbGVjdGlvbiBzdHJlbmd0aFwifSx5OntsYWJlbDpcIk1lYW4gcmlzayBkaWZmZXJlbmNlIChwcClcIn0sY29sb3I6e2xlZ2VuZDp0cnVlfSxtYXJrczpbUGxvdC5ydWxlWShbLTEuMjUwNzAyXSx7c3Ryb2tlRGFzaGFycmF5OlwiNCw0XCJ9KSxQbG90LmxpbmUoYWRqdXN0ZWRTZWxlY3Rpb24se3g6XCJTdHJlbmd0aFwiLHk6ZD0+MTAwKmQuTWVhbkVzdGltYXRlLHN0cm9rZTpcIk1ldGhvZFwiLHo6XCJNZXRob2RcIn0pLFBsb3QuZG90KGFkanVzdGVkU2VsZWN0aW9uLHt4OlwiU3RyZW5ndGhcIix5OmQ9PjEwMCpkLk1lYW5Fc3RpbWF0ZSxmaWxsOlwiTWV0aG9kXCIsdGlwOnRydWV9KV19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7aGVpZ2h0OjI1MCx4OntsYWJlbDpcIlNlbGVjdGlvbiBzdHJlbmd0aFwifSx5OntsYWJlbDpcIlBhdGllbnRzXCJ9LG1hcmtzOltQbG90LmxpbmUoWy4uLnNlbGVjdGlvblN1bW1hcnldLnNvcnQoKGEsYik9PmEuU3RyZW5ndGgtYi5TdHJlbmd0aCkse3g6XCJTdHJlbmd0aFwiLHk6XCJNZWFuUGF0aWVudHNcIixzdHJva2U6XCIjNjQ3NDhiXCJ9KSxQbG90LmxpbmUoWy4uLnNlbGVjdGlvblN1bW1hcnldLnNvcnQoKGEsYik9PmEuU3RyZW5ndGgtYi5TdHJlbmd0aCkse3g6XCJTdHJlbmd0aFwiLHk6ZD0+ZC5NZWFuRWZmZWN0aXZlQXNwaXJpblNpemUrZC5NZWFuRWZmZWN0aXZlQ29udHJvbFNpemUsc3Ryb2tlOlwiIzBkOTQ4OFwifSksUGxvdC5kb3Qoc2VsZWN0aW9uU3VtbWFyeSx7eDpcIlN0cmVuZ3RoXCIseTpkPT5kLk1lYW5FZmZlY3RpdmVBc3BpcmluU2l6ZStkLk1lYW5FZmZlY3RpdmVDb250cm9sU2l6ZSxmaWxsOlwiIzBkOTQ4OFwiLHRpcDp0cnVlfSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc2FtcGxlTicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjb25mUmhvJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3NlbGVjdGVkT25seScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjb2xsaWRlck5vaXNlJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ21pbGRUJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ21pbGRDJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2NhdXNhbFNjZW5hcmlvJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2xvZ1Byb2InKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc2VsZWN0aW9uU3RyZW5ndGgnKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../papers/03-causal-inference";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+  const viewSource = window.document.getElementById('quarto-view-source') ||
+                     window.document.getElementById('quarto-code-tools-source');
+  if (viewSource) {
+    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+    viewSource.addEventListener("click", function(e) {
+      if (sourceUrl) {
+        // rstudio viewer pane
+        if (/\bcapabilities=\b/.test(window.location)) {
+          window.open(sourceUrl);
+        } else {
+          window.location.href = sourceUrl;
+        }
+      } else {
+        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+        modal.show();
+      }
+      return false;
+    });
+  }
+  function toggleCodeHandler(show) {
+    return function(e) {
+      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+      for (let i=0; i<detailsSrc.length; i++) {
+        const details = detailsSrc[i].parentElement;
+        if (show) {
+          details.open = true;
+        } else {
+          details.removeAttribute("open");
+        }
+      }
+      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+      const fromCls = show ? "hidden" : "unhidden";
+      const toCls = show ? "unhidden" : "hidden";
+      for (let i=0; i<cellCodeDivs.length; i++) {
+        const codeDiv = cellCodeDivs[i];
+        if (codeDiv.classList.contains(fromCls)) {
+          codeDiv.classList.remove(fromCls);
+          codeDiv.classList.add(toCls);
+        } 
+      }
+      return false;
+    }
+  }
+  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+  if (hideAllCode) {
+    hideAllCode.addEventListener("click", toggleCodeHandler(false));
+  }
+  const showAllCode = window.document.getElementById("quarto-show-all-code");
+  if (showAllCode) {
+    showAllCode.addEventListener("click", toggleCodeHandler(true));
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/weatherquant\.github\.io\/statistical-genomics\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb25" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "When the Data Tell the Wrong Story"</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The mathematics of causation, clinical evidence and medical decision-making"</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> Jason West</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="an">toc:</span><span class="co"> true</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: false</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>A constructed medical study involving more than 10,000 patients suggests that aspirin increases the risk of death or dependency following stroke. The original randomised comparison, using the same underlying trial records, points in the opposite direction. No clinical outcomes have been fabricated: the difference is how patients are selected.</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>This investigation separates three concepts that are easily confused: statistical precision, predictive accuracy and causal validity.</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>::: {.research-metrics}</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>::: {.research-metric}</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">19,435</span><span class="co">]</span>{.research-metric-value}</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Clinical patients</span><span class="co">]</span>{.research-metric-label}</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>::: {.research-metric}</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">5,000</span><span class="co">]</span>{.research-metric-value}</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Simulated populations</span><span class="co">]</span>{.research-metric-label}</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>::: {.research-metric}</span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">1,000</span><span class="co">]</span>{.research-metric-value}</span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Constructed clinical experiments</span><span class="co">]</span>{.research-metric-label}</span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. The clinical evidence</span></span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a>The International Stroke Trial randomised patients with suspected acute ischaemic stroke to aspirin and heparin allocations in a factorial design. Our primary endpoint is death or dependency at six months. Dependency refers to needing assistance in daily life. We compare patients according to their original aspirin allocation, irrespective of subsequent adherence.</span>
+<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a>Among patients with known outcomes, 62.25% of those allocated aspirin and 63.50% of controls experienced the primary endpoint. The difference is −1.25 percentage points, or approximately 12.5 fewer adverse outcomes per thousand. The unadjusted 95% confidence interval includes zero; the trial estimate is an uncertain reference, not a known true effect.</span>
+<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a><span class="in">trial = FileAttachment("data/stroke-benchmark.csv").csv({typed:true})</span></span>
+<span id="cb25-43"><a href="#cb25-43" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:300, marginLeft:230, x:{label:"Risk difference (percentage points)"}, y:{label:null}, marks:[Plot.ruleX([0],{strokeDasharray:"4,4"}),Plot.ruleY(trial,{y:"Endpoint",x1:"LowerPP",x2:"UpperPP",stroke:"#64748b"}),Plot.dot(trial,{y:"Endpoint",x:"RiskDifferencePP",fill:"#0d9488",r:5,tip:true})]})</span></span>
+<span id="cb25-44"><a href="#cb25-44" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-45"><a href="#cb25-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-46"><a href="#cb25-46" aria-hidden="true" tabindex="-1"></a>Negative values favour aspirin. Secondary endpoints are exploratory, with no multiplicity adjustment. Derived early event indicators are used as supplied in the dataset.</span>
+<span id="cb25-47"><a href="#cb25-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-48"><a href="#cb25-48" aria-hidden="true" tabindex="-1"></a>The 150 unknown primary outcomes create a separate uncertainty: assigning every missing outcome in the most favourable or unfavourable way yields observed risk differences between −2.03 and −0.49 percentage points. These are missing-outcome bounds, not confidence intervals.</span>
+<span id="cb25-49"><a href="#cb25-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-50"><a href="#cb25-50" aria-hidden="true" tabindex="-1"></a><span class="fu">### Patient prognosis</span></span>
+<span id="cb25-51"><a href="#cb25-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-54"><a href="#cb25-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-55"><a href="#cb25-55" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-56"><a href="#cb25-56" aria-hidden="true" tabindex="-1"></a><span class="in">prognosis = FileAttachment("data/stroke-prognosis.csv").csv({typed:true})</span></span>
+<span id="cb25-57"><a href="#cb25-57" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:240,marginLeft:100,x:{domain:["Under 60","60-69","70-79","80 and over"],label:"Age"},y:{domain:["Fully alert","Drowsy","Unconscious"],label:null},color:{scheme:"oranges",domain:[0,1],legend:true},marks:[Plot.cell(prognosis,{x:"AgeGroup",y:"Consciousness",fill:"Risk",inset:2,tip:true}),Plot.text(prognosis,{x:"AgeGroup",y:"Consciousness",text:d=&gt;`${(100*d.Risk).toFixed(1)}%`,fill:d=&gt;d.Risk&gt;.75?"white":"black"})]})</span></span>
+<span id="cb25-58"><a href="#cb25-58" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-59"><a href="#cb25-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-60"><a href="#cb25-60" aria-hidden="true" tabindex="-1"></a>These are observed risks pooled across treatment arms, not causal effects of age or consciousness. Some unconscious-patient groups are small. The large differences in prognosis explain why even modest selection imbalances matter.</span>
+<span id="cb25-61"><a href="#cb25-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-62"><a href="#cb25-62" aria-hidden="true" tabindex="-1"></a>Grouping by recorded aspirin use instead of randomised allocation gives an apparent reduction of 3.40 percentage points, 2.72 times the randomised estimate. This does not establish greater efficacy: adherence and clinical deterioration can influence recorded use after randomisation.</span>
+<span id="cb25-63"><a href="#cb25-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-64"><a href="#cb25-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. When more data reinforce the wrong answer</span></span>
+<span id="cb25-65"><a href="#cb25-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-66"><a href="#cb25-66" aria-hidden="true" tabindex="-1"></a>Imagine a treatment that improves a continuous health score, but is preferentially given to sicker patients. A simple comparison may then suggest that treatment worsens health. A confounder is a pre-treatment common cause of treatment and outcome. Here positive coefficients mean better health; the exposure is continuous, not a binary treatment. Consider a standardised baseline variable $Z$, treatment exposure $X$ and outcome $Y$:</span>
+<span id="cb25-67"><a href="#cb25-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-68"><a href="#cb25-68" aria-hidden="true" tabindex="-1"></a>$$Y=\beta X+\gamma Z+\epsilon,\qquad \operatorname{Corr}(X,Z)=\rho.$$</span>
+<span id="cb25-69"><a href="#cb25-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-70"><a href="#cb25-70" aria-hidden="true" tabindex="-1"></a>With unit variances for $X$ and $Z$ and independent mean-zero errors, the unadjusted population regression coefficient is</span>
+<span id="cb25-71"><a href="#cb25-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-72"><a href="#cb25-72" aria-hidden="true" tabindex="-1"></a>$$\beta_{\mathrm{unadjusted}}=\beta+\gamma\rho.$$</span>
+<span id="cb25-73"><a href="#cb25-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-74"><a href="#cb25-74" aria-hidden="true" tabindex="-1"></a>The omitted-variable bias does not disappear with sample size. In our simulation, $\beta=0.5$, $\gamma=1.5$ and $\rho=-0.6$, giving an unadjusted limit of −0.4.</span>
+<span id="cb25-75"><a href="#cb25-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-78"><a href="#cb25-78" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-79"><a href="#cb25-79" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-80"><a href="#cb25-80" aria-hidden="true" tabindex="-1"></a><span class="in">viewof sampleN = Inputs.select([100,500,1000,5000,10000,50000,100000],{value:1000,label:"Number of patients"})</span></span>
+<span id="cb25-81"><a href="#cb25-81" aria-hidden="true" tabindex="-1"></a><span class="in">viewof confRho = Inputs.range([-0.9,0.9],{value:-0.6,step:0.05,label:"Exposure–confounder correlation"})</span></span>
+<span id="cb25-82"><a href="#cb25-82" aria-hidden="true" tabindex="-1"></a><span class="in">confN = sampleN</span></span>
+<span id="cb25-83"><a href="#cb25-83" aria-hidden="true" tabindex="-1"></a><span class="in">confDemo = [{method:"Unadjusted",estimate:0.5+1.5*confRho,se:Math.sqrt((1+2.25*(1-confRho**2))/confN)},{method:"Adjusted",estimate:0.5,se:1/Math.sqrt(confN*(1-confRho**2))}]</span></span>
+<span id="cb25-84"><a href="#cb25-84" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:180,marginLeft:95,x:{domain:[-1.6,2.4],label:"Estimated effect (positive = better health)"},marks:[Plot.ruleX([0],{strokeDasharray:"3,3"}),Plot.ruleX([0.5],{stroke:"#0d9488"}),Plot.ruleY(confDemo,{y:"method",x1:d=&gt;d.estimate-1.96*d.se,x2:d=&gt;d.estimate+1.96*d.se}),Plot.dot(confDemo,{y:"method",x:"estimate",r:5,fill:"#164e63"})]})</span></span>
+<span id="cb25-85"><a href="#cb25-85" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-86"><a href="#cb25-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-87"><a href="#cb25-87" aria-hidden="true" tabindex="-1"></a>Try increasing the number of patients while leaving the correlation at −0.6. The unadjusted estimate stays at −0.4, while the adjusted estimate stays at the true +0.5. The horizontal intervals shrink. A narrow interval measures precision, not freedom from bias. The intervals above are theoretical large-sample approximations, not newly simulated estimates. Increasing sample size narrows the interval around the wrong target if confounding is ignored.</span>
+<span id="cb25-88"><a href="#cb25-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-91"><a href="#cb25-91" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-92"><a href="#cb25-92" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-93"><a href="#cb25-93" aria-hidden="true" tabindex="-1"></a><span class="in">confResults = FileAttachment("data/confounding-performance.csv").csv({typed:true})</span></span>
+<span id="cb25-94"><a href="#cb25-94" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:300,x:{type:"log",label:"Number of patients"},y:{type:"log",label:"Typical estimation error (RMSE)"},color:{domain:["Adjusted","Unadjusted"],range:["#0d9488","#933b52"],legend:true},marks:[Plot.line([...confResults].sort((a,b)=&gt;a.SampleSize-b.SampleSize),{x:"SampleSize",y:"RMSE",stroke:"Method",z:"Method"}),Plot.dot(confResults,{x:"SampleSize",y:"RMSE",fill:"Method",tip:true})]})</span></span>
+<span id="cb25-95"><a href="#cb25-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-96"><a href="#cb25-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-97"><a href="#cb25-97" aria-hidden="true" tabindex="-1"></a>The chart above measures how far estimates typically fall from the true effect, using root mean squared error (RMSE). Lower is better. With 100,000 patients, adjusted error is about 0.004, but unadjusted error remains about 0.90. Unlike the interactive illustration, these points are actual simulation summaries at fixed correlation −0.6. Across 1,400 simulated populations, none of the unadjusted confidence intervals covered the true coefficient. Adjusted coverage ranged from 91.5% to 97%. More data reduced sampling noise but not omitted-variable bias.</span>
+<span id="cb25-98"><a href="#cb25-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-99"><a href="#cb25-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. When adjustment creates bias</span></span>
+<span id="cb25-100"><a href="#cb25-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-101"><a href="#cb25-101" aria-hidden="true" tabindex="-1"></a>A collider is a common consequence of two variables. For example, two independent conditions may both influence admission to hospital. Restricting attention to admitted patients can induce an association between those conditions.</span>
+<span id="cb25-102"><a href="#cb25-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-103"><a href="#cb25-103" aria-hidden="true" tabindex="-1"></a>If either condition contributes to admission, restricting the population can make the conditions appear related. Our numerical illustration is not a hospital admission model: it selects people with a combined score close to zero. The two conditions are independent before selection. Try the checkbox below and watch the scatter of points change from a cloud to a downward-sloping band.</span>
+<span id="cb25-104"><a href="#cb25-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-107"><a href="#cb25-107" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-108"><a href="#cb25-108" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-109"><a href="#cb25-109" aria-hidden="true" tabindex="-1"></a><span class="in">colliderExample = FileAttachment("data/collider-example.csv").csv({typed:true})</span></span>
+<span id="cb25-110"><a href="#cb25-110" aria-hidden="true" tabindex="-1"></a><span class="in">viewof selectedOnly = Inputs.toggle({label:"Restrict to selected patients",value:false})</span></span>
+<span id="cb25-111"><a href="#cb25-111" aria-hidden="true" tabindex="-1"></a><span class="in">colliderShown = selectedOnly?colliderExample.filter(d=&gt;d.Selected===true||String(d.Selected).toUpperCase()==="TRUE"):colliderExample</span></span>
+<span id="cb25-112"><a href="#cb25-112" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;p&gt;&lt;strong&gt;${selectedOnly?"Selected population: 1,050 observations; correlation −0.787":"Full population: 10,000 observations; correlation +0.0084"}&lt;/strong&gt;. ${selectedOnly?"The downward pattern was created by selection, not by one condition causing the other.":"There is no systematic relationship between the two conditions. Tick the box to see what selection changes."}&lt;/p&gt;`</span></span>
+<span id="cb25-113"><a href="#cb25-113" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:320,x:{domain:[-4.5,4.5],label:"Severity of condition A (standardised)"},y:{domain:[-4.5,4.5],label:"Severity of condition B (standardised)"},marks:[Plot.dot(colliderShown,{x:"X",y:"Y",r:1.6,fill:"#164e63",opacity:0.25})]})</span></span>
+<span id="cb25-114"><a href="#cb25-114" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-115"><a href="#cb25-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-116"><a href="#cb25-116" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why does this happen?</span></span>
+<span id="cb25-117"><a href="#cb25-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-118"><a href="#cb25-118" aria-hidden="true" tabindex="-1"></a>For independent standard normal $X,Y$ and $C=aX+bY+\epsilon_C$, with independent Gaussian noise of variance $\sigma_C^2$,</span>
+<span id="cb25-119"><a href="#cb25-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-120"><a href="#cb25-120" aria-hidden="true" tabindex="-1"></a>$$\operatorname{Corr}(X,Y\mid C)=\frac{-ab}{\sqrt{(a^2+\sigma_C^2)(b^2+\sigma_C^2)}}.$$</span>
+<span id="cb25-121"><a href="#cb25-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-122"><a href="#cb25-122" aria-hidden="true" tabindex="-1"></a>The next graph is a separate theoretical experiment. The slider changes how strongly other independent influences affect the combined score. At low noise, fixing that score forces one condition to compensate for the other. At high noise, this artificial relationship weakens. The scatterplot above uses a fixed noise SD of 0.5 and does not change with this slider.</span>
+<span id="cb25-123"><a href="#cb25-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-126"><a href="#cb25-126" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-127"><a href="#cb25-127" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-128"><a href="#cb25-128" aria-hidden="true" tabindex="-1"></a><span class="in">viewof colliderNoise = Inputs.range([0.1,4],{value:0.5,step:0.05,label:"Other influences (noise SD)"})</span></span>
+<span id="cb25-129"><a href="#cb25-129" aria-hidden="true" tabindex="-1"></a><span class="in">colliderCurve = Array.from({length:100},(_,i)=&gt;({noise:0.1+3.9*i/99,correlation:-1/(1+(0.1+3.9*i/99)**2)}))</span></span>
+<span id="cb25-130"><a href="#cb25-130" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:240,x:{label:"Collider noise"},y:{domain:[-1,0.05],label:"Conditional correlation"},marks:[Plot.ruleY([0]),Plot.line(colliderCurve,{x:"noise",y:"correlation",stroke:"#164e63"}),Plot.dot([{noise:colliderNoise,correlation:-1/(1+colliderNoise**2)}],{x:"noise",y:"correlation",r:6,fill:"#d97706",tip:true})]})</span></span>
+<span id="cb25-131"><a href="#cb25-131" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-132"><a href="#cb25-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-133"><a href="#cb25-133" aria-hidden="true" tabindex="-1"></a>In the simulated example, the full population correlation is 0.0084; selecting observations close to $C=0$ changes it to −0.787. The exact conditional correlation is −0.8. In 1,197 of 1,200 simulated populations, collider-adjusted coefficients were statistically significant. These are genuine conditional associations, not evidence of causal effects.</span>
+<span id="cb25-134"><a href="#cb25-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-135"><a href="#cb25-135" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Simpson's paradox</span></span>
+<span id="cb25-136"><a href="#cb25-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-137"><a href="#cb25-137" aria-hidden="true" tabindex="-1"></a>Suppose recovery probabilities without treatment are 80% for mild illness and 30% for severe illness. Treatment improves both by ten percentage points. Let $w_1,w_0$ be the proportions of mild patients in treated and control groups.</span>
+<span id="cb25-138"><a href="#cb25-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-139"><a href="#cb25-139" aria-hidden="true" tabindex="-1"></a>$$\Delta_{\mathrm{observed}}=0.10+0.50(w_1-w_0).$$</span>
+<span id="cb25-140"><a href="#cb25-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-143"><a href="#cb25-143" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-144"><a href="#cb25-144" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-145"><a href="#cb25-145" aria-hidden="true" tabindex="-1"></a><span class="in">viewof mildT = Inputs.range([0,1],{value:0.2,step:0.01,label:"Mild patients in treatment group"})</span></span>
+<span id="cb25-146"><a href="#cb25-146" aria-hidden="true" tabindex="-1"></a><span class="in">viewof mildC = Inputs.range([0,1],{value:0.8,step:0.01,label:"Mild patients in control group"})</span></span>
+<span id="cb25-147"><a href="#cb25-147" aria-hidden="true" tabindex="-1"></a><span class="in">recoveryBars = [{group:"Mild illness",arm:"Treatment",risk:0.9},{group:"Mild illness",arm:"Control",risk:0.8},{group:"Severe illness",arm:"Treatment",risk:0.4},{group:"Severe illness",arm:"Control",risk:0.3},{group:"All patients",arm:"Treatment",risk:0.4+0.5*mildT},{group:"All patients",arm:"Control",risk:0.3+0.5*mildC}]</span></span>
+<span id="cb25-148"><a href="#cb25-148" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;div style="max-width:720px"&gt;${recoveryBars.map(d=&gt;html`&lt;div style="display:grid;grid-template-columns:minmax(110px,180px) 1fr 65px;align-items:center;gap:10px;margin:12px 0"&gt;&lt;span&gt;${d.group} — ${d.arm}&lt;/span&gt;&lt;div style="background:#e5e7eb;height:24px;border-radius:3px"&gt;&lt;div style="height:24px;width:${100*d.risk}%;background:${d.arm==="Treatment"?"#0d9488":"#64748b"};border-radius:3px"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;${(100*d.risk).toFixed(1)}%&lt;/strong&gt;&lt;/div&gt;`)}&lt;/div&gt;`</span></span>
+<span id="cb25-149"><a href="#cb25-149" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;p&gt;Expected recoveries per 1,000 patients: &lt;strong&gt;${Math.round(1000*(0.4+0.5*mildT))} with treatment&lt;/strong&gt; versus &lt;strong&gt;${Math.round(1000*(0.3+0.5*mildC))} without treatment&lt;/strong&gt;.&lt;/p&gt;`</span></span>
+<span id="cb25-150"><a href="#cb25-150" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;p&gt;&lt;strong&gt;Within each severity group: +10.0 pp.&lt;/strong&gt; Overall difference: &lt;strong&gt;${(100*(0.10+0.50*(mildT-mildC))).toFixed(1)} pp&lt;/strong&gt;. ${mildT-mildC &lt; -0.2 ? "The aggregate result reverses the benefit in both groups." : "The aggregate result depends on patient composition."}&lt;/p&gt;`</span></span>
+<span id="cb25-151"><a href="#cb25-151" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-152"><a href="#cb25-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-153"><a href="#cb25-153" aria-hidden="true" tabindex="-1"></a>Try 20% mild patients in the treatment group and 80% in the control group: recovery is 50% versus 70%, despite treatment improving recovery by ten points within both severity groups. Set both sliders to 50% to restore a fair comparison. The aggregate effect reverses when $w_1-w_0&lt;-0.2$. Across the unit square of possible compositions, the reversal region occupies 32% of its area. This is a geometric result, not a probability of reversal in real studies.</span>
+<span id="cb25-154"><a href="#cb25-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-157"><a href="#cb25-157" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-158"><a href="#cb25-158" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-159"><a href="#cb25-159" aria-hidden="true" tabindex="-1"></a><span class="in">simpsonResults = FileAttachment("data/simpson-performance.csv").csv({typed:true})</span></span>
+<span id="cb25-160"><a href="#cb25-160" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:300,marginLeft:130,x:{label:"Recovery difference (percentage points)"},marks:[Plot.ruleX([0,10],{strokeDasharray:"4,4"}),Plot.dot(simpsonResults,{y:"Scenario",x:d=&gt;100*d.MeanObservedEffect,fill:"#933b52",r:5,tip:true}),Plot.dot(simpsonResults,{y:"Scenario",x:d=&gt;100*d.MeanStandardisedEffect,fill:"#0d9488",r:5,tip:true})]})</span></span>
+<span id="cb25-161"><a href="#cb25-161" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-162"><a href="#cb25-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-163"><a href="#cb25-163" aria-hidden="true" tabindex="-1"></a>Red denotes unadjusted results; teal denotes standardised results. Standardisation compares groups using a common patient composition. Across 1,200 simulated populations, no standardised estimate reversed the positive true effect.</span>
+<span id="cb25-164"><a href="#cb25-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-165"><a href="#cb25-165" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Recovering causal effects</span></span>
+<span id="cb25-166"><a href="#cb25-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-167"><a href="#cb25-167" aria-hidden="true" tabindex="-1"></a>Potential outcomes $Y(1),Y(0)$ describe outcomes under alternative treatments. The average causal effect is $E<span class="co">[</span><span class="ot">Y(1)-Y(0)</span><span class="co">]</span>$. Identification from observational data requires consistency, conditional exchangeability and positivity. These assumptions are not guaranteed by predictive accuracy.</span>
+<span id="cb25-168"><a href="#cb25-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-169"><a href="#cb25-169" aria-hidden="true" tabindex="-1"></a>Let $e(X)=P(T=1\mid X)$ and $m_t(X)=E<span class="co">[</span><span class="ot">Y\mid T=t,X</span><span class="co">]</span>$. Outcome regression averages $m_1(X)-m_0(X)$; weighting reconstructs comparable populations using inverse treatment probabilities. Augmented inverse probability weighting combines both:</span>
+<span id="cb25-170"><a href="#cb25-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-171"><a href="#cb25-171" aria-hidden="true" tabindex="-1"></a>$$\hat\tau=\frac1n\sum_i\left<span class="co">[</span><span class="ot">\hat m_1(X_i)-\hat m_0(X_i)+\frac{T_i(Y_i-\hat m_1(X_i))}{\hat e(X_i)}-\frac{(1-T_i)(Y_i-\hat m_0(X_i))}{1-\hat e(X_i)}\right</span><span class="co">]</span>.$$</span>
+<span id="cb25-172"><a href="#cb25-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-173"><a href="#cb25-173" aria-hidden="true" tabindex="-1"></a>Under identification and regularity conditions, the population bias vanishes if either nuisance model is correct. This is double robustness, not protection against every source of bias. With fitted nuisance functions denoted by tildes, the population bias is</span>
+<span id="cb25-174"><a href="#cb25-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-175"><a href="#cb25-175" aria-hidden="true" tabindex="-1"></a>$$E\left<span class="co">[</span><span class="ot">(\tilde e-e)\left\{\frac{\tilde m_1-m_1}{\tilde e}+\frac{\tilde m_0-m_0}{1-\tilde e}\right\}\right</span><span class="co">]</span>.$$</span>
+<span id="cb25-176"><a href="#cb25-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-179"><a href="#cb25-179" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-180"><a href="#cb25-180" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-181"><a href="#cb25-181" aria-hidden="true" tabindex="-1"></a><span class="in">causalResults = FileAttachment("data/causal-performance.csv").csv({typed:true})</span></span>
+<span id="cb25-182"><a href="#cb25-182" aria-hidden="true" tabindex="-1"></a><span class="in">viewof causalScenario = Inputs.select([...new Set(causalResults.map(d=&gt;d.Scenario))],{label:"Model assumptions"})</span></span>
+<span id="cb25-183"><a href="#cb25-183" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:280,marginLeft:130,x:{label:"Mean estimated effect"},marks:[Plot.ruleX([0.5],{stroke:"#0d9488",strokeDasharray:"4,4"}),Plot.dot(causalResults.filter(d=&gt;d.Scenario===causalScenario),{y:"Method",x:"MeanEstimate",r:5,fill:"#164e63",tip:true})]})</span></span>
+<span id="cb25-184"><a href="#cb25-184" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-185"><a href="#cb25-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-186"><a href="#cb25-186" aria-hidden="true" tabindex="-1"></a>The true simulated effect is 0.5. In the hidden-confounding scenario, the nominally correct model specifications omit an unobserved common cause; they are therefore not genuinely correct nuisance models. Neither weighting nor augmentation repairs that identification failure.</span>
+<span id="cb25-187"><a href="#cb25-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-188"><a href="#cb25-188" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Overlap and extreme weights</span></span>
+<span id="cb25-189"><a href="#cb25-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-190"><a href="#cb25-190" aria-hidden="true" tabindex="-1"></a>When a patient has very little probability of receiving their observed treatment, inverse weighting can give that patient enormous influence. For a residual of one unit in a population of 5,000, the absolute contribution to an augmented estimate is $1/(5000p)$.</span>
+<span id="cb25-191"><a href="#cb25-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-194"><a href="#cb25-194" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-195"><a href="#cb25-195" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-196"><a href="#cb25-196" aria-hidden="true" tabindex="-1"></a><span class="in">viewof logProb = Inputs.range([-5,-0.3],{value:-2,step:0.1,label:"Log10 probability of observed treatment"})</span></span>
+<span id="cb25-197"><a href="#cb25-197" aria-hidden="true" tabindex="-1"></a><span class="in">weightDemo = [{method:"Unclipped",contribution:1/(5000*10**logProb)},{method:"Clipped at 0.05",contribution:1/(5000*Math.max(0.05,10**logProb))}]</span></span>
+<span id="cb25-198"><a href="#cb25-198" aria-hidden="true" tabindex="-1"></a><span class="in">Inputs.table(weightDemo,{format:{contribution:d=&gt;d.toFixed(5)}})</span></span>
+<span id="cb25-199"><a href="#cb25-199" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-200"><a href="#cb25-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-201"><a href="#cb25-201" aria-hidden="true" tabindex="-1"></a>In the poor-overlap simulation, one augmented estimate was −11.04 despite a true effect of 0.5. This single population accounts for about 97% of the method's squared error. We cannot attribute the extreme estimate to one specific patient because individual simulation records were not retained. Clipping reduced RMSE from 0.827 to 0.042 in this setting; it is not a universally unbiased remedy.</span>
+<span id="cb25-202"><a href="#cb25-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-205"><a href="#cb25-205" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-206"><a href="#cb25-206" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-207"><a href="#cb25-207" aria-hidden="true" tabindex="-1"></a><span class="in">errorConcentration = FileAttachment("data/causal-error-concentration.csv").csv({typed:true})</span></span>
+<span id="cb25-208"><a href="#cb25-208" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:280,x:{type:"log",label:"Number of largest errors"},y:{percent:true,label:"Cumulative squared error"},color:{legend:true},marks:[Plot.line(errorConcentration.filter(d=&gt;["AIPW","Clipped AIPW","Outcome regression","IPW"].includes(d.Method)).sort((a,b)=&gt;a.Rank-b.Rank),{x:"Rank",y:"CumulativeErrorShare",stroke:"Method",z:"Method"})]})</span></span>
+<span id="cb25-209"><a href="#cb25-209" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-210"><a href="#cb25-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-211"><a href="#cb25-211" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. Reconstructing clinical evidence</span></span>
+<span id="cb25-212"><a href="#cb25-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-213"><a href="#cb25-213" aria-hidden="true" tabindex="-1"></a>We retain the 19,285 trial patients with known primary outcomes as a fixed reference. In each experiment, patients are independently retained with probability</span>
+<span id="cb25-214"><a href="#cb25-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-215"><a href="#cb25-215" aria-hidden="true" tabindex="-1"></a>$$\pi_i=\operatorname{logit}^{-1}<span class="sc">\{</span>0.4+s(2T_i-1)z_i<span class="sc">\}</span>,$$</span>
+<span id="cb25-216"><a href="#cb25-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-217"><a href="#cb25-217" aria-hidden="true" tabindex="-1"></a>where $z_i$ is a standardised constructed index of age, consciousness, recorded deficits and atrial fibrillation. It is not a validated clinical severity score. The selection strength $s$ takes values 0, 0.25, 0.5, 1 and 2. Each scenario is repeated 200 times.</span>
+<span id="cb25-218"><a href="#cb25-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-219"><a href="#cb25-219" aria-hidden="true" tabindex="-1"></a>We preserve the original allocation and outcome of every retained patient. For each trial arm, regression predicts outcomes for the full reference arm, inverse selection weighting uses known retention probabilities, and augmentation adds weighted prediction residuals:</span>
+<span id="cb25-220"><a href="#cb25-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-221"><a href="#cb25-221" aria-hidden="true" tabindex="-1"></a>$$\hat\mu_t=\frac1{N_t}\sum_{i:T_i=t}\hat m_t(X_i)+\frac1{N_t}\sum_{i:T_i=t,S_i=1}\frac{Y_i-\hat m_t(X_i)}{\pi_i}.$$</span>
+<span id="cb25-222"><a href="#cb25-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-223"><a href="#cb25-223" aria-hidden="true" tabindex="-1"></a>The contrast is $\hat\mu_1-\hat\mu_0$. The weighting-only estimator uses normalised weights. Clipped augmentation floors retention probabilities at 0.05. Separate logistic models are fitted by arm; stroke classification was removed after a rare category was absent in a selected sample.</span>
+<span id="cb25-224"><a href="#cb25-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-227"><a href="#cb25-227" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-228"><a href="#cb25-228" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-229"><a href="#cb25-229" aria-hidden="true" tabindex="-1"></a><span class="in">selectionResults = FileAttachment("data/stroke-selection-performance.csv").csv({typed:true})</span></span>
+<span id="cb25-230"><a href="#cb25-230" aria-hidden="true" tabindex="-1"></a><span class="in">selectionSummary = FileAttachment("data/stroke-selection-summary.csv").csv({typed:true})</span></span>
+<span id="cb25-231"><a href="#cb25-231" aria-hidden="true" tabindex="-1"></a><span class="in">viewof selectionStrength = Inputs.select([0,0.25,0.5,1,2],{value:2,label:"Patient selection",format:d=&gt;({0:"Random",0.25:"Mild",0.5:"Moderate",1:"Strong",2:"Severe"})[d]})</span></span>
+<span id="cb25-232"><a href="#cb25-232" aria-hidden="true" tabindex="-1"></a><span class="in">selectedSummary = selectionSummary.find(d=&gt;d.Strength===selectionStrength)</span></span>
+<span id="cb25-233"><a href="#cb25-233" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;p&gt;Mean age difference: &lt;strong&gt;${selectedSummary.MeanAgeDifference.toFixed(2)} years&lt;/strong&gt;; difference in impaired consciousness: &lt;strong&gt;${(100*selectedSummary.MeanSevereDifference).toFixed(2)} pp&lt;/strong&gt;; retained patients: &lt;strong&gt;${Math.round(selectedSummary.MeanPatients).toLocaleString()}&lt;/strong&gt;.&lt;/p&gt;`</span></span>
+<span id="cb25-234"><a href="#cb25-234" aria-hidden="true" tabindex="-1"></a><span class="in">selectedMethods = selectionResults.filter(d=&gt;d.Strength===selectionStrength)</span></span>
+<span id="cb25-235"><a href="#cb25-235" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;p&gt;&lt;strong&gt;Trial reference: −1.25 pp.&lt;/strong&gt; Unadjusted comparison: &lt;strong&gt;${(100*selectedMethods.find(d=&gt;d.Method==="Unadjusted").MeanEstimate).toFixed(2)} pp&lt;/strong&gt;. Negative means fewer deaths or dependency; positive means more. These are averages across 200 constructed samples, not new clinical trials.&lt;/p&gt;`</span></span>
+<span id="cb25-236"><a href="#cb25-236" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:240,marginLeft:145,x:{label:"Mean error relative to trial (percentage points)"},marks:[Plot.ruleX([0],{stroke:"#0d9488",strokeWidth:2}),Plot.dot(selectedMethods.filter(d=&gt;d.Method!=="Unadjusted"),{y:"Method",x:d=&gt;100*d.MeanError,r:6,fill:"#164e63",tip:true})]})</span></span>
+<span id="cb25-237"><a href="#cb25-237" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;p&gt;The chart isolates adjusted methods. Zero means exact recovery of the original trial estimate on average. Positive error means less apparent benefit; negative error means more apparent benefit. The unadjusted result is shown separately above so it cannot compress this scale.&lt;/p&gt;`</span></span>
+<span id="cb25-238"><a href="#cb25-238" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:240,marginLeft:145,x:{domain:[0,Math.max(...selectedMethods.filter(d=&gt;d.Method!=="Unadjusted").map(d=&gt;100*d.RMSE))*1.15],label:"Typical error (RMSE, percentage points)"},marks:[Plot.ruleX([0]),Plot.dot(selectedMethods.filter(d=&gt;d.Method!=="Unadjusted"),{y:"Method",x:d=&gt;100*d.RMSE,r:6,fill:"#d97706",tip:true})]})</span></span>
+<span id="cb25-239"><a href="#cb25-239" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;p&gt;Lower typical error is better. A method can recover the benchmark on average yet still give unreliable estimates in individual samples. Reversal in the table means the estimate has the opposite sign to the trial benchmark.&lt;/p&gt;`</span></span>
+<span id="cb25-240"><a href="#cb25-240" aria-hidden="true" tabindex="-1"></a><span class="in">Inputs.table(selectionResults.filter(d=&gt;d.Strength===selectionStrength).map(d=&gt;({Method:d.Method,"Mean effect (pp)":100*d.MeanEstimate,"RMSE (pp)":100*d.RMSE,"Reversal (%)":100*d.DirectionReversalRate})),{format:{"Mean effect (pp)":d=&gt;d.toFixed(2),"RMSE (pp)":d=&gt;d.toFixed(2),"Reversal (%)":d=&gt;d.toFixed(1)}})</span></span>
+<span id="cb25-241"><a href="#cb25-241" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-242"><a href="#cb25-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-243"><a href="#cb25-243" aria-hidden="true" tabindex="-1"></a>All 800 unadjusted experiments with nonzero selection strength reverse the original trial estimate. Under severe selection, the mean unadjusted difference is +22.75 percentage points; augmentation recovers −1.34, removing 99.62% of absolute mean error relative to the reference. This is not a claim that 99.62% of individual estimation error disappears.</span>
+<span id="cb25-244"><a href="#cb25-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-247"><a href="#cb25-247" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-248"><a href="#cb25-248" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-249"><a href="#cb25-249" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:280,x:{label:"Selection strength"},y:{label:"Mean risk difference (pp)"},color:{legend:true},marks:[Plot.ruleY([-1.250702],{strokeDasharray:"4,4"}),Plot.line([...selectionResults].sort((a,b)=&gt;a.Strength-b.Strength),{x:"Strength",y:d=&gt;100*d.MeanEstimate,stroke:"Method",z:"Method"}),Plot.dot(selectionResults,{x:"Strength",y:d=&gt;100*d.MeanEstimate,fill:"Method",tip:true})]})</span></span>
+<span id="cb25-250"><a href="#cb25-250" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-251"><a href="#cb25-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-252"><a href="#cb25-252" aria-hidden="true" tabindex="-1"></a><span class="fu">### Comparing adjusted estimates in detail</span></span>
+<span id="cb25-253"><a href="#cb25-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-254"><a href="#cb25-254" aria-hidden="true" tabindex="-1"></a>The unadjusted result dominates the preceding scale. The following chart excludes that method so that differences between adjusted estimates remain visible. The dashed line is the original trial benchmark.</span>
+<span id="cb25-255"><a href="#cb25-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-258"><a href="#cb25-258" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-259"><a href="#cb25-259" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-260"><a href="#cb25-260" aria-hidden="true" tabindex="-1"></a><span class="in">adjustedSelection = selectionResults.filter(d=&gt;d.Method!=="Unadjusted").sort((a,b)=&gt;a.Strength-b.Strength)</span></span>
+<span id="cb25-261"><a href="#cb25-261" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:280,x:{label:"Selection strength"},y:{label:"Mean risk difference (pp)"},color:{legend:true},marks:[Plot.ruleY([-1.250702],{strokeDasharray:"4,4"}),Plot.line(adjustedSelection,{x:"Strength",y:d=&gt;100*d.MeanEstimate,stroke:"Method",z:"Method"}),Plot.dot(adjustedSelection,{x:"Strength",y:d=&gt;100*d.MeanEstimate,fill:"Method",tip:true})]})</span></span>
+<span id="cb25-262"><a href="#cb25-262" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-263"><a href="#cb25-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-264"><a href="#cb25-264" aria-hidden="true" tabindex="-1"></a><span class="fu">### A large sample is not necessarily informative</span></span>
+<span id="cb25-265"><a href="#cb25-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-266"><a href="#cb25-266" aria-hidden="true" tabindex="-1"></a>$$N_{\mathrm{eff}}=\frac{(\sum_i w_i)^2}{\sum_i w_i^2}.$$</span>
+<span id="cb25-267"><a href="#cb25-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-270"><a href="#cb25-270" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-271"><a href="#cb25-271" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-272"><a href="#cb25-272" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:250,x:{label:"Selection strength"},y:{label:"Patients"},marks:[Plot.line([...selectionSummary].sort((a,b)=&gt;a.Strength-b.Strength),{x:"Strength",y:"MeanPatients",stroke:"#64748b"}),Plot.line([...selectionSummary].sort((a,b)=&gt;a.Strength-b.Strength),{x:"Strength",y:d=&gt;d.MeanEffectiveAspirinSize+d.MeanEffectiveControlSize,stroke:"#0d9488"}),Plot.dot(selectionSummary,{x:"Strength",y:d=&gt;d.MeanEffectiveAspirinSize+d.MeanEffectiveControlSize,fill:"#0d9488",tip:true})]})</span></span>
+<span id="cb25-273"><a href="#cb25-273" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-274"><a href="#cb25-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-275"><a href="#cb25-275" aria-hidden="true" tabindex="-1"></a>Grey: retained patients. Teal: sum of arm-specific effective sample sizes. Under severe selection, approximately 10,821 retained patients yield a combined weighting effective size of 3,911, a 63.85% reduction. This is a diagnostic, not an exact equivalent sample size for every estimator.</span>
+<span id="cb25-276"><a href="#cb25-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-277"><a href="#cb25-277" aria-hidden="true" tabindex="-1"></a>Outcome regression has the lowest severe-selection RMSE (0.88 percentage points); augmentation has lower absolute mean error and fewer directional reversals. The methods exhibit different bias–variance trade-offs.</span>
+<span id="cb25-278"><a href="#cb25-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-279"><a href="#cb25-279" aria-hidden="true" tabindex="-1"></a><span class="fu">## 8. What the evidence cannot establish</span></span>
+<span id="cb25-280"><a href="#cb25-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-281"><a href="#cb25-281" aria-hidden="true" tabindex="-1"></a>The clinical experiments are constructed selection studies, not independent observational cohorts or replications. They reuse the same patients and target the observed trial-arm means, not an exactly known causal effect. Known retention probabilities and access to the full baseline reference population make this an unusually favourable setting for adjustment. Unknown outcomes are excluded from this experiment. The simulation experiments isolate mechanisms under specified mathematical assumptions; they do not establish their prevalence in clinical practice.</span>
+<span id="cb25-282"><a href="#cb25-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-283"><a href="#cb25-283" aria-hidden="true" tabindex="-1"></a>The broader implication for medical research and AI is that a highly accurate prediction of observed outcomes need not identify the consequences of changing treatment. Causal conclusions require a defensible study design and identification assumptions, not simply a larger dataset or more elaborate model.</span>
+<span id="cb25-284"><a href="#cb25-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-285"><a href="#cb25-285" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducibility and sources</span></span>
+<span id="cb25-286"><a href="#cb25-286" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-287"><a href="#cb25-287" aria-hidden="true" tabindex="-1"></a>The analysis uses R scripts in the <span class="co">[</span><span class="ot">analysis directory</span><span class="co">](https://github.com/weatherquant/statistical-genomics/tree/main/papers/03-causal-inference/analysis)</span>. The <span class="co">[</span><span class="ot">data manifest</span><span class="co">](data/publication-manifest.csv)</span> records the 38 exported datasets and checksums. The interactive graphics use aggregate clinical data and simulated records, not individual trial patient records. Simulation seeds and model specifications are recorded in the scripts.</span>
+<span id="cb25-288"><a href="#cb25-288" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-289"><a href="#cb25-289" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>International Stroke Trial Collaborative Group (1997). The International Stroke Trial (IST): a randomised trial of aspirin, subcutaneous heparin, both, or neither among 19,435 patients with acute ischaemic stroke. *The Lancet*, 349, 1569–1581. <span class="co">[</span><span class="ot">DOI</span><span class="co">]</span>(https://doi.org/10.1016/S0140-6736(97)04011-7).</span>
+<span id="cb25-290"><a href="#cb25-290" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Sandercock et al. (2011). The International Stroke Trial database. *Trials*, 12, 101. <span class="co">[</span><span class="ot">Article and documentation</span><span class="co">](https://pmc.ncbi.nlm.nih.gov/articles/PMC3104487/)</span>. <span class="co">[</span><span class="ot">Corrected dataset</span><span class="co">](https://doi.org/10.7488/ds/104)</span>.</span>
+<span id="cb25-291"><a href="#cb25-291" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Hernán and Robins (2020). *Causal Inference: What If*. <span class="co">[</span><span class="ot">Open textbook</span><span class="co">](https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/)</span>.</span>
+<span id="cb25-292"><a href="#cb25-292" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Bang and Robins (2005). Doubly robust estimation in missing data and causal inference models. *Biometrics*, 61, 962–973.</span>
+<span id="cb25-293"><a href="#cb25-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-294"><a href="#cb25-294" aria-hidden="true" tabindex="-1"></a>This investigation is a statistical research demonstration, not clinical guidance or a new clinical efficacy trial.</span>
+</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Jason West | Independent Research</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/weatherquant/statistical-genomics/blob/main/papers/03-causal-inference/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/weatherquant/statistical-genomics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Reproducible statistical research</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
