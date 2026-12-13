@@ -1,0 +1,7 @@
+"Scenario","TreatmentMild","ControlMild","TrueEffect","CompositionBias","ExpectedObservedEffect"
+"Balanced",0.5,0.5,0.1,0,0.1
+"Mild imbalance",0.45,0.55,0.1,-0.05,0.05
+"Reversal boundary",0.4,0.6,0.1,-0.1,2.77555756156289e-17
+"Moderate reversal",0.3,0.7,0.1,-0.2,-0.1
+"Strong reversal",0.2,0.8,0.1,-0.3,-0.2
+"Opposite imbalance",0.8,0.2,0.1,0.3,0.4

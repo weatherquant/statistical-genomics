@@ -1,0 +1,7 @@
+"Scenario","CorrectOutcome","CorrectTreatment","TreatmentStrength","HiddenConfounding"
+"Both models correct",TRUE,TRUE,0.7,0
+"Outcome model incorrect",FALSE,TRUE,0.7,0
+"Treatment model incorrect",TRUE,FALSE,0.7,0
+"Both models incorrect",FALSE,FALSE,0.7,0
+"Poor overlap",TRUE,TRUE,2.5,0
+"Unmeasured confounding",TRUE,TRUE,0.7,1

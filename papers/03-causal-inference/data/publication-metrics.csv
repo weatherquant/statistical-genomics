@@ -1,0 +1,13 @@
+"Metric","Value"
+"ClinicalPatients",19435
+"KnownPrimaryOutcomes",19285
+"SimulationPopulations",5000
+"ClinicalExperiments",1000
+"BiasedUnadjustedExperiments",800
+"UnadjustedDirectionReversals",800
+"TrialRiskDifference",-0.0125070186113472
+"SevereUnadjustedEstimate",0.227531374908128
+"SevereAIPWEstimate",-0.0134087975314921
+"SevereMeanErrorReduction",0.996243188821076
+"SevereEffectiveSampleSize",3911.23434892087
+"SevereEffectiveSizeReduction",0.63853562106082

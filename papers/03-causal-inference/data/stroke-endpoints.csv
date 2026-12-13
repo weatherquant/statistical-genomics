@@ -1,0 +1,6 @@
+"Variable","Endpoint","Primary"
+"DeathDependency6m","Death or dependency at six months",TRUE
+"Death6m","Death at six months",FALSE
+"Death14d","Death within 14 days",FALSE
+"IschaemicStroke14d","Ischaemic stroke within 14 days",FALSE
+"CerebralBleeding14d","Cerebral bleeding within 14 days",FALSE

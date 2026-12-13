@@ -55,6 +55,24 @@ statistical identification.
 
 [Explore the research investigation](papers/02-scientific-replication/index.qmd){.btn .btn-primary}
 
+
+## 03 — When the Data Tell the Wrong Story
+
+*The mathematics of causation, clinical evidence and medical decision-making*
+
+How can statistically convincing evidence lead to scientifically
+incorrect conclusions? This investigation examines confounding,
+collider bias, Simpson's paradox and the mathematical conditions
+under which causal effects can be recovered.
+
+Drawing on 19,435 patients from the International Stroke Trial,
+5,000 simulated populations and 1,000 constructed clinical
+experiments, the research demonstrates how patient selection
+can reverse apparent treatment effects and how statistical
+adjustment can recover experimental evidence.
+
+[Explore the research investigation](papers/03-causal-inference/index.qmd){.btn .btn-primary}
+
 ### Future research directions
 
 - Statistical learning and predictive calibration

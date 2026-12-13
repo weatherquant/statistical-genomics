@@ -1,0 +1,11 @@
+"Aspirin","Outcome6m","n","Percentage"
+"No aspirin","Dead",2168,22.3160061760165
+"No aspirin","Dependent",3957,40.730828615543
+"No aspirin","Independent, not recovered",1919,19.7529593412249
+"No aspirin","Recovered",1602,16.4899639732373
+"No aspirin","Unknown",69,0.710241893978384
+"Aspirin","Dead",2073,21.3271604938272
+"Aspirin","Dependent",3927,40.4012345679012
+"Aspirin","Independent, not recovered",1945,20.0102880658436
+"Aspirin","Recovered",1694,17.4279835390947
+"Aspirin","Unknown",81,0.833333333333333

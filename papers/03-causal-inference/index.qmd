@@ -1,0 +1,264 @@
+---
+title: "When the Data Tell the Wrong Story"
+subtitle: "The mathematics of causation, clinical evidence and medical decision-making"
+author: Jason West
+toc: true
+format:
+  html:
+    code-fold: false
+execute:
+  echo: false
+---
+
+A constructed medical study involving more than 10,000 patients suggests that aspirin increases the risk of death or dependency following stroke. The original randomised comparison, using the same underlying trial records, points in the opposite direction. No clinical outcomes have been fabricated: the difference is how patients are selected.
+
+This investigation separates three concepts that are easily confused: statistical precision, predictive accuracy and causal validity.
+
+::: {.research-metrics}
+::: {.research-metric}
+[19,435]{.research-metric-value}
+[Clinical patients]{.research-metric-label}
+:::
+::: {.research-metric}
+[5,000]{.research-metric-value}
+[Simulated populations]{.research-metric-label}
+:::
+::: {.research-metric}
+[1,000]{.research-metric-value}
+[Constructed clinical experiments]{.research-metric-label}
+:::
+:::
+
+## 1. The clinical evidence
+
+The International Stroke Trial randomised patients with suspected acute ischaemic stroke to aspirin and heparin allocations in a factorial design. Our primary endpoint is death or dependency at six months. Dependency refers to needing assistance in daily life. We compare patients according to their original aspirin allocation, irrespective of subsequent adherence.
+
+Among patients with known outcomes, 62.25% of those allocated aspirin and 63.50% of controls experienced the primary endpoint. The difference is −1.25 percentage points, or approximately 12.5 fewer adverse outcomes per thousand. The unadjusted 95% confidence interval includes zero; the trial estimate is an uncertain reference, not a known true effect.
+
+```{ojs}
+//| echo: false
+trial = FileAttachment("data/stroke-benchmark.csv").csv({typed:true})
+Plot.plot({height:300, marginLeft:230, x:{label:"Risk difference (percentage points)"}, y:{label:null}, marks:[Plot.ruleX([0],{strokeDasharray:"4,4"}),Plot.ruleY(trial,{y:"Endpoint",x1:"LowerPP",x2:"UpperPP",stroke:"#64748b"}),Plot.dot(trial,{y:"Endpoint",x:"RiskDifferencePP",fill:"#0d9488",r:5,tip:true})]})
+```
+
+Negative values favour aspirin. Secondary endpoints are exploratory, with no multiplicity adjustment. Derived early event indicators are used as supplied in the dataset.
+
+The 150 unknown primary outcomes create a separate uncertainty: assigning every missing outcome in the most favourable or unfavourable way yields observed risk differences between −2.03 and −0.49 percentage points. These are missing-outcome bounds, not confidence intervals.
+
+### Patient prognosis
+
+```{ojs}
+//| echo: false
+prognosis = FileAttachment("data/stroke-prognosis.csv").csv({typed:true})
+Plot.plot({height:240,marginLeft:100,x:{domain:["Under 60","60-69","70-79","80 and over"],label:"Age"},y:{domain:["Fully alert","Drowsy","Unconscious"],label:null},color:{scheme:"oranges",domain:[0,1],legend:true},marks:[Plot.cell(prognosis,{x:"AgeGroup",y:"Consciousness",fill:"Risk",inset:2,tip:true}),Plot.text(prognosis,{x:"AgeGroup",y:"Consciousness",text:d=>`${(100*d.Risk).toFixed(1)}%`,fill:d=>d.Risk>.75?"white":"black"})]})
+```
+
+These are observed risks pooled across treatment arms, not causal effects of age or consciousness. Some unconscious-patient groups are small. The large differences in prognosis explain why even modest selection imbalances matter.
+
+Grouping by recorded aspirin use instead of randomised allocation gives an apparent reduction of 3.40 percentage points, 2.72 times the randomised estimate. This does not establish greater efficacy: adherence and clinical deterioration can influence recorded use after randomisation.
+
+## 2. When more data reinforce the wrong answer
+
+Imagine a treatment that improves a continuous health score, but is preferentially given to sicker patients. A simple comparison may then suggest that treatment worsens health. A confounder is a pre-treatment common cause of treatment and outcome. Here positive coefficients mean better health; the exposure is continuous, not a binary treatment. Consider a standardised baseline variable $Z$, treatment exposure $X$ and outcome $Y$:
+
+$$Y=\beta X+\gamma Z+\epsilon,\qquad \operatorname{Corr}(X,Z)=\rho.$$
+
+With unit variances for $X$ and $Z$ and independent mean-zero errors, the unadjusted population regression coefficient is
+
+$$\beta_{\mathrm{unadjusted}}=\beta+\gamma\rho.$$
+
+The omitted-variable bias does not disappear with sample size. In our simulation, $\beta=0.5$, $\gamma=1.5$ and $\rho=-0.6$, giving an unadjusted limit of −0.4.
+
+```{ojs}
+//| echo: false
+viewof sampleN = Inputs.select([100,500,1000,5000,10000,50000,100000],{value:1000,label:"Number of patients"})
+viewof confRho = Inputs.range([-0.9,0.9],{value:-0.6,step:0.05,label:"Exposure–confounder correlation"})
+confN = sampleN
+confDemo = [{method:"Unadjusted",estimate:0.5+1.5*confRho,se:Math.sqrt((1+2.25*(1-confRho**2))/confN)},{method:"Adjusted",estimate:0.5,se:1/Math.sqrt(confN*(1-confRho**2))}]
+Plot.plot({height:180,marginLeft:95,x:{domain:[-1.6,2.4],label:"Estimated effect (positive = better health)"},marks:[Plot.ruleX([0],{strokeDasharray:"3,3"}),Plot.ruleX([0.5],{stroke:"#0d9488"}),Plot.ruleY(confDemo,{y:"method",x1:d=>d.estimate-1.96*d.se,x2:d=>d.estimate+1.96*d.se}),Plot.dot(confDemo,{y:"method",x:"estimate",r:5,fill:"#164e63"})]})
+```
+
+Try increasing the number of patients while leaving the correlation at −0.6. The unadjusted estimate stays at −0.4, while the adjusted estimate stays at the true +0.5. The horizontal intervals shrink. A narrow interval measures precision, not freedom from bias. The intervals above are theoretical large-sample approximations, not newly simulated estimates. Increasing sample size narrows the interval around the wrong target if confounding is ignored.
+
+```{ojs}
+//| echo: false
+confResults = FileAttachment("data/confounding-performance.csv").csv({typed:true})
+Plot.plot({height:300,x:{type:"log",label:"Number of patients"},y:{type:"log",label:"Typical estimation error (RMSE)"},color:{domain:["Adjusted","Unadjusted"],range:["#0d9488","#933b52"],legend:true},marks:[Plot.line([...confResults].sort((a,b)=>a.SampleSize-b.SampleSize),{x:"SampleSize",y:"RMSE",stroke:"Method",z:"Method"}),Plot.dot(confResults,{x:"SampleSize",y:"RMSE",fill:"Method",tip:true})]})
+```
+
+The chart above measures how far estimates typically fall from the true effect, using root mean squared error (RMSE). Lower is better. With 100,000 patients, adjusted error is about 0.004, but unadjusted error remains about 0.90. Unlike the interactive illustration, these points are actual simulation summaries at fixed correlation −0.6. Across 1,400 simulated populations, none of the unadjusted confidence intervals covered the true coefficient. Adjusted coverage ranged from 91.5% to 97%. More data reduced sampling noise but not omitted-variable bias.
+
+## 3. When adjustment creates bias
+
+A collider is a common consequence of two variables. For example, two independent conditions may both influence admission to hospital. Restricting attention to admitted patients can induce an association between those conditions.
+
+If either condition contributes to admission, restricting the population can make the conditions appear related. Our numerical illustration is not a hospital admission model: it selects people with a combined score close to zero. The two conditions are independent before selection. Try the checkbox below and watch the scatter of points change from a cloud to a downward-sloping band.
+
+```{ojs}
+//| echo: false
+colliderExample = FileAttachment("data/collider-example.csv").csv({typed:true})
+viewof selectedOnly = Inputs.toggle({label:"Restrict to selected patients",value:false})
+colliderShown = selectedOnly?colliderExample.filter(d=>d.Selected===true||String(d.Selected).toUpperCase()==="TRUE"):colliderExample
+html`<p><strong>${selectedOnly?"Selected population: 1,050 observations; correlation −0.787":"Full population: 10,000 observations; correlation +0.0084"}</strong>. ${selectedOnly?"The downward pattern was created by selection, not by one condition causing the other.":"There is no systematic relationship between the two conditions. Tick the box to see what selection changes."}</p>`
+Plot.plot({height:320,x:{domain:[-4.5,4.5],label:"Severity of condition A (standardised)"},y:{domain:[-4.5,4.5],label:"Severity of condition B (standardised)"},marks:[Plot.dot(colliderShown,{x:"X",y:"Y",r:1.6,fill:"#164e63",opacity:0.25})]})
+```
+
+### Why does this happen?
+
+For independent standard normal $X,Y$ and $C=aX+bY+\epsilon_C$, with independent Gaussian noise of variance $\sigma_C^2$,
+
+$$\operatorname{Corr}(X,Y\mid C)=\frac{-ab}{\sqrt{(a^2+\sigma_C^2)(b^2+\sigma_C^2)}}.$$
+
+The next graph is a separate theoretical experiment. The slider changes how strongly other independent influences affect the combined score. At low noise, fixing that score forces one condition to compensate for the other. At high noise, this artificial relationship weakens. The scatterplot above uses a fixed noise SD of 0.5 and does not change with this slider.
+
+```{ojs}
+//| echo: false
+viewof colliderNoise = Inputs.range([0.1,4],{value:0.5,step:0.05,label:"Other influences (noise SD)"})
+colliderCurve = Array.from({length:100},(_,i)=>({noise:0.1+3.9*i/99,correlation:-1/(1+(0.1+3.9*i/99)**2)}))
+Plot.plot({height:240,x:{label:"Collider noise"},y:{domain:[-1,0.05],label:"Conditional correlation"},marks:[Plot.ruleY([0]),Plot.line(colliderCurve,{x:"noise",y:"correlation",stroke:"#164e63"}),Plot.dot([{noise:colliderNoise,correlation:-1/(1+colliderNoise**2)}],{x:"noise",y:"correlation",r:6,fill:"#d97706",tip:true})]})
+```
+
+In the simulated example, the full population correlation is 0.0084; selecting observations close to $C=0$ changes it to −0.787. The exact conditional correlation is −0.8. In 1,197 of 1,200 simulated populations, collider-adjusted coefficients were statistically significant. These are genuine conditional associations, not evidence of causal effects.
+
+## 4. Simpson's paradox
+
+Suppose recovery probabilities without treatment are 80% for mild illness and 30% for severe illness. Treatment improves both by ten percentage points. Let $w_1,w_0$ be the proportions of mild patients in treated and control groups.
+
+$$\Delta_{\mathrm{observed}}=0.10+0.50(w_1-w_0).$$
+
+```{ojs}
+//| echo: false
+viewof mildT = Inputs.range([0,1],{value:0.2,step:0.01,label:"Mild patients in treatment group"})
+viewof mildC = Inputs.range([0,1],{value:0.8,step:0.01,label:"Mild patients in control group"})
+recoveryBars = [{group:"Mild illness",arm:"Treatment",risk:0.9},{group:"Mild illness",arm:"Control",risk:0.8},{group:"Severe illness",arm:"Treatment",risk:0.4},{group:"Severe illness",arm:"Control",risk:0.3},{group:"All patients",arm:"Treatment",risk:0.4+0.5*mildT},{group:"All patients",arm:"Control",risk:0.3+0.5*mildC}]
+html`<div style="max-width:720px">${recoveryBars.map(d=>html`<div style="display:grid;grid-template-columns:minmax(110px,180px) 1fr 65px;align-items:center;gap:10px;margin:12px 0"><span>${d.group} — ${d.arm}</span><div style="background:#e5e7eb;height:24px;border-radius:3px"><div style="height:24px;width:${100*d.risk}%;background:${d.arm==="Treatment"?"#0d9488":"#64748b"};border-radius:3px"></div></div><strong>${(100*d.risk).toFixed(1)}%</strong></div>`)}</div>`
+html`<p>Expected recoveries per 1,000 patients: <strong>${Math.round(1000*(0.4+0.5*mildT))} with treatment</strong> versus <strong>${Math.round(1000*(0.3+0.5*mildC))} without treatment</strong>.</p>`
+html`<p><strong>Within each severity group: +10.0 pp.</strong> Overall difference: <strong>${(100*(0.10+0.50*(mildT-mildC))).toFixed(1)} pp</strong>. ${mildT-mildC < -0.2 ? "The aggregate result reverses the benefit in both groups." : "The aggregate result depends on patient composition."}</p>`
+```
+
+Try 20% mild patients in the treatment group and 80% in the control group: recovery is 50% versus 70%, despite treatment improving recovery by ten points within both severity groups. Set both sliders to 50% to restore a fair comparison. The aggregate effect reverses when $w_1-w_0<-0.2$. Across the unit square of possible compositions, the reversal region occupies 32% of its area. This is a geometric result, not a probability of reversal in real studies.
+
+```{ojs}
+//| echo: false
+simpsonResults = FileAttachment("data/simpson-performance.csv").csv({typed:true})
+Plot.plot({height:300,marginLeft:130,x:{label:"Recovery difference (percentage points)"},marks:[Plot.ruleX([0,10],{strokeDasharray:"4,4"}),Plot.dot(simpsonResults,{y:"Scenario",x:d=>100*d.MeanObservedEffect,fill:"#933b52",r:5,tip:true}),Plot.dot(simpsonResults,{y:"Scenario",x:d=>100*d.MeanStandardisedEffect,fill:"#0d9488",r:5,tip:true})]})
+```
+
+Red denotes unadjusted results; teal denotes standardised results. Standardisation compares groups using a common patient composition. Across 1,200 simulated populations, no standardised estimate reversed the positive true effect.
+
+## 5. Recovering causal effects
+
+Potential outcomes $Y(1),Y(0)$ describe outcomes under alternative treatments. The average causal effect is $E[Y(1)-Y(0)]$. Identification from observational data requires consistency, conditional exchangeability and positivity. These assumptions are not guaranteed by predictive accuracy.
+
+Let $e(X)=P(T=1\mid X)$ and $m_t(X)=E[Y\mid T=t,X]$. Outcome regression averages $m_1(X)-m_0(X)$; weighting reconstructs comparable populations using inverse treatment probabilities. Augmented inverse probability weighting combines both:
+
+$$\hat\tau=\frac1n\sum_i\left[\hat m_1(X_i)-\hat m_0(X_i)+\frac{T_i(Y_i-\hat m_1(X_i))}{\hat e(X_i)}-\frac{(1-T_i)(Y_i-\hat m_0(X_i))}{1-\hat e(X_i)}\right].$$
+
+Under identification and regularity conditions, the population bias vanishes if either nuisance model is correct. This is double robustness, not protection against every source of bias. With fitted nuisance functions denoted by tildes, the population bias is
+
+$$E\left[(\tilde e-e)\left\{\frac{\tilde m_1-m_1}{\tilde e}+\frac{\tilde m_0-m_0}{1-\tilde e}\right\}\right].$$
+
+```{ojs}
+//| echo: false
+causalResults = FileAttachment("data/causal-performance.csv").csv({typed:true})
+viewof causalScenario = Inputs.select([...new Set(causalResults.map(d=>d.Scenario))],{label:"Model assumptions"})
+Plot.plot({height:280,marginLeft:130,x:{label:"Mean estimated effect"},marks:[Plot.ruleX([0.5],{stroke:"#0d9488",strokeDasharray:"4,4"}),Plot.dot(causalResults.filter(d=>d.Scenario===causalScenario),{y:"Method",x:"MeanEstimate",r:5,fill:"#164e63",tip:true})]})
+```
+
+The true simulated effect is 0.5. In the hidden-confounding scenario, the nominally correct model specifications omit an unobserved common cause; they are therefore not genuinely correct nuisance models. Neither weighting nor augmentation repairs that identification failure.
+
+## 6. Overlap and extreme weights
+
+When a patient has very little probability of receiving their observed treatment, inverse weighting can give that patient enormous influence. For a residual of one unit in a population of 5,000, the absolute contribution to an augmented estimate is $1/(5000p)$.
+
+```{ojs}
+//| echo: false
+viewof logProb = Inputs.range([-5,-0.3],{value:-2,step:0.1,label:"Log10 probability of observed treatment"})
+weightDemo = [{method:"Unclipped",contribution:1/(5000*10**logProb)},{method:"Clipped at 0.05",contribution:1/(5000*Math.max(0.05,10**logProb))}]
+Inputs.table(weightDemo,{format:{contribution:d=>d.toFixed(5)}})
+```
+
+In the poor-overlap simulation, one augmented estimate was −11.04 despite a true effect of 0.5. This single population accounts for about 97% of the method's squared error. We cannot attribute the extreme estimate to one specific patient because individual simulation records were not retained. Clipping reduced RMSE from 0.827 to 0.042 in this setting; it is not a universally unbiased remedy.
+
+```{ojs}
+//| echo: false
+errorConcentration = FileAttachment("data/causal-error-concentration.csv").csv({typed:true})
+Plot.plot({height:280,x:{type:"log",label:"Number of largest errors"},y:{percent:true,label:"Cumulative squared error"},color:{legend:true},marks:[Plot.line(errorConcentration.filter(d=>["AIPW","Clipped AIPW","Outcome regression","IPW"].includes(d.Method)).sort((a,b)=>a.Rank-b.Rank),{x:"Rank",y:"CumulativeErrorShare",stroke:"Method",z:"Method"})]})
+```
+
+## 7. Reconstructing clinical evidence
+
+We retain the 19,285 trial patients with known primary outcomes as a fixed reference. In each experiment, patients are independently retained with probability
+
+$$\pi_i=\operatorname{logit}^{-1}\{0.4+s(2T_i-1)z_i\},$$
+
+where $z_i$ is a standardised constructed index of age, consciousness, recorded deficits and atrial fibrillation. It is not a validated clinical severity score. The selection strength $s$ takes values 0, 0.25, 0.5, 1 and 2. Each scenario is repeated 200 times.
+
+We preserve the original allocation and outcome of every retained patient. For each trial arm, regression predicts outcomes for the full reference arm, inverse selection weighting uses known retention probabilities, and augmentation adds weighted prediction residuals:
+
+$$\hat\mu_t=\frac1{N_t}\sum_{i:T_i=t}\hat m_t(X_i)+\frac1{N_t}\sum_{i:T_i=t,S_i=1}\frac{Y_i-\hat m_t(X_i)}{\pi_i}.$$
+
+The contrast is $\hat\mu_1-\hat\mu_0$. The weighting-only estimator uses normalised weights. Clipped augmentation floors retention probabilities at 0.05. Separate logistic models are fitted by arm; stroke classification was removed after a rare category was absent in a selected sample.
+
+```{ojs}
+//| echo: false
+selectionResults = FileAttachment("data/stroke-selection-performance.csv").csv({typed:true})
+selectionSummary = FileAttachment("data/stroke-selection-summary.csv").csv({typed:true})
+viewof selectionStrength = Inputs.select([0,0.25,0.5,1,2],{value:2,label:"Patient selection",format:d=>({0:"Random",0.25:"Mild",0.5:"Moderate",1:"Strong",2:"Severe"})[d]})
+selectedSummary = selectionSummary.find(d=>d.Strength===selectionStrength)
+html`<p>Mean age difference: <strong>${selectedSummary.MeanAgeDifference.toFixed(2)} years</strong>; difference in impaired consciousness: <strong>${(100*selectedSummary.MeanSevereDifference).toFixed(2)} pp</strong>; retained patients: <strong>${Math.round(selectedSummary.MeanPatients).toLocaleString()}</strong>.</p>`
+selectedMethods = selectionResults.filter(d=>d.Strength===selectionStrength)
+html`<p><strong>Trial reference: −1.25 pp.</strong> Unadjusted comparison: <strong>${(100*selectedMethods.find(d=>d.Method==="Unadjusted").MeanEstimate).toFixed(2)} pp</strong>. Negative means fewer deaths or dependency; positive means more. These are averages across 200 constructed samples, not new clinical trials.</p>`
+Plot.plot({height:240,marginLeft:145,x:{label:"Mean error relative to trial (percentage points)"},marks:[Plot.ruleX([0],{stroke:"#0d9488",strokeWidth:2}),Plot.dot(selectedMethods.filter(d=>d.Method!=="Unadjusted"),{y:"Method",x:d=>100*d.MeanError,r:6,fill:"#164e63",tip:true})]})
+html`<p>The chart isolates adjusted methods. Zero means exact recovery of the original trial estimate on average. Positive error means less apparent benefit; negative error means more apparent benefit. The unadjusted result is shown separately above so it cannot compress this scale.</p>`
+Plot.plot({height:240,marginLeft:145,x:{domain:[0,Math.max(...selectedMethods.filter(d=>d.Method!=="Unadjusted").map(d=>100*d.RMSE))*1.15],label:"Typical error (RMSE, percentage points)"},marks:[Plot.ruleX([0]),Plot.dot(selectedMethods.filter(d=>d.Method!=="Unadjusted"),{y:"Method",x:d=>100*d.RMSE,r:6,fill:"#d97706",tip:true})]})
+html`<p>Lower typical error is better. A method can recover the benchmark on average yet still give unreliable estimates in individual samples. Reversal in the table means the estimate has the opposite sign to the trial benchmark.</p>`
+Inputs.table(selectionResults.filter(d=>d.Strength===selectionStrength).map(d=>({Method:d.Method,"Mean effect (pp)":100*d.MeanEstimate,"RMSE (pp)":100*d.RMSE,"Reversal (%)":100*d.DirectionReversalRate})),{format:{"Mean effect (pp)":d=>d.toFixed(2),"RMSE (pp)":d=>d.toFixed(2),"Reversal (%)":d=>d.toFixed(1)}})
+```
+
+All 800 unadjusted experiments with nonzero selection strength reverse the original trial estimate. Under severe selection, the mean unadjusted difference is +22.75 percentage points; augmentation recovers −1.34, removing 99.62% of absolute mean error relative to the reference. This is not a claim that 99.62% of individual estimation error disappears.
+
+```{ojs}
+//| echo: false
+Plot.plot({height:280,x:{label:"Selection strength"},y:{label:"Mean risk difference (pp)"},color:{legend:true},marks:[Plot.ruleY([-1.250702],{strokeDasharray:"4,4"}),Plot.line([...selectionResults].sort((a,b)=>a.Strength-b.Strength),{x:"Strength",y:d=>100*d.MeanEstimate,stroke:"Method",z:"Method"}),Plot.dot(selectionResults,{x:"Strength",y:d=>100*d.MeanEstimate,fill:"Method",tip:true})]})
+```
+
+### Comparing adjusted estimates in detail
+
+The unadjusted result dominates the preceding scale. The following chart excludes that method so that differences between adjusted estimates remain visible. The dashed line is the original trial benchmark.
+
+```{ojs}
+//| echo: false
+adjustedSelection = selectionResults.filter(d=>d.Method!=="Unadjusted").sort((a,b)=>a.Strength-b.Strength)
+Plot.plot({height:280,x:{label:"Selection strength"},y:{label:"Mean risk difference (pp)"},color:{legend:true},marks:[Plot.ruleY([-1.250702],{strokeDasharray:"4,4"}),Plot.line(adjustedSelection,{x:"Strength",y:d=>100*d.MeanEstimate,stroke:"Method",z:"Method"}),Plot.dot(adjustedSelection,{x:"Strength",y:d=>100*d.MeanEstimate,fill:"Method",tip:true})]})
+```
+
+### A large sample is not necessarily informative
+
+$$N_{\mathrm{eff}}=\frac{(\sum_i w_i)^2}{\sum_i w_i^2}.$$
+
+```{ojs}
+//| echo: false
+Plot.plot({height:250,x:{label:"Selection strength"},y:{label:"Patients"},marks:[Plot.line([...selectionSummary].sort((a,b)=>a.Strength-b.Strength),{x:"Strength",y:"MeanPatients",stroke:"#64748b"}),Plot.line([...selectionSummary].sort((a,b)=>a.Strength-b.Strength),{x:"Strength",y:d=>d.MeanEffectiveAspirinSize+d.MeanEffectiveControlSize,stroke:"#0d9488"}),Plot.dot(selectionSummary,{x:"Strength",y:d=>d.MeanEffectiveAspirinSize+d.MeanEffectiveControlSize,fill:"#0d9488",tip:true})]})
+```
+
+Grey: retained patients. Teal: sum of arm-specific effective sample sizes. Under severe selection, approximately 10,821 retained patients yield a combined weighting effective size of 3,911, a 63.85% reduction. This is a diagnostic, not an exact equivalent sample size for every estimator.
+
+Outcome regression has the lowest severe-selection RMSE (0.88 percentage points); augmentation has lower absolute mean error and fewer directional reversals. The methods exhibit different bias–variance trade-offs.
+
+## 8. What the evidence cannot establish
+
+The clinical experiments are constructed selection studies, not independent observational cohorts or replications. They reuse the same patients and target the observed trial-arm means, not an exactly known causal effect. Known retention probabilities and access to the full baseline reference population make this an unusually favourable setting for adjustment. Unknown outcomes are excluded from this experiment. The simulation experiments isolate mechanisms under specified mathematical assumptions; they do not establish their prevalence in clinical practice.
+
+The broader implication for medical research and AI is that a highly accurate prediction of observed outcomes need not identify the consequences of changing treatment. Causal conclusions require a defensible study design and identification assumptions, not simply a larger dataset or more elaborate model.
+
+## Reproducibility and sources
+
+The analysis uses R scripts in the [analysis directory](https://github.com/weatherquant/statistical-genomics/tree/main/papers/03-causal-inference/analysis). The [data manifest](data/publication-manifest.csv) records the 38 exported datasets and checksums. The interactive graphics use aggregate clinical data and simulated records, not individual trial patient records. Simulation seeds and model specifications are recorded in the scripts.
+
+- International Stroke Trial Collaborative Group (1997). The International Stroke Trial (IST): a randomised trial of aspirin, subcutaneous heparin, both, or neither among 19,435 patients with acute ischaemic stroke. *The Lancet*, 349, 1569–1581. [DOI](https://doi.org/10.1016/S0140-6736(97)04011-7).
+- Sandercock et al. (2011). The International Stroke Trial database. *Trials*, 12, 101. [Article and documentation](https://pmc.ncbi.nlm.nih.gov/articles/PMC3104487/). [Corrected dataset](https://doi.org/10.7488/ds/104).
+- Hernán and Robins (2020). *Causal Inference: What If*. [Open textbook](https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/).
+- Bang and Robins (2005). Doubly robust estimation in missing data and causal inference models. *Biometrics*, 61, 962–973.
+
+This investigation is a statistical research demonstration, not clinical guidance or a new clinical efficacy trial.
