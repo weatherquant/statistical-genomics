@@ -1,0 +1,5 @@
+"Scenario","Simulations","Converged","MeanEstimatedPi","MeanEstimatedTau","Optimisation"
+"Sparse signals",100,94,0.00339599177659978,0.191384577908486,"Single-start"
+"Weak effects",100,64,0.0280443556350894,0.124575371556293,"Single-start"
+"Sparse signals",100,100,0.0116516332545377,0.499981854764898,"Multistart"
+"Weak effects",100,100,0.1138235060385,0.246883295538278,"Multistart"

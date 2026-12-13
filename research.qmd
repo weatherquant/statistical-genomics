@@ -38,14 +38,22 @@ method.
 
 ## Research in development
 
-### 02 — The Winner's Curse and Scientific Replication
+## 02 — Beyond Statistical Significance
 
-**Conditional distributions · Selection bias · Bayesian inference**
+**The mathematics of scientific discovery, estimation bias
+and predictive replication**
 
-A mathematical investigation of why statistically
-significant discoveries can exaggerate underlying
-effects and how statistical inference can improve
-the prediction of scientific replication.
+An investigation into statistical selection, the winner's
+curse, empirical Bayesian shrinkage and the predictive
+reliability of scientific discoveries.
+
+Drawing on nine million simulated hypotheses across nine
+experimental scenarios, this investigation examines the
+mathematical foundations of replication, probabilistic
+forecast verification, model misspecification and
+statistical identification.
+
+[Explore the research investigation](papers/02-scientific-replication/index.qmd){.btn .btn-primary}
 
 ### Future research directions
 

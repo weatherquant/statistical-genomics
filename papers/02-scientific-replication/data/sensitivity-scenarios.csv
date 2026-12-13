@@ -1,0 +1,10 @@
+"Scenario","Pi","Tau","Distribution","SE1","SE2"
+"Baseline",0.1,0.5,"Normal",0.25,0.25
+"Sparse signals",0.01,0.5,"Normal",0.25,0.25
+"Dense signals",0.3,0.5,"Normal",0.25,0.25
+"Weak effects",0.1,0.25,"Normal",0.25,0.25
+"Strong effects",0.1,1,"Normal",0.25,0.25
+"Heavy-tailed effects",0.1,0.5,"Student-t",0.25,0.25
+"Asymmetric effects",0.1,0.5,"Asymmetric",0.25,0.25
+"Smaller replication",0.1,0.5,"Normal",0.25,0.35
+"Larger replication",0.1,0.5,"Normal",0.25,0.125

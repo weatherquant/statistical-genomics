@@ -1,0 +1,289 @@
+---
+title: "Beyond Statistical Significance"
+subtitle: "The mathematics of scientific discovery, estimation bias and predictive replication"
+author: Jason West
+format:
+  html:
+    html-math-method: mathjax
+    toc: true
+    toc-depth: 2
+    code-fold: false
+execute:
+  echo: false
+---
+
+## Research overview
+
+A statistically significant result is not necessarily a reliable estimate of an underlying effect, nor does it guarantee that an independent experiment will reproduce the finding. This investigation separates three questions: whether an effect exists, how large it is, and whether a subsequent study will detect it.
+
+We use controlled simulations motivated by high-dimensional scientific research, where thousands of hypotheses may be tested simultaneously. The underlying effects are known by construction. This is a methodological investigation, not an empirical estimate of replication rates in genomics or other disciplines.
+
+```{ojs}
+//| echo: false
+discoveryResults = FileAttachment("data/discovery-performance.csv").csv({typed:true})
+accuracy = FileAttachment("data/estimation-accuracy.csv").csv({typed:true})
+predictive = FileAttachment("data/predictive-accuracy.csv").csv({typed:true})
+calibration = FileAttachment("data/predictive-calibration.csv").csv({typed:true})
+individuals = FileAttachment("data/individual-discoveries.csv").csv({typed:true})
+principal = FileAttachment("data/sensitivity-principal-results.csv").csv({typed:true})
+robustness = FileAttachment("data/sensitivity-robustness.csv").csv({typed:true})
+optimisation = FileAttachment("data/optimisation-comparison.csv").csv({typed:true})
+optimCalibration = FileAttachment("data/optimisation-calibration.csv").csv({typed:true})
+parameters = FileAttachment("data/mixture-parameters.csv").csv({typed:true})
+shrinkage = FileAttachment("data/shrinkage-curve.csv").csv({typed:true})
+scenarios = FileAttachment("data/sensitivity-scenarios.csv").csv({typed:true})
+verification = FileAttachment("data/predictive-formula-verification.csv").csv({typed:true})
+colours = ["#164E63", "#0D9488", "#D97706", "#64748B", "#933B52"]
+pct = x => (100*x).toFixed(1)+"%"
+num = x => Number(x).toFixed(3)
+pp = x => (100*x).toFixed(2)+" pp"
+metric = (label,value,detail="") => html`<div class="research-metric"><div class="research-metric-label">${label}</div><div class="research-metric-value">${value}</div><div class="research-metric-detail">${detail}</div></div>`
+metrics = (...items) => html`<div class="research-metrics">${items}</div>`
+metrics(metric("Hypotheses","9 million","Final robustness comparison"),metric("Independent populations","900","Nine scenarios"),metric("Brier score reduction",pct(d3.min(principal,d=>d.BrierImprovement))+"–"+pct(d3.max(principal,d=>d.BrierImprovement)),"Nominal discoveries"))
+```
+
+The principal finding is that predictive inference based on the distribution of plausible underlying effects can substantially outperform predictions that treat the original observed effect as truth. Equally important, the investigation exposes the limitations of uniform shrinkage, distributional assumptions and numerical optimisation.
+
+## 1. The probability that a discovery is genuine
+
+Let $H$ indicate a genuine effect, with $P(H=1)=\pi$. For a test with false-positive probability $\alpha$ and average power $w$, Bayes' theorem gives
+
+$$P(H=0\mid \text{significant})=\frac{(1-\pi)\alpha}{(1-\pi)\alpha+\pi w}.$$
+
+The significance level is a probability conditional on the null hypothesis; it is not the probability that a significant result is false. The prevalence of genuine effects matters.
+
+Change the prevalence and power below. The expected counts are illustrative, for 10,000 independent tests.
+
+```{ojs}
+//| echo: false
+viewof prevalence = Inputs.range([0.01,0.5],{value:0.1,step:0.01,label:"Genuine effects"})
+viewof averagePower = Inputs.range([0.05,1],{value:0.38,step:0.01,label:"Average statistical power"})
+viewof significanceLevel = Inputs.radio([0.01,0.05,0.10],{value:0.05,label:"Significance level"})
+expected = [{Status:"Genuine discoveries",Count:10000*prevalence*averagePower},{Status:"False discoveries",Count:10000*(1-prevalence)*significanceLevel}]
+metrics(metric("Expected genuine discoveries",Math.round(expected[0].Count)),metric("Expected false discoveries",Math.round(expected[1].Count)),metric("False fraction among discoveries",pct(expected[1].Count/d3.sum(expected,d=>d.Count))))
+Plot.plot({height:180,marginLeft:150,x:{label:"Expected discoveries",grid:true},color:{domain:expected.map(d=>d.Status),range:[colours[1],colours[2]]},marks:[Plot.barX(expected,{x:"Count",y:"Status",fill:"Status",tip:true}),Plot.ruleX([0])]})
+```
+
+### Multiple testing in the simulated population
+
+The primary experiment contains 20,000 hypotheses, with genuine effects drawn from a centred normal distribution with standard deviation 0.50 and a signal probability of 10%. Discovery and replication estimates have independent normal sampling errors with standard deviation 0.25, conditional on the underlying effect.
+
+```{ojs}
+//| echo: false
+Inputs.table(discoveryResults.map(d=>({Method:d.Method,Discoveries:d.Discoveries,"False fraction":pct(d.FalseDiscoveryProportion),Power:pct(d.Power),"Replicated":d.ReplicatedDiscoveries,"Replication rate":pct(d.ReplicationRate)})))
+```
+
+The Benjamini–Hochberg (BH) procedure reduces the false discovery proportion and increases the fraction of selected discoveries that replicate, but also reduces the number of genuine discoveries retained. Its target concerns expected false discovery proportion across repeated experiments, not a guarantee for every realised experiment.
+
+## 2. The winner's curse
+
+Suppose an unbiased estimator satisfies $X\mid\beta\sim N(\beta,\sigma^2)$. Consider positive discoveries selected by $X>c$, where $c=z_{1-\alpha/2}\sigma$. With $a=(c-\beta)/\sigma$, the conditional mean is
+
+$$E[X\mid X>c,\beta]=\beta+\sigma\frac{\phi(a)}{1-\Phi(a)}.$$
+
+The second term is positive. Selection alone creates exaggeration, even when the original estimator is unbiased. An independent replication estimate has conditional expectation $\beta$ when the true effect is fixed.
+
+```{ojs}
+//| echo: false
+normalDensity = z => Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)
+normalCDF = z => {const a=Math.abs(z),t=1/(1+0.2316419*a);const p=1-normalDensity(a)*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?p:1-p}
+viewof trueEffect = Inputs.range([0,1],{value:0.3,step:0.01,label:"Underlying effect"})
+viewof samplingSE = Inputs.range([0.15,0.5],{value:0.25,step:0.01,label:"Sampling standard error"})
+cutoff = 1.95996398454*samplingSE
+selectionA = (cutoff-trueEffect)/samplingSE
+selectionMean = trueEffect+samplingSE*normalDensity(selectionA)/normalCDF(-selectionA)
+selectionDensity = d3.range(-1.5,2.6,0.005).map(x=>({x,y:normalDensity((x-trueEffect)/samplingSE)/samplingSE}))
+metrics(metric("Selection probability",pct(normalCDF(-selectionA))),metric("Underlying effect",num(trueEffect)),metric("Mean selected estimate",num(selectionMean)))
+Plot.plot({height:300,x:{label:"Observed effect"},y:{label:"Density",grid:true},marks:[Plot.areaY(selectionDensity.filter(d=>d.x>=cutoff),{x:"x",y:"y",fill:colours[2],fillOpacity:0.4}),Plot.line(selectionDensity,{x:"x",y:"y",stroke:colours[0]}),Plot.ruleX([trueEffect],{stroke:colours[1],strokeWidth:2}),Plot.ruleX([cutoff],{stroke:colours[2],strokeDasharray:"4,4"}),Plot.ruleX([selectionMean],{stroke:colours[2],strokeWidth:2})]})
+```
+
+The shaded tail represents selected positive discoveries; the teal line is the underlying effect, the dashed orange line the selection threshold, and the solid orange line the conditional mean. This analytical illustration uses a numerical approximation to the normal CDF in the browser.
+
+## 3. Recovering the underlying effect
+
+We model the population using a spike-and-slab prior:
+
+$$\beta\sim(1-\pi)\delta_0+\pi N(0,\tau^2).$$
+
+Given an observation $x$ with standard error $s$, the marginal density is
+
+$$f(x)=(1-\pi)\phi_s(x)+\pi\phi_{\sqrt{s^2+\tau^2}}(x),$$
+
+where $\phi_s$ denotes a centred normal density with standard deviation $s$. The posterior signal probability is
+
+$$q(x)=\frac{\pi\phi_{\sqrt{s^2+\tau^2}}(x)}{f(x)}.$$
+
+Conditional on a genuine effect, the posterior mean and variance are
+
+$$m(x)=\frac{\tau^2}{\tau^2+s^2}x,\qquad v=\frac{\tau^2s^2}{\tau^2+s^2}.$$
+
+The full posterior mean is $q(x)m(x)$. Unlike uniform Gaussian shrinkage, its shrinkage factor depends on the evidence that an effect exists. Empirical Bayes estimates the population parameters by maximising the marginal likelihood using discovery observations only.
+
+Under squared loss, the posterior mean minimises conditional expected loss because
+
+$$E[(\beta-a)^2\mid x]=\operatorname{Var}(\beta\mid x)+(E[\beta\mid x]-a)^2.$$
+
+```{ojs}
+//| echo: false
+Inputs.table(parameters)
+shrinkLong = shrinkage.flatMap(d=>["Unadjusted","GaussianShrinkage","EmpiricalBayes"].map(Method=>({Method,x:d.Observed,y:d[Method]})))
+Plot.plot({height:350,x:{label:"Observed effect"},y:{label:"Adjusted effect",grid:true},color:{legend:true,domain:["Unadjusted","GaussianShrinkage","EmpiricalBayes"],range:[colours[3],colours[2],colours[1]]},marks:[Plot.line(shrinkLong,{x:"x",y:"y",stroke:"Method",tip:true}),Plot.ruleX([0]),Plot.ruleY([0])]})
+viewof estimationSubset = Inputs.radio(["All hypotheses","Nominal discoveries","BH discoveries"],{value:"Nominal discoveries",label:"Evaluation population"})
+Plot.plot({height:220,marginLeft:150,x:{label:"Root mean squared error",grid:true},marks:[Plot.barX(accuracy.filter(d=>d.Subset===estimationSubset),{x:"RMSE",y:"Method",fill:d=>d.Method==="EmpiricalBayes"?colours[1]:colours[3],tip:true}),Plot.ruleX([0])]})
+```
+
+In the primary experiment, adaptive empirical Bayes reduces RMSE by approximately 46% among nominal discoveries and 31% among BH discoveries. Uniform Gaussian shrinkage, however, increases RMSE among BH discoveries by approximately 56%. Strongly selected effects require different treatment from the bulk of near-zero observations.
+
+## 4. Predicting independent replication
+
+Let $Y$ be an independent replication estimate with standard error $s_2$. Successful replication requires significance at the two-sided level $\alpha$ and agreement with the discovery direction $d=\operatorname{sign}(x)$.
+
+For a known effect, the probability of replication is $\Phi(d\beta/s_2-z_{1-\alpha/2})$. Integrating over the posterior distribution gives
+
+$$p(x)=(1-q(x))\frac{\alpha}{2}+q(x)\Phi\left(\frac{d m(x)-z_{1-\alpha/2}s_2}{\sqrt{v+s_2^2}}\right).$$
+
+The null component contributes $\alpha/2$; the signal component incorporates both posterior uncertainty and replication sampling error. The naive prediction instead substitutes $x$ for the unknown effect. The following experiment uses the fitted mixture parameters and assumes that standard error scales inversely with the square root of sample size.
+
+```{ojs}
+//| echo: false
+fittedPi = parameters.find(d=>d.Parameter==="Signal proportion").Estimated
+fittedTau = parameters.find(d=>d.Parameter==="Signal standard deviation").Estimated
+posterior = (x,pi,tau,s) => {const logOdds=Math.log(pi/(1-pi))+Math.log(s/Math.sqrt(s*s+tau*tau))+0.5*x*x*(1/(s*s)-1/(s*s+tau*tau));const q=1/(1+Math.exp(-logOdds));const k=tau*tau/(tau*tau+s*s);return {q,m:k*x,v:k*s*s}}
+viewof observedEffect = Inputs.range([0.01,1.5],{value:0.6,step:0.01,label:"Absolute discovery estimate"})
+viewof sampleRatio = Inputs.range([0.25,4],{value:1,step:0.25,label:"Replication / discovery sample size"})
+repSE = 0.25/Math.sqrt(sampleRatio)
+probabilities = x => {const {q,m,v}=posterior(x,fittedPi,fittedTau,0.25);return {Naive:normalCDF(x/repSE-1.95996398454),Bayesian:(1-q)*0.025+q*normalCDF((m-1.95996398454*repSE)/Math.sqrt(v+repSE*repSE))}}
+metrics(metric("Original p-value",(2*normalCDF(-observedEffect/0.25)).toPrecision(3)),metric("Naive replication",pct(probabilities(observedEffect).Naive)),metric("Bayesian replication",pct(probabilities(observedEffect).Bayesian)))
+repCurve = d3.range(0,1.51,0.01).flatMap(x=>Object.entries(probabilities(x)).map(([Method,p])=>({x,Method,p})))
+Plot.plot({height:330,x:{label:"Absolute discovery estimate"},y:{domain:[0,1],tickFormat:d3.format(".0%"),label:"Replication probability",grid:true},color:{legend:true,domain:["Naive","Bayesian"],range:[colours[2],colours[1]]},marks:[Plot.line(repCurve,{x:"x",y:"p",stroke:"Method",tip:true}),Plot.ruleX([observedEffect],{stroke:colours[0],strokeDasharray:"4,4"})]})
+```
+
+At an observed effect of 0.60 and equal study precision, the original p-value is about 0.0164, yet the fitted Bayesian replication probability is only 18.1%. The closed-form predictive expression was checked against numerical integration at eight nonzero observations; the maximum absolute discrepancy was $2.22\times10^{-16}$.
+
+## 5. Individual discovery explorer
+
+Explore the 1,669 nominal discoveries in the primary simulation. The true effect is visible here because the data are simulated; it would ordinarily be unknown. Replication outcomes are independent observations, not inputs to the fitted model.
+
+```{ojs}
+//| echo: false
+viewof discoveryGroup = Inputs.radio(["All discoveries","Genuine effects","Null effects","Replicated","Did not replicate"],{value:"All discoveries",label:"Discovery category"})
+isTrue = x => x===true || String(x).toLowerCase()==="true"
+filteredDiscoveries = individuals.filter(d=>discoveryGroup==="All discoveries" || (discoveryGroup==="Genuine effects" && isTrue(d.GenuineEffect)) || (discoveryGroup==="Null effects" && !isTrue(d.GenuineEffect)) || (discoveryGroup==="Replicated" && isTrue(d.Replicated)) || (discoveryGroup==="Did not replicate" && !isTrue(d.Replicated)))
+viewof chosen = Inputs.select(filteredDiscoveries,{format:d=>`Hypothesis ${d.Hypothesis} | discovery ${num(d.DiscoveryEstimate)}`,label:"Select a hypothesis"})
+metrics(metric("True effect",num(chosen.TrueEffect)),metric("Predicted replication",pct(chosen.EBPredictive)),metric("Observed outcome",isTrue(chosen.Replicated)?"Replicated":"Did not replicate"))
+chosenEffects = [{Method:"Underlying effect",Effect:chosen.TrueEffect},{Method:"Discovery estimate",Effect:chosen.DiscoveryEstimate},{Method:"Gaussian shrinkage",Effect:chosen.GaussianShrinkage},{Method:"Empirical Bayes",Effect:chosen.EmpiricalBayes},{Method:"Independent replication",Effect:chosen.ReplicationEstimate}]
+Plot.plot({height:240,marginLeft:155,x:{label:"Effect estimate",grid:true},y:{domain:chosenEffects.map(d=>d.Method)},marks:[Plot.ruleX([0],{stroke:colours[3]}),Plot.ruleX([chosen.TrueEffect],{stroke:colours[0],strokeDasharray:"4,4"}),Plot.dot(chosenEffects,{x:"Effect",y:"Method",fill:d=>d.Method==="Empirical Bayes"?colours[1]:colours[0],r:6,tip:true})]})
+Inputs.table([{Method:"Naive",Probability:pct(chosen.Naive)},{Method:"EB plug-in",Probability:pct(chosen.EBPlugin)},{Method:"EB predictive",Probability:pct(chosen.EBPredictive)}])
+```
+
+A failed replication does not establish that the underlying effect is zero, just as a successful replication does not prove that the original magnitude was correct. A probability forecast should be judged across repeated outcomes rather than by a single binary result.
+
+## 6. Predictive accuracy and calibration
+
+For replication indicator $R\in\{0,1\}$ and predicted probability $r(x)$, the Brier score is the average squared probability error. If $p^*(x)=P(R=1\mid X=x)$, then
+
+$$E[(R-r(x))^2\mid x]=p^*(x)(1-p^*(x))+(r(x)-p^*(x))^2.$$
+
+The first term is irreducible uncertainty; the second is excess predictive loss. Logarithmic loss, $-[R\log r+(1-R)\log(1-r)]$, also rewards accurate probability forecasts and penalises unjustified certainty.
+
+```{ojs}
+//| echo: false
+viewof predictionSubset = Inputs.radio(["All hypotheses","Nominal discoveries","BH discoveries"],{value:"Nominal discoveries",label:"Evaluation population"})
+predRows = predictive.filter(d=>d.Subset===predictionSubset)
+predBars = predRows.flatMap(d=>[{Method:d.Method,Type:"Predicted",Rate:d.MeanPredicted},{Method:d.Method,Type:"Observed",Rate:d.ObservedRate}])
+Plot.plot({height:270,marginLeft:145,x:{domain:[0,1],tickFormat:d3.format(".0%"),label:"Replication probability",grid:true},marks:[Plot.barX(predRows,{x:"MeanPredicted",y:"Method",fill:d=>d.Method==="EBPredictive"?colours[1]:colours[3],tip:true}),Plot.ruleX([predRows[0].ObservedRate],{stroke:colours[2],strokeWidth:2})]})
+Inputs.table(predRows.map(d=>({Method:d.Method,"Brier score":num(d.BrierScore),"Log loss":num(d.LogLoss),"Brier improvement":pct(d.BrierImprovement),"Calibration bias":pp(d.CalibrationBias)})))
+```
+
+The orange line indicates the observed replication frequency. Among nominal discoveries, naive prediction averages 71.5%, compared with 30.6% observed and 30.9% predicted by empirical Bayesian inference.
+
+### Calibration across probability ranges
+
+```{ojs}
+//| echo: false
+viewof calibrationMethod = Inputs.radio(["Naive","EBPlugin","EBPredictive"],{value:"EBPredictive",label:"Prediction method"})
+calRows = calibration.filter(d=>d.Method===calibrationMethod && d.Hypotheses>=10)
+Plot.plot({height:360,x:{domain:[0,1],label:"Mean predicted probability",tickFormat:d3.format(".0%"),grid:true},y:{domain:[0,1],label:"Observed replication frequency",tickFormat:d3.format(".0%"),grid:true},marks:[Plot.line([{x:0,y:0},{x:1,y:1}],{x:"x",y:"y",stroke:colours[3],strokeDasharray:"4,4"}),Plot.ruleX(calRows,{x:"MeanPredicted",y1:"Lower",y2:"Upper",stroke:colours[0]}),Plot.dot(calRows,{x:"MeanPredicted",y:"ObservedRate",r:"Hypotheses",fill:colours[1],tip:true})]})
+```
+
+Bins with fewer than ten observations are omitted. Point size represents the number of discoveries; Wilson intervals are descriptive, not a formal calibration test accounting for shared fitted parameters. Near-zero aggregate calibration bias does not imply perfect calibration at every probability.
+
+## 7. Robustness and statistical identification
+
+The final comparison combines 100 independent populations of 10,000 hypotheses for each of nine scenarios. Seven scenarios use the original single-start fit; sparse and weak-effect scenarios use separate multistart experiments. Two additional initial sets of 100 populations were used for optimisation diagnostics and are not included in the final nine-million-hypothesis comparison.
+
+```{ojs}
+//| echo: false
+Plot.plot({height:350,marginLeft:150,x:{label:"Reduction in mean Brier score",tickFormat:d3.format(".0%"),grid:true},marks:[Plot.barX(principal,{x:"BrierImprovement",y:"Scenario",sort:{y:"x",reverse:true},fill:colours[1],tip:true}),Plot.ruleX([0])]})
+viewof scenarioName = Inputs.select(scenarios.map(d=>d.Scenario),{value:"Baseline",label:"Experimental scenario"})
+scenarioRow = principal.find(d=>d.Scenario===scenarioName)
+scenarioDefinition = scenarios.find(d=>d.Scenario===scenarioName)
+metrics(metric("Observed replication",pct(scenarioRow.MeanObservedRate)),metric("Predicted replication",pct(scenarioRow.MeanPredictedRate)),metric("Brier improvement",pct(scenarioRow.BrierImprovement)))
+Inputs.table([scenarioDefinition])
+scenarioBars = [{Type:"Observed",Rate:scenarioRow.MeanObservedRate},{Type:"Predicted",Rate:scenarioRow.MeanPredictedRate}]
+Plot.plot({height:150,marginLeft:85,x:{domain:[0,1],tickFormat:d3.format(".0%"),grid:true,label:"Replication frequency"},marks:[Plot.barX(scenarioBars,{x:"Rate",y:"Type",fill:d=>d.Type==="Observed"?colours[0]:colours[1],tip:true}),Plot.ruleX([0])]})
+```
+
+The Bayesian predictive method improves the Brier score in every final population among nominal discoveries. This is a comparison against naive prediction, not against all possible statistical methods. Heavy-tailed effects produce a noticeable aggregate calibration deficit despite substantial improvement in Brier score. The asymmetric scenario preserves the second moment of the signal distribution while changing its mean; good aggregate calibration may conceal direction-specific errors.
+
+### Paired Monte Carlo comparisons
+
+```{ojs}
+//| echo: false
+robRows = robustness.filter(d=>d.Subset==="Nominal discoveries")
+Plot.plot({height:350,marginLeft:150,x:{label:"Naive Brier score minus Bayesian Brier score",grid:true},marks:[Plot.ruleX([0],{stroke:colours[3],strokeDasharray:"4,4"}),Plot.ruleY(robRows,{y:"Scenario",x1:"Lower",x2:"Upper",stroke:colours[0],strokeWidth:2}),Plot.dot(robRows,{x:"MeanBrierGain",y:"Scenario",fill:colours[1],r:5,tip:true})]})
+```
+
+Intervals quantify Monte Carlo uncertainty in the mean paired gain across independent populations, not uncertainty about performance in real scientific populations.
+
+### Why mixture parameters can be difficult to identify
+
+For the symmetric Gaussian mixture, the variance and fourth cumulant of observed effects are
+
+$$\operatorname{Var}(X)=s^2+\pi\tau^2,\qquad \kappa_4(X)=3\pi(1-\pi)\tau^4.$$
+
+Many combinations of signal frequency and scale produce the same variance. Higher-order distributional information distinguishes them, but can be difficult to estimate when the signal is weak. This produces potential likelihood ridges and weak identification.
+
+```{ojs}
+//| echo: false
+viewof ridgePi = Inputs.range([0.01,0.5],{value:0.1,step:0.01,label:"Signal frequency at fixed marginal variance"})
+ridgeTau = Math.sqrt(0.0025/ridgePi)
+metrics(metric("Signal dispersion",num(ridgeTau)),metric("Marginal variance","0.0650"),metric("Excess kurtosis",num(3*ridgePi*(1-ridgePi)*ridgeTau**4/0.065**2)))
+ridgeDensity = d3.range(-1.2,1.21,0.005).flatMap(x=>[{x,Density:normalDensity(x/0.25)/0.25,Model:"Pure noise"},{x,Density:(1-ridgePi)*normalDensity(x/0.25)/0.25+ridgePi*normalDensity(x/Math.sqrt(0.0625+ridgeTau**2))/Math.sqrt(0.0625+ridgeTau**2),Model:"Mixture"}])
+Plot.plot({height:300,x:{label:"Observed effect"},y:{label:"Density",grid:true},color:{legend:true,domain:["Pure noise","Mixture"],range:[colours[3],colours[1]]},marks:[Plot.line(ridgeDensity,{x:"x",y:"Density",stroke:"Model"})]})
+```
+
+### Numerical optimisation diagnostics
+
+```{ojs}
+//| echo: false
+Inputs.table(optimisation.map(d=>({Scenario:d.Scenario,Optimisation:d.Optimisation,Converged:d.Converged,"Mean signal frequency":pct(d.MeanEstimatedPi),"Mean effect scale":num(d.MeanEstimatedTau)})))
+Inputs.table(optimCalibration.map(d=>({Scenario:d.Scenario,Optimisation:d.Optimisation,"Evaluated populations":d.Simulations,"Calibration bias":pp(d.MeanCalibrationBias),"Brier improvement":pct(d.BrierImprovement)})))
+```
+
+The initial single-start procedure converged in 94 sparse and 64 weak-effect populations. The revised procedure tries 16 starting points and compares the best converged fit with the pure-null boundary. All 100 populations in each revised scenario met the convergence criterion. Mean parameter recovery and aggregate calibration improved substantially.
+
+These are separate random populations, not a paired algorithm comparison. The original parameter averages include unsuccessful fits, while original predictive summaries exclude them. Convergence is not proof of global optimality or precise individual parameter identification. The results suggest numerical optimisation contributed to the original difficulties, without eliminating the theoretical identification problem.
+
+## 8. Scientific implications
+
+The investigation demonstrates that significance, effect estimation and replication prediction are distinct statistical tasks. Selection exaggerates estimates; adaptive shrinkage can improve estimation; and posterior predictive integration can improve probability forecasts. The results also show why numerical diagnostics and distributional assumptions matter.
+
+The simulations assume independent hypotheses, known standard errors and conditionally independent discovery and replication observations with a common underlying effect. Real scientific studies may exhibit dependence, heterogeneous uncertainty, measurement error, population shifts and selective reporting. The fitted mixture is deliberately simple, and the misspecification experiments cover only two alternative signal distributions. No external replication dataset has been used. The findings should therefore be interpreted as controlled methodological evidence, not as universal performance guarantees.
+
+## Reproducibility and references
+
+The analysis is implemented in R in the `analysis/` directory. The five analytical stages and separate multistart diagnostic script produce the CSV datasets used by this page. The browser controls evaluate analytical illustrations or display saved results; they do not rerun the Monte Carlo experiments.
+
+- [Discovery and replication simulation](analysis/01-discovery-replication.R)
+- [Bayesian shrinkage](analysis/02-bayesian-shrinkage.R)
+- [Predictive replication](analysis/03-predictive-replication.R)
+- [Sensitivity analysis](analysis/04-sensitivity-analysis.R)
+- [Multistart diagnostics](analysis/04b-multistart-diagnostics.R)
+- [Publication data preparation](analysis/05-publication-data.R)
+
+Benjamini, Y. and Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B*, 57, 289–300.
+
+Efron, B. (2010). *Large-Scale Inference: Empirical Bayes Methods for Estimation, Testing, and Prediction*. Cambridge University Press.
+
+Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. *Journal of the American Statistical Association*, 102, 359–378.
