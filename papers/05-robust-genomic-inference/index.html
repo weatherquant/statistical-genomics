@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+
+<title>The Limits of Genomic Discovery – Statistical Genomics &amp; Biostatistics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5d5b0afbce8b10ebccab9663d2db2bba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Statistical Genomics &amp; Biostatistics</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../visualisation-lab/index.html"> 
+<span class="menu-text">Visualisation Atlas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../methods.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../laboratory.html"> 
+<span class="menu-text">Laboratory</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#the-biological-change-we-cannot-see" id="toc-the-biological-change-we-cannot-see" class="nav-link" data-scroll-target="#the-biological-change-we-cannot-see">1. The biological change we cannot see</a>
+  <ul class="collapse">
+  <li><a href="#mathematical-formulation" id="toc-mathematical-formulation" class="nav-link" data-scroll-target="#mathematical-formulation">Mathematical formulation</a></li>
+  </ul></li>
+  <li><a href="#when-more-information-creates-false-confidence" id="toc-when-more-information-creates-false-confidence" class="nav-link" data-scroll-target="#when-more-information-creates-false-confidence">2. When more information creates false confidence</a></li>
+  <li><a href="#the-mathematical-price-of-robustness" id="toc-the-mathematical-price-of-robustness" class="nav-link" data-scroll-target="#the-mathematical-price-of-robustness">3. The mathematical price of robustness</a></li>
+  <li><a href="#testing-precision-against-real-donor-data" id="toc-testing-precision-against-real-donor-data" class="nav-link" data-scroll-target="#testing-precision-against-real-donor-data">4. Testing precision against real donor data</a>
+  <ul class="collapse">
+  <li><a href="#held-out-donor-experiment" id="toc-held-out-donor-experiment" class="nav-link" data-scroll-target="#held-out-donor-experiment">Held-out donor experiment</a></li>
+  </ul></li>
+  <li><a href="#recovering-missing-information-through-experimental-design" id="toc-recovering-missing-information-through-experimental-design" class="nav-link" data-scroll-target="#recovering-missing-information-through-experimental-design">5. Recovering missing information through experimental design</a>
+  <ul class="collapse">
+  <li><a href="#identification-and-estimation" id="toc-identification-and-estimation" class="nav-link" data-scroll-target="#identification-and-estimation">Identification and estimation</a></li>
+  </ul></li>
+  <li><a href="#does-the-calibration-transfer" id="toc-does-the-calibration-transfer" class="nav-link" data-scroll-target="#does-the-calibration-transfer">6. Does the calibration transfer?</a></li>
+  <li><a href="#an-external-synthetic-rna-benchmark" id="toc-an-external-synthetic-rna-benchmark" class="nav-link" data-scroll-target="#an-external-synthetic-rna-benchmark">7. An external synthetic RNA benchmark</a>
+  <ul class="collapse">
+  <li><a href="#is-the-agreement-sensitive-to-transcript-abundance" id="toc-is-the-agreement-sensitive-to-transcript-abundance" class="nav-link" data-scroll-target="#is-the-agreement-sensitive-to-transcript-abundance">Is the agreement sensitive to transcript abundance?</a></li>
+  </ul></li>
+  <li><a href="#implications-for-genomic-research" id="toc-implications-for-genomic-research" class="nav-link" data-scroll-target="#implications-for-genomic-research">8. Implications for genomic research</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
+  <li><a href="#data-sources-and-methodological-context" id="toc-data-sources-and-methodological-context" class="nav-link" data-scroll-target="#data-sources-and-methodological-context">Data sources and methodological context</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/weatherquant/statistical-genomics/blob/main/papers/05-robust-genomic-inference/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/weatherquant/statistical-genomics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">The Limits of Genomic Discovery</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Identifiability, artificial precision and the recovery of biological information through experimental design</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>Can a sequencing experiment become increasingly precise without becoming more informative about the biological question of interest? This investigation distinguishes three problems: missing measurement scale, uncertainty shared across genomic features, and the failure of fitted statistical precision to generalise to new observations. It then examines how known experimental mixtures can supply information missing from ordinary relative expression measurements.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="21" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 20;"><span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>headline <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/publication-headline-results.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">fromEntries</span>(headline<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> [d<span class="op">.</span><span class="at">Metric</span><span class="op">,</span>d<span class="op">.</span><span class="at">Value</span>]))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="research-metrics"&gt;</span><span class="sc">${</span>[[<span class="st">"External reconstruction error reduction"</span><span class="op">,</span>h[<span class="st">"External improvement versus TMM"</span>]<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">+</span><span class="st">"%"</span><span class="op">,</span><span class="st">"Compared with TMM"</span>]<span class="op">,</span>[<span class="st">"Calibration transfer penalty"</span><span class="op">,</span>h[<span class="st">"External calibration penalty"</span>]<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">+</span><span class="st">"%"</span><span class="op">,</span><span class="st">"Compared with local fitting"</span>]<span class="op">,</span>[<span class="st">"External RNA agreement"</span><span class="op">,</span>h[<span class="st">"ERCC difference from frozen scale"</span>]<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">+</span><span class="st">"%"</span><span class="op">,</span><span class="st">"Difference in aggregate scale estimates"</span>]<span class="op">,</span>[<span class="st">"Held-out error / model-implied SD"</span><span class="op">,</span>h[<span class="st">"Maximum donor error understatement factor"</span>]<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="op">+</span><span class="st">"×"</span><span class="op">,</span><span class="st">"Maximum observed ratio"</span>]]<span class="op">.</span><span class="fu">map</span>(([a<span class="op">,</span>b<span class="op">,</span>c])<span class="kw">=&gt;</span><span class="fu">html</span><span class="vs">`&lt;div class="research-metric"&gt;&lt;div class="research-metric-label"&gt;</span><span class="sc">${</span>a<span class="sc">}</span><span class="vs">&lt;/div&gt;&lt;div class="research-metric-value"&gt;</span><span class="sc">${</span>b<span class="sc">}</span><span class="vs">&lt;/div&gt;&lt;div class="research-metric-detail"&gt;</span><span class="sc">${</span>c<span class="sc">}</span><span class="vs">&lt;/div&gt;&lt;/div&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>These are descriptive results from specific experiments, not universal performance guarantees. The laboratory validation concerns shared reference RNA materials, not independent patient populations.</p>
+</section>
+<section id="the-biological-change-we-cannot-see" class="level2">
+<h2 class="anchored" data-anchor-id="the-biological-change-we-cannot-see">1. The biological change we cannot see</h2>
+<p>Imagine three genes producing 100, 200 and 700 RNA molecules. If every gene doubles its output, the proportions remain 10%, 20% and 70%. A measurement that records only these proportions cannot distinguish the two biological states.</p>
+<p><strong>Experiment.</strong> Change the total RNA output and observe what happens to the expected sequencing composition.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="36" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 35;"><span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>viewof multiplier <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.25</span><span class="op">,</span><span class="dv">4</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:</span><span class="dv">2</span><span class="op">,</span><span class="dt">step</span><span class="op">:</span><span class="fl">0.25</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Total RNA multiplier"</span>})</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>exampleGenes <span class="op">=</span> [<span class="dv">100</span><span class="op">,</span><span class="dv">200</span><span class="op">,</span><span class="dv">700</span>]<span class="op">.</span><span class="fu">map</span>((v<span class="op">,</span>i)<span class="kw">=&gt;</span>({<span class="dt">Gene</span><span class="op">:</span><span class="vs">`Gene </span><span class="sc">${</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="vs">`</span><span class="op">,</span><span class="dt">Before</span><span class="op">:</span>v<span class="op">,</span><span class="dt">After</span><span class="op">:</span>v<span class="op">*</span>multiplier<span class="op">,</span><span class="dt">Share</span><span class="op">:</span>v<span class="op">/</span><span class="dv">1000</span><span class="op">,</span><span class="dt">Colour</span><span class="op">:</span>[<span class="st">"#164E63"</span><span class="op">,</span><span class="st">"#0D9488"</span><span class="op">,</span><span class="st">"#D97706"</span>][i]}))</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div style="display:grid;gap:24px;margin:20px 0;color:inherit"&gt;</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div&gt;&lt;strong&gt;1. What is actually happening in the sample&lt;/strong&gt;&lt;p&gt;RNA molecules before and after the biological change. Both bars use the same scale.&lt;/p&gt;</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span>[[<span class="st">"Before"</span><span class="op">,</span><span class="dv">1000</span>]<span class="op">,</span>[<span class="st">"After"</span><span class="op">,</span><span class="dv">1000</span><span class="op">*</span>multiplier]]<span class="op">.</span><span class="fu">map</span>(([state<span class="op">,</span>total])<span class="kw">=&gt;</span><span class="fu">html</span><span class="vs">`&lt;div style="margin:12px 0"&gt;&lt;div style="display:flex;justify-content:space-between;gap:8px"&gt;&lt;b&gt;</span><span class="sc">${</span>state<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;span&gt;</span><span class="sc">${</span>total<span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs"> molecules&lt;/span&gt;&lt;/div&gt;&lt;div style="display:flex;height:38px;width:100%;background:#e8edf0;border-radius:4px;overflow:hidden"&gt;</span><span class="sc">${</span>exampleGenes<span class="op">.</span><span class="fu">map</span>(g<span class="kw">=&gt;</span><span class="fu">html</span><span class="vs">`&lt;div title="</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Gene</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>g[state]<span class="sc">}</span><span class="vs"> molecules" style="width:</span><span class="sc">${</span>g[state]<span class="op">/</span><span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">1000</span><span class="op">,</span><span class="dv">1000</span><span class="op">*</span>multiplier)<span class="op">*</span><span class="dv">100</span><span class="sc">}</span><span class="vs">%;background:</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Colour</span><span class="sc">}</span><span class="vs">;border-right:1px solid white;box-sizing:border-box"&gt;&lt;/div&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;&lt;/div&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div&gt;&lt;strong&gt;2. What ordinary relative sequencing can see&lt;/strong&gt;&lt;p&gt;Expected composition of a fixed library of 1,000 reads. Each bar represents 100% of the reads.&lt;/p&gt;</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span>[<span class="st">"Before"</span><span class="op">,</span><span class="st">"After"</span>]<span class="op">.</span><span class="fu">map</span>(state<span class="kw">=&gt;</span><span class="fu">html</span><span class="vs">`&lt;div style="margin:12px 0"&gt;&lt;b&gt;</span><span class="sc">${</span>state<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;div style="display:flex;height:42px;width:100%;border-radius:4px;overflow:hidden"&gt;</span><span class="sc">${</span>exampleGenes<span class="op">.</span><span class="fu">map</span>(g<span class="kw">=&gt;</span><span class="fu">html</span><span class="vs">`&lt;div title="</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Gene</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>g<span class="op">.</span><span class="at">Share</span><span class="op">*</span><span class="dv">100</span><span class="sc">}</span><span class="vs">%" style="width:</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Share</span><span class="op">*</span><span class="dv">100</span><span class="sc">}</span><span class="vs">%;background:</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Colour</span><span class="sc">}</span><span class="vs">;color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-right:1px solid white;box-sizing:border-box"&gt;</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Share</span><span class="op">*</span><span class="dv">100</span><span class="sc">}</span><span class="vs">%&lt;/div&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;&lt;/div&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div style="display:flex;flex-wrap:wrap;gap:16px"&gt;</span><span class="sc">${</span>exampleGenes<span class="op">.</span><span class="fu">map</span>(g<span class="kw">=&gt;</span><span class="fu">html</span><span class="vs">`&lt;span&gt;&lt;span style="display:inline-block;width:12px;height:12px;background:</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Colour</span><span class="sc">}</span><span class="vs">;margin-right:6px"&gt;&lt;/span&gt;</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Gene</span><span class="sc">}</span><span class="vs">&lt;/span&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;table style="width:100%;font-size:0.9rem"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Gene&lt;/th&gt;&lt;th&gt;RNA before&lt;/th&gt;&lt;th&gt;RNA after&lt;/th&gt;&lt;th&gt;Expected reads (both)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;</span><span class="sc">${</span>exampleGenes<span class="op">.</span><span class="fu">map</span>(g<span class="kw">=&gt;</span><span class="fu">html</span><span class="vs">`&lt;tr&gt;&lt;td&gt;</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Gene</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Before</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>g<span class="op">.</span><span class="at">After</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>g<span class="op">.</span><span class="at">Share</span><span class="op">*</span><span class="dv">1000</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/tbody&gt;&lt;/table&gt;</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="research-interpretation"&gt;&lt;b&gt;</span><span class="sc">${</span>multiplier<span class="op">===</span><span class="dv">1</span><span class="op">?</span><span class="st">"No biological change"</span><span class="op">:</span><span class="vs">`Total RNA is </span><span class="sc">${</span>multiplier<span class="sc">}</span><span class="vs"> times its original level`</span><span class="sc">}</span><span class="vs">.&lt;/b&gt; The expected sequencing proportions remain 10%, 20% and 70%. Relative sequencing alone cannot distinguish these states.&lt;/div&gt;</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The upper bars show the actual number of molecules, using a common scale within each comparison. The lower bars show what a fixed-depth sequencing experiment would measure: the same expected composition in both samples. Actual read counts fluctuate through sampling; the expected counts shown here are illustrative. Even increasing sequencing depth cannot identify the missing common scale under this ideal relative sampling model.</p>
+<section id="mathematical-formulation" class="level3">
+<h3 class="anchored" data-anchor-id="mathematical-formulation">Mathematical formulation</h3>
+<p>Let <span class="math inline">\(A_{gj}&gt;0\)</span> denote measurable abundance of gene <span class="math inline">\(g\)</span> in sample <span class="math inline">\(j\)</span>, and <span class="math inline">\(S_j=\sum_g A_{gj}\)</span>. Under an ideal relative sampling model,</p>
+<p><span class="math display">\[p_{gj}=A_{gj}/S_j,\qquad K_j\mid N_j\sim\operatorname{Multinomial}(N_j,p_j).\]</span></p>
+<p>For any positive <span class="math inline">\(c_j\)</span>, replacing <span class="math inline">\(A_{gj}\)</span> with <span class="math inline">\(c_j A_{gj}\)</span> leaves the likelihood unchanged. Absolute abundance is therefore not identified by this likelihood. For two samples, the absolute log fold change satisfies</p>
+<p><span class="math display">\[\beta_g=\theta_g+\delta,\qquad \theta_g=\log_2(p_{g1}/p_{g0}),\quad \delta=\log_2(S_1/S_0).\]</span></p>
+<p>If external information restricts <span class="math inline">\(\delta\)</span> to <span class="math inline">\([L,U]\)</span>, the identified set for <span class="math inline">\(\beta_g\)</span> is <span class="math inline">\([\theta_g+L,\theta_g+U]\)</span>. This is an identification interval, not a confidence interval. Sampling uncertainty must be added separately. Contrasts <span class="math inline">\(\beta_g-\beta_h\)</span> eliminate the unknown common scale.</p>
+</section>
+</section>
+<section id="when-more-information-creates-false-confidence" class="level2">
+<h2 class="anchored" data-anchor-id="when-more-information-creates-false-confidence">2. When more information creates false confidence</h2>
+<p>A thousand measurements can share the same systematic error. Averaging reduces independent noise, but cannot average away an error common to every measurement.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="69" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 68;"><span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>viewof sharedSD <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span><span class="fl">0.5</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:</span><span class="fl">0.25</span><span class="op">,</span><span class="dt">step</span><span class="op">:</span><span class="fl">0.01</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Shared scale uncertainty (log2 units)"</span>})</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>precisionCurve <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span><span class="dv">101</span>}<span class="op">,</span>(_<span class="op">,</span>i)<span class="kw">=&gt;</span>{<span class="kw">const</span> G<span class="op">=</span><span class="bu">Math</span><span class="op">.</span><span class="fu">pow</span>(<span class="dv">10</span><span class="op">,</span>i<span class="op">/</span><span class="dv">25</span>)<span class="op">;</span><span class="cf">return</span> [{<span class="dt">Genes</span><span class="op">:</span>G<span class="op">,</span><span class="dt">SD</span><span class="op">:</span><span class="fl">0.2</span><span class="op">/</span><span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(G)<span class="op">,</span><span class="dt">Model</span><span class="op">:</span><span class="st">"Independent noise only"</span>}<span class="op">,</span>{<span class="dt">Genes</span><span class="op">:</span>G<span class="op">,</span><span class="dt">SD</span><span class="op">:</span><span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(<span class="fl">0.04</span><span class="op">/</span>G<span class="op">+</span>sharedSD<span class="op">**</span><span class="dv">2</span>)<span class="op">,</span><span class="dt">Model</span><span class="op">:</span><span class="st">"Including shared uncertainty"</span>}]})<span class="op">.</span><span class="fu">flat</span>()</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">320</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">type</span><span class="op">:</span><span class="st">"log"</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Number of genes"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Uncertainty of average log2 effect"</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="fl">0.55</span>]}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">line</span>(precisionCurve<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Genes"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"SD"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Model"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="fl">2.5</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>Here the independent measurement noise is fixed at 0.20 log2 units. The adjustable shared component is illustrative, not estimated from a clinical cohort.</p>
+<p>For an error vector <span class="math inline">\(\epsilon+u\mathbf 1\)</span>, with independent <span class="math inline">\(u\)</span> of variance <span class="math inline">\(\tau^2\)</span> and <span class="math inline">\(\operatorname{Cov}(\epsilon)=\Sigma\)</span>,</p>
+<p><span class="math display">\[V=\Sigma+\tau^2\mathbf 1\mathbf 1^T.\]</span></p>
+<p>When <span class="math inline">\(\Sigma=\sigma^2 I\)</span>, the common direction has eigenvalue <span class="math inline">\(\sigma^2+G\tau^2\)</span> and the other <span class="math inline">\(G-1\)</span> directions have eigenvalue <span class="math inline">\(\sigma^2\)</span>. The variance of the equal-weight mean is <span class="math inline">\(\sigma^2/G+\tau^2\)</span>. The second term persists even as the number of genes grows without bound.</p>
+</section>
+<section id="the-mathematical-price-of-robustness" class="level2">
+<h2 class="anchored" data-anchor-id="the-mathematical-price-of-robustness">3. The mathematical price of robustness</h2>
+<p>A genomic signature can be made insensitive to a common scale shift by requiring its weights to sum to zero. But this may discard genuine biological information aligned with the common direction. The appropriate trade-off depends on how much information lies in that direction and how uncertain the scale is.</p>
+<p>Let <span class="math inline">\(\mu\)</span> be a specified signal vector and <span class="math inline">\(\Sigma\)</span> positive definite. Consider weights satisfying <span class="math inline">\(w^T\mu=1\)</span>. Define</p>
+<p><span class="math display">\[A=\mu^T\Sigma^{-1}\mu,\quad B=\mu^T\Sigma^{-1}\mathbf1,\quad C=\mathbf1^T\Sigma^{-1}\mathbf1,\quad r=B^2/(AC).\]</span></p>
+<p>The conventional minimum-variance weights are <span class="math inline">\(w_C=\Sigma^{-1}\mu/A\)</span>. With the additional constraint <span class="math inline">\(w^T\mathbf1=0\)</span>, the optimal weights are</p>
+<p><span class="math display">\[w_I=\frac{\Sigma^{-1}(\mu-(B/C)\mathbf1)}{A-B^2/C}.\]</span></p>
+<p>For <span class="math inline">\(r&lt;1\)</span>, their variance is <span class="math inline">\(1/[A(1-r)]\)</span>. If <span class="math inline">\(r=1\)</span>, a unit-response invariant signature is infeasible. Under the shared random-error model, the scale-aware optimum is <span class="math inline">\(V^{-1}\mu/(\mu^TV^{-1}\mu)\)</span>. Applying the Sherman–Morrison identity and defining <span class="math inline">\(\kappa=\tau^2 C\)</span> gives the variance ratios relative to the conventional variance in the absence of scale error:</p>
+<p><span class="math display">\[R_C=1+\kappa r,\quad R_I=\frac1{1-r},\quad R_* =\frac{1+\kappa}{1+\kappa(1-r)}.\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="100" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 99;"><span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>viewof alignment <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span><span class="fl">0.95</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:</span><span class="fl">0.5</span><span class="op">,</span><span class="dt">step</span><span class="op">:</span><span class="fl">0.01</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Fraction of signal information aligned with scale"</span>})</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>tradeoff <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span><span class="dv">101</span>}<span class="op">,</span>(_<span class="op">,</span>i)<span class="kw">=&gt;</span>{<span class="kw">const</span> k<span class="op">=</span>i<span class="op">/</span><span class="dv">5</span><span class="op">;</span><span class="cf">return</span> [{<span class="dt">K</span><span class="op">:</span>k<span class="op">,</span><span class="dt">Ratio</span><span class="op">:</span><span class="dv">1</span><span class="op">+</span>k<span class="op">*</span>alignment<span class="op">,</span><span class="dt">Method</span><span class="op">:</span><span class="st">"Ignore scale uncertainty"</span>}<span class="op">,</span>{<span class="dt">K</span><span class="op">:</span>k<span class="op">,</span><span class="dt">Ratio</span><span class="op">:</span><span class="dv">1</span><span class="op">/</span>(<span class="dv">1</span><span class="op">-</span>alignment)<span class="op">,</span><span class="dt">Method</span><span class="op">:</span><span class="st">"Fully invariant"</span>}<span class="op">,</span>{<span class="dt">K</span><span class="op">:</span>k<span class="op">,</span><span class="dt">Ratio</span><span class="op">:</span>(<span class="dv">1</span><span class="op">+</span>k)<span class="op">/</span>(<span class="dv">1</span><span class="op">+</span>k<span class="op">*</span>(<span class="dv">1</span><span class="op">-</span>alignment))<span class="op">,</span><span class="dt">Method</span><span class="op">:</span><span class="st">"Scale-aware optimum"</span>}]})<span class="op">.</span><span class="fu">flat</span>()</span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">330</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Scale uncertainty relative to measurement information"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Variance relative to ideal known-scale estimator"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">line</span>(tradeoff<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"K"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Ratio"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="fl">2.5</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>For <span class="math inline">\(0&lt;r&lt;1\)</span>, the conventional and invariant strategies break even at <span class="math inline">\(\kappa=1/(1-r)\)</span>. Partial invariance is optimal under the specified covariance model. Its advantage is conditional on knowing the signal and covariance; estimating them introduces additional uncertainty.</p>
+<p>The relative variance reduction of the scale-aware optimum compared with the better of the two fixed strategies is largest at their crossing for fixed <span class="math inline">\(r\)</span>. Another useful comparison is the gain relative to the conventional estimator, <span class="math inline">\(1-R_*/R_C=\kappa^2r(1-r)/(1+\kappa+\kappa^2r(1-r))\)</span>, maximised over <span class="math inline">\(r\)</span> at one-half. These are algebraic results, not claims of new statistical methodology.</p>
+</section>
+<section id="testing-precision-against-real-donor-data" class="level2">
+<h2 class="anchored" data-anchor-id="testing-precision-against-real-donor-data">4. Testing precision against real donor data</h2>
+<p>The Bioconductor airway dataset contains paired treated and untreated airway smooth muscle RNA sequencing measurements from four donors. After filtering, the full covariance experiment retained 15,926 genes. A covariance matrix estimated from four centred donor profiles has rank at most three, despite containing more than 126 million distinct entries.</p>
+<p>Regularisation makes the matrix invertible but does not create new independent donor observations. For centred response matrix <span class="math inline">\(X\)</span> and positive diagonal target <span class="math inline">\(D\)</span>, we use</p>
+<p><span class="math display">\[\widehat\Sigma_\lambda=(1-\lambda)XX^T/(n-1)+\lambda D.\]</span></p>
+<p>The Woodbury identity reduces inversion to a small donor-dimensional system. With <span class="math inline">\(U=\sqrt{(1-\lambda)/(n-1)}X\)</span> and <span class="math inline">\(D_\lambda=\lambda D\)</span>,</p>
+<p><span class="math display">\[\widehat\Sigma_\lambda^{-1}=D_\lambda^{-1}-D_\lambda^{-1}U(I+U^TD_\lambda^{-1}U)^{-1}U^TD_\lambda^{-1}.\]</span></p>
+<p>In whitened coordinates, directions in the empirical covariance null space have regularised variance proportional to <span class="math inline">\(\lambda\)</span>. If the fitted signal projects into those directions, model-implied information can diverge as regularisation vanishes. This is not evidence that biological variability vanishes.</p>
+<section id="held-out-donor-experiment" class="level3">
+<h3 class="anchored" data-anchor-id="held-out-donor-experiment">Held-out donor experiment</h3>
+<p>Each donor was excluded in turn. Filtering, reference normalisation, signal estimation and covariance fitting used the remaining three donors. Weights were normalised to give a training mean score of one. The held-out score was then compared with one. The four folds overlap and do not constitute four independent validation studies.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb5" data-startfrom="129" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 128;"><span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>donorSummary <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/donor-validation-summary.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>viewof donorMethod <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(donorSummary<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span>))]<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Signature estimator"</span>})</span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a>donorCurve <span class="op">=</span> donorSummary<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span><span class="op">===</span>donorMethod <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">ScaleSD</span><span class="op">===</span><span class="dv">0</span>)<span class="op">.</span><span class="fu">flatMap</span>(d<span class="kw">=&gt;</span>[{<span class="dt">Lambda</span><span class="op">:</span>d<span class="op">.</span><span class="at">Lambda</span><span class="op">,</span><span class="dt">Error</span><span class="op">:</span>d<span class="op">.</span><span class="at">RMSE</span><span class="op">,</span><span class="dt">Type</span><span class="op">:</span><span class="st">"Held-out RMSE"</span>}<span class="op">,</span>{<span class="dt">Lambda</span><span class="op">:</span>d<span class="op">.</span><span class="at">Lambda</span><span class="op">,</span><span class="dt">Error</span><span class="op">:</span>d<span class="op">.</span><span class="at">MeanPredictedSD</span><span class="op">,</span><span class="dt">Type</span><span class="op">:</span><span class="st">"Model-implied prediction SD"</span>}])</span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">340</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">type</span><span class="op">:</span><span class="st">"log"</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Covariance regularisation"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">type</span><span class="op">:</span><span class="st">"log"</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Prediction error or uncertainty (log scale)"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">line</span>(donorCurve<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Lambda"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Error"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Type"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="fl">2.5</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(donorCurve<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Lambda"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Error"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Type"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">4</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The conventional held-out RMSE remains near 0.155 across the regularisation grid, whereas its plug-in prediction SD falls from approximately 0.00319 to 0.00032. The largest ratio of held-out RMSE to model-implied SD is approximately 485. This compares two different quantities: empirical error around the training target and a fixed-weight prediction approximation that ignores weight estimation. It is a diagnostic of overconfidence in this fitted procedure, not a population estimate of uncertainty miscalibration. Scale-invariant signatures have similar held-out errors in this small dataset; there is no demonstrated predictive advantage here.</p>
+</section>
+</section>
+<section id="recovering-missing-information-through-experimental-design" class="level2">
+<h2 class="anchored" data-anchor-id="recovering-missing-information-through-experimental-design">5. Recovering missing information through experimental design</h2>
+<p>The SEQC reference materials contain two RNA sources, A and B, and two mixtures, C and D, with nominal proportions 75:25 and 25:75. Unlike an ordinary comparison of two samples, these mixtures provide additional equations linking the measurements.</p>
+<p>For ideal linear mixing, <span class="math inline">\(a_g,b_g\)</span> are measurable abundances per common input unit and</p>
+<p><span class="math display">\[c_g=(3a_g+b_g)/4,\qquad d_g=(a_g+3b_g)/4.\]</span></p>
+<p>Consequently, if <span class="math inline">\(x=\log_2(a_g/b_g)\)</span>,</p>
+<p><span class="math display">\[f(x)=\log_2\frac{3\,2^x+1}{2^x+3},\qquad -\log_2 3&lt;f(x)&lt;\log_2 3.\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb6" data-startfrom="151" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 150;"><span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a>viewof abundanceRatio <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="dv">5</span><span class="op">,</span><span class="dv">5</span>]<span class="op">,</span>{<span class="dt">value</span><span class="op">:</span><span class="dv">2</span><span class="op">,</span><span class="dt">step</span><span class="op">:</span><span class="fl">0.1</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"A/B log2 expression ratio"</span>})</span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a>mixtureCurve <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span><span class="dv">201</span>}<span class="op">,</span>(_<span class="op">,</span>i)<span class="kw">=&gt;</span>{<span class="kw">const</span> x<span class="op">=-</span><span class="dv">5</span><span class="op">+</span>i<span class="op">/</span><span class="dv">20</span><span class="op">;</span><span class="cf">return</span> {x<span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="bu">Math</span><span class="op">.</span><span class="fu">log2</span>((<span class="dv">3</span><span class="op">*</span><span class="dv">2</span><span class="op">**</span>x<span class="op">+</span><span class="dv">1</span>)<span class="op">/</span>(<span class="dv">2</span><span class="op">**</span>x<span class="op">+</span><span class="dv">3</span>))}})</span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a>mixturePoint <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log2</span>((<span class="dv">3</span><span class="op">*</span><span class="dv">2</span><span class="op">**</span>abundanceRatio<span class="op">+</span><span class="dv">1</span>)<span class="op">/</span>(<span class="dv">2</span><span class="op">**</span>abundanceRatio<span class="op">+</span><span class="dv">3</span>))</span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">320</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"A/B log2 expression ratio"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"C/D log2 expression ratio"</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="op">-</span><span class="fl">1.8</span><span class="op">,</span><span class="fl">1.8</span>]}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="op">-</span><span class="bu">Math</span><span class="op">.</span><span class="fu">log2</span>(<span class="dv">3</span>)<span class="op">,</span><span class="bu">Math</span><span class="op">.</span><span class="fu">log2</span>(<span class="dv">3</span>)]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"5,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">line</span>(mixtureCurve<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"x"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"y"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"#164E63"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="fl">2.5</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>([{<span class="dt">x</span><span class="op">:</span>abundanceRatio<span class="op">,</span><span class="dt">y</span><span class="op">:</span>mixturePoint}]<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"x"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"y"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#D97706"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">6</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb7" data-startfrom="155" data-source-offset="-629"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 154;"><span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;A/B ratio: &lt;b&gt;</span><span class="sc">${</span>(<span class="dv">2</span><span class="op">**</span>abundanceRatio)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;. Expected C/D ratio: &lt;b&gt;</span><span class="sc">${</span>(<span class="dv">2</span><span class="op">**</span>mixturePoint)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;. Mixing compresses even very large differences.&lt;/p&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<section id="identification-and-estimation" class="level3">
+<h3 class="anchored" data-anchor-id="identification-and-estimation">Identification and estimation</h3>
+<p>Let <span class="math inline">\(p_A,p_B,p_C,p_D\)</span> denote endogenous count proportions and let <span class="math inline">\(s=S_A/S_B\)</span>. Under ideal common-response mixing,</p>
+<p><span class="math display">\[p_C=\frac{3s p_A+p_B}{3s+1},\qquad p_D=\frac{s p_A+3p_B}{s+3}.\]</span></p>
+<p>We estimate one positive parameter by minimising the sum of squared log2 reconstruction residuals for C and D over training genes. With <span class="math inline">\(S_B=1\)</span>, the implied scales are <span class="math inline">\((s,1,(3s+1)/4,(s+3)/4)\)</span>. This imposes the mixture relationship on the total measurable scale as well as the individual gene abundances.</p>
+<p>A related two-offset formulation compares observed log ratios <span class="math inline">\(x_g,y_g\)</span> through residuals <span class="math inline">\(y_g+\delta_{CD}-f(x_g+\delta_{AB})\)</span>. Its local Jacobian has rows <span class="math inline">\((-f'(x_g+\delta_{AB}),1)\)</span>, where</p>
+<p><span class="math display">\[f'(x)=\frac{8\,2^x}{(3\,2^x+1)(2^x+3)}.\]</span></p>
+<p>For positive weights <span class="math inline">\(w_g\)</span>, the determinant of the weighted Gram matrix is <span class="math inline">\((\sum_g w_g)^2\operatorname{Var}_w(f')\)</span>. Diverse expression ratios, not simply more genes, supply local identifying information. This diagnostic concerns the two-offset model, not a confidence interval for the fitted one-parameter estimator.</p>
+</section>
+</section>
+<section id="does-the-calibration-transfer" class="level2">
+<h2 class="anchored" data-anchor-id="does-the-calibration-transfer">6. Does the calibration transfer?</h2>
+<p>The development experiment used BGI and MAY, with 11,566 training genes and 4,958 held-out genes. The geometric mean of the two fitted scales was frozen before evaluating AGR, CNL, COH and NVS. The common external evaluation universe retained 4,853 held-out genes. All laboratories used the same underlying reference materials.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb8" data-startfrom="178" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 177;"><span id="cb8-178"><a href="#cb8-178" aria-hidden="true" tabindex="-1"></a>externalResults <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/seqc-external-performance.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb8-179"><a href="#cb8-179" aria-hidden="true" tabindex="-1"></a>viewof externalLab <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="st">"All laboratories"</span><span class="op">,</span><span class="st">"AGR"</span><span class="op">,</span><span class="st">"CNL"</span><span class="op">,</span><span class="st">"COH"</span><span class="op">,</span><span class="st">"NVS"</span>]<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Validation laboratory"</span>})</span>
+<span id="cb8-180"><a href="#cb8-180" aria-hidden="true" tabindex="-1"></a>externalDisplay <span class="op">=</span> externalLab<span class="op">===</span><span class="st">"All laboratories"</span> <span class="op">?</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>(d3<span class="op">.</span><span class="fu">group</span>(externalResults<span class="op">,</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span>)<span class="op">,</span>([Method<span class="op">,</span>rows])<span class="kw">=&gt;</span>({Method<span class="op">,</span><span class="dt">JointRMSE</span><span class="op">:</span><span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(d3<span class="op">.</span><span class="fu">mean</span>(rows<span class="op">,</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">JointRMSE</span><span class="op">**</span><span class="dv">2</span>))})) <span class="op">:</span> externalResults<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Laboratory</span><span class="op">===</span>externalLab)</span>
+<span id="cb8-181"><a href="#cb8-181" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">300</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">145</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Reconstruction RMSE (lower is better)"</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="fl">0.2</span>]}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">barX</span>(externalDisplay<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"JointRMSE"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">sort</span><span class="op">:</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"x"</span><span class="op">,</span><span class="dt">reverse</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">fill</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span><span class="op">.</span><span class="fu">includes</span>(<span class="st">"Mixture"</span>)<span class="op">?</span><span class="st">"#0D9488"</span><span class="op">:</span><span class="st">"#64748B"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>])]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-7-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The frozen calibration reduces pooled reconstruction RMSE by 55.21% relative to TMM, 30.06% relative to total count and 56.47% relative to median of ratios. Its pooled error is only 0.134% higher than the locally fitted mixture calibration. CNL exhibits larger residual errors than the other validation laboratories, despite a similar local scale estimate. This is evidence that a common correction cannot remove all measurement discrepancies.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb9" data-startfrom="188" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 187;"><span id="cb9-188"><a href="#cb9-188" aria-hidden="true" tabindex="-1"></a>calibration <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/publication-laboratory-calibration.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb9-189"><a href="#cb9-189" aria-hidden="true" tabindex="-1"></a>calibrationPoints <span class="op">=</span> calibration<span class="op">.</span><span class="fu">flatMap</span>(d<span class="kw">=&gt;</span>[{<span class="dt">Laboratory</span><span class="op">:</span>d<span class="op">.</span><span class="at">Laboratory</span><span class="op">,</span><span class="dt">Scale</span><span class="op">:</span>d<span class="op">.</span><span class="at">LocalScaleA</span><span class="op">,</span><span class="dt">Source</span><span class="op">:</span><span class="st">"Human RNA mixture"</span>}<span class="op">,</span>{<span class="dt">Laboratory</span><span class="op">:</span>d<span class="op">.</span><span class="at">Laboratory</span><span class="op">,</span><span class="dt">Scale</span><span class="op">:</span>d<span class="op">.</span><span class="at">ERCCScaleAB</span><span class="op">,</span><span class="dt">Source</span><span class="op">:</span><span class="st">"Synthetic RNA controls"</span>}])</span>
+<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">300</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">60</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Estimated A/B scale"</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="dv">1</span><span class="op">,</span><span class="fl">1.5</span>]}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleX</span>([h[<span class="st">"Frozen scale AB"</span>]]<span class="op">,</span>{<span class="dt">stroke</span><span class="op">:</span><span class="st">"#64748B"</span><span class="op">,</span><span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"5,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(calibrationPoints<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Scale"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Laboratory"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Source"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Source"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The dashed line is the frozen estimate of 1.242144. Local human-RNA estimates across the four validation laboratories differ from it by at most 2.23%. Conventional normalisation in the development laboratories instead produced scale estimates near 0.8. The comparison evaluates compatibility with the known mixture relationships, not absolute transcription per cell or universal superiority for differential expression.</p>
+</section>
+<section id="an-external-synthetic-rna-benchmark" class="level2">
+<h2 class="anchored" data-anchor-id="an-external-synthetic-rna-benchmark">7. An external synthetic RNA benchmark</h2>
+<p>The ERCC reference table contains 92 synthetic transcripts with known concentration ratios, including four groups of 23. The human-gene estimator did not use their counts. Under the assumed spike-in assignment and equal relative dosing, the expected log2 ratio minus the observed endogenous-depth-normalised log2 ratio estimates a common scale offset. We use the median across transcripts with at least 100 counts in each relevant sample.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb10" data-startfrom="201" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 200;"><span id="cb10-201"><a href="#cb10-201" aria-hidden="true" tabindex="-1"></a>erccOverall <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/seqc-ercc-overall-performance.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">300</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">125</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Log2 ratio reconstruction RMSE"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">barX</span>(erccOverall<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"PooledRMSE"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">fy</span><span class="op">:</span><span class="st">"Contrast"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>])]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The geometric mean ERCC scale across six laboratories is 1.274720, 2.62% above the frozen human-gene estimate. The median absolute laboratory difference is 4.80%. The frozen calibration improves ERCC ratio reconstruction relative to total count in all six laboratories and both contrasts, reducing pooled RMSE by 54.75% for A/B and 42.75% for C/D. The ERCC-fitted comparator is an in-sample descriptive benchmark.</p>
+<section id="is-the-agreement-sensitive-to-transcript-abundance" class="level3">
+<h3 class="anchored" data-anchor-id="is-the-agreement-sensitive-to-transcript-abundance">Is the agreement sensitive to transcript abundance?</h3>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb11" data-startfrom="211" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 210;"><span id="cb11-211"><a href="#cb11-211" aria-hidden="true" tabindex="-1"></a>thresholdResults <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/seqc-ercc-threshold-sensitivity.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb11-212"><a href="#cb11-212" aria-hidden="true" tabindex="-1"></a>viewof thresholdLab <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(thresholdResults<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Laboratory</span>))]<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Laboratory"</span>})</span>
+<span id="cb11-213"><a href="#cb11-213" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">280</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">type</span><span class="op">:</span><span class="st">"log"</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Minimum transcript count"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Estimated A/B scale"</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="fl">1.1</span><span class="op">,</span><span class="fl">1.4</span>]}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleY</span>([h[<span class="st">"Frozen scale AB"</span>]]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"5,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">line</span>(thresholdResults<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Laboratory</span><span class="op">===</span>thresholdLab)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"MinimumCount"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"ScaleAB"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"#164E63"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="fl">2.5</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(thresholdResults<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Laboratory</span><span class="op">===</span>thresholdLab)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"MinimumCount"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"ScaleAB"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#164E63"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">4</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-10-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-10-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-10-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>Within each laboratory, the maximum-to-minimum scale difference across thresholds 10–1,000 is below 0.8%. Preparation-level variability is more substantial.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb12" data-startfrom="220" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 219;"><span id="cb12-220"><a href="#cb12-220" aria-hidden="true" tabindex="-1"></a>prepResults <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/seqc-ercc-preparation-results.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb12-221"><a href="#cb12-221" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">310</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Laboratory"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"ERCC-derived A/B scale"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleY</span>([h[<span class="st">"Frozen scale AB"</span>]]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"5,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(prepResults<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Laboratory"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"ScaleAB"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"PreparationType"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">tip</span><span class="op">:</span><span class="kw">true</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-11-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-11-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The three available replicate-5 estimates exceed their corresponding replicate 1–4 medians. Their preparation provenance and the exact spike-in dosing protocol require further documentary verification. We therefore interpret the ERCC comparison as conditional corroboration, not an independently certified absolute scale measurement. The six laboratories share reference materials and the ERCC and endogenous measurements share sequencing and library preparation processes.</p>
+</section>
+</section>
+<section id="implications-for-genomic-research" class="level2">
+<h2 class="anchored" data-anchor-id="implications-for-genomic-research">8. Implications for genomic research</h2>
+<p>The central distinction is between sampling precision, identification and generalisation. More reads can reduce sampling noise. More features can improve a well-specified estimator, but cannot remove common uncertainty and may worsen overfitting when independent biological observations are scarce. Experimental constraints can identify otherwise missing parameters if the measurement model is appropriate.</p>
+<p>For future experiments, the relevant design question is which additional observations resolve the dominant uncertainty: more reads, independent biological replicates, calibrated controls or known mixture relationships. These interventions are not interchangeable.</p>
+<p>The present analysis is limited by the four-donor airway dataset, shared reference materials, correlated genes, count-based eligibility selection, measurement error in all mixture profiles, and the absence of a formal uncertainty model for the scale estimator. The mixture objective uses equal gene weights and pooled counts; alternative losses, replicate-aware errors-in-variables models and simultaneous inference are future research directions. No claim of methodological priority is made. The findings do not establish clinical utility or absolute RNA output per cell.</p>
+</section>
+<section id="reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
+<p>Nine R scripts in <code>analysis/</code> generate the mathematical audits, airway analyses, SEQC calibration experiments and publication data. The <a href="data/publication-manifest.csv">publication manifest</a> records the exported CSV files and checksums. The <a href="data/publication-validation.csv">validation checks</a> document 13 successful computational consistency checks; these are not independent scientific peer review. <a href="data/session-info.txt">Session information</a> records the R environment. Individual gene-level results remain in the computational outputs rather than the browser assets.</p>
+</section>
+<section id="data-sources-and-methodological-context" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources-and-methodological-context">Data sources and methodological context</h2>
+<ul>
+<li>Himes BE et al.&nbsp;(2014). RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells. <em>PLOS ONE</em>. <a href="https://doi.org/10.1371/journal.pone.0099625">doi:10.1371/journal.pone.0099625</a>.</li>
+<li>SEQC/MAQC-III Consortium (2014). A comprehensive assessment of RNA-seq accuracy, reproducibility and information content by the Sequencing Quality Control Consortium. <em>Nature Biotechnology</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4321899/">Article</a>.</li>
+<li>Bioconductor <a href="https://bioconductor.org/packages/airway/">airway</a> and <a href="https://bioconductor.org/packages/seqc/">seqc</a> data packages.</li>
+<li>Robinson MD and Oshlack A (2010). A scaling normalization method for differential expression analysis of RNA-seq data. <em>Genome Biology</em>. <a href="https://doi.org/10.1186/gb-2010-11-3-r25">doi:10.1186/gb-2010-11-3-r25</a>.</li>
+<li>Love MI, Huber W and Anders S (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. <em>Genome Biology</em>. <a href="https://doi.org/10.1186/s13059-014-0550-8">doi:10.1186/s13059-014-0550-8</a>.</li>
+<li>ERCC concentration reference: <code>exp_input</code> in the R package <code>CpmERCCutoff</code>. The original dosing and preparation records remain to be checked before stronger calibration claims are made.</li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImhlYWRsaW5lID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3B1YmxpY2F0aW9uLWhlYWRsaW5lLXJlc3VsdHMuY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG5oID0gT2JqZWN0LmZyb21FbnRyaWVzKGhlYWRsaW5lLm1hcChkID0+IFtkLk1ldHJpYyxkLlZhbHVlXSkpXG5odG1sYDxkaXYgY2xhc3M9XCJyZXNlYXJjaC1tZXRyaWNzXCI+JHtbW1wiRXh0ZXJuYWwgcmVjb25zdHJ1Y3Rpb24gZXJyb3IgcmVkdWN0aW9uXCIsaFtcIkV4dGVybmFsIGltcHJvdmVtZW50IHZlcnN1cyBUTU1cIl0udG9GaXhlZCgxKStcIiVcIixcIkNvbXBhcmVkIHdpdGggVE1NXCJdLFtcIkNhbGlicmF0aW9uIHRyYW5zZmVyIHBlbmFsdHlcIixoW1wiRXh0ZXJuYWwgY2FsaWJyYXRpb24gcGVuYWx0eVwiXS50b0ZpeGVkKDMpK1wiJVwiLFwiQ29tcGFyZWQgd2l0aCBsb2NhbCBmaXR0aW5nXCJdLFtcIkV4dGVybmFsIFJOQSBhZ3JlZW1lbnRcIixoW1wiRVJDQyBkaWZmZXJlbmNlIGZyb20gZnJvemVuIHNjYWxlXCJdLnRvRml4ZWQoMikrXCIlXCIsXCJEaWZmZXJlbmNlIGluIGFnZ3JlZ2F0ZSBzY2FsZSBlc3RpbWF0ZXNcIl0sW1wiSGVsZC1vdXQgZXJyb3IgLyBtb2RlbC1pbXBsaWVkIFNEXCIsaFtcIk1heGltdW0gZG9ub3IgZXJyb3IgdW5kZXJzdGF0ZW1lbnQgZmFjdG9yXCJdLnRvRml4ZWQoMCkrXCLDl1wiLFwiTWF4aW11bSBvYnNlcnZlZCByYXRpb1wiXV0ubWFwKChbYSxiLGNdKT0+aHRtbGA8ZGl2IGNsYXNzPVwicmVzZWFyY2gtbWV0cmljXCI+PGRpdiBjbGFzcz1cInJlc2VhcmNoLW1ldHJpYy1sYWJlbFwiPiR7YX08L2Rpdj48ZGl2IGNsYXNzPVwicmVzZWFyY2gtbWV0cmljLXZhbHVlXCI+JHtifTwvZGl2PjxkaXYgY2xhc3M9XCJyZXNlYXJjaC1tZXRyaWMtZGV0YWlsXCI+JHtjfTwvZGl2PjwvZGl2PmApfTwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBtdWx0aXBsaWVyID0gSW5wdXRzLnJhbmdlKFswLjI1LDRdLHt2YWx1ZToyLHN0ZXA6MC4yNSxsYWJlbDpcIlRvdGFsIFJOQSBtdWx0aXBsaWVyXCJ9KVxuZXhhbXBsZUdlbmVzID0gWzEwMCwyMDAsNzAwXS5tYXAoKHYsaSk9Pih7R2VuZTpgR2VuZSAke2krMX1gLEJlZm9yZTp2LEFmdGVyOnYqbXVsdGlwbGllcixTaGFyZTp2LzEwMDAsQ29sb3VyOltcIiMxNjRFNjNcIixcIiMwRDk0ODhcIixcIiNEOTc3MDZcIl1baV19KSlcbmh0bWxgPGRpdiBzdHlsZT1cImRpc3BsYXk6Z3JpZDtnYXA6MjRweDttYXJnaW46MjBweCAwO2NvbG9yOmluaGVyaXRcIj5cbiAgPGRpdj48c3Ryb25nPjEuIFdoYXQgaXMgYWN0dWFsbHkgaGFwcGVuaW5nIGluIHRoZSBzYW1wbGU8L3N0cm9uZz48cD5STkEgbW9sZWN1bGVzIGJlZm9yZSBhbmQgYWZ0ZXIgdGhlIGJpb2xvZ2ljYWwgY2hhbmdlLiBCb3RoIGJhcnMgdXNlIHRoZSBzYW1lIHNjYWxlLjwvcD5cbiAgJHtbW1wiQmVmb3JlXCIsMTAwMF0sW1wiQWZ0ZXJcIiwxMDAwKm11bHRpcGxpZXJdXS5tYXAoKFtzdGF0ZSx0b3RhbF0pPT5odG1sYDxkaXYgc3R5bGU9XCJtYXJnaW46MTJweCAwXCI+PGRpdiBzdHlsZT1cImRpc3BsYXk6ZmxleDtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjtnYXA6OHB4XCI+PGI+JHtzdGF0ZX08L2I+PHNwYW4+JHt0b3RhbC50b0xvY2FsZVN0cmluZygpfSBtb2xlY3VsZXM8L3NwYW4+PC9kaXY+PGRpdiBzdHlsZT1cImRpc3BsYXk6ZmxleDtoZWlnaHQ6MzhweDt3aWR0aDoxMDAlO2JhY2tncm91bmQ6I2U4ZWRmMDtib3JkZXItcmFkaXVzOjRweDtvdmVyZmxvdzpoaWRkZW5cIj4ke2V4YW1wbGVHZW5lcy5tYXAoZz0+aHRtbGA8ZGl2IHRpdGxlPVwiJHtnLkdlbmV9OiAke2dbc3RhdGVdfSBtb2xlY3VsZXNcIiBzdHlsZT1cIndpZHRoOiR7Z1tzdGF0ZV0vTWF0aC5tYXgoMTAwMCwxMDAwKm11bHRpcGxpZXIpKjEwMH0lO2JhY2tncm91bmQ6JHtnLkNvbG91cn07Ym9yZGVyLXJpZ2h0OjFweCBzb2xpZCB3aGl0ZTtib3gtc2l6aW5nOmJvcmRlci1ib3hcIj48L2Rpdj5gKX08L2Rpdj48L2Rpdj5gKX08L2Rpdj5cbiAgPGRpdj48c3Ryb25nPjIuIFdoYXQgb3JkaW5hcnkgcmVsYXRpdmUgc2VxdWVuY2luZyBjYW4gc2VlPC9zdHJvbmc+PHA+RXhwZWN0ZWQgY29tcG9zaXRpb24gb2YgYSBmaXhlZCBsaWJyYXJ5IG9mIDEsMDAwIHJlYWRzLiBFYWNoIGJhciByZXByZXNlbnRzIDEwMCUgb2YgdGhlIHJlYWRzLjwvcD5cbiAgJHtbXCJCZWZvcmVcIixcIkFmdGVyXCJdLm1hcChzdGF0ZT0+aHRtbGA8ZGl2IHN0eWxlPVwibWFyZ2luOjEycHggMFwiPjxiPiR7c3RhdGV9PC9iPjxkaXYgc3R5bGU9XCJkaXNwbGF5OmZsZXg7aGVpZ2h0OjQycHg7d2lkdGg6MTAwJTtib3JkZXItcmFkaXVzOjRweDtvdmVyZmxvdzpoaWRkZW5cIj4ke2V4YW1wbGVHZW5lcy5tYXAoZz0+aHRtbGA8ZGl2IHRpdGxlPVwiJHtnLkdlbmV9OiAke2cuU2hhcmUqMTAwfSVcIiBzdHlsZT1cIndpZHRoOiR7Zy5TaGFyZSoxMDB9JTtiYWNrZ3JvdW5kOiR7Zy5Db2xvdXJ9O2NvbG9yOndoaXRlO2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OmNlbnRlcjtmb250LXNpemU6MTJweDtmb250LXdlaWdodDo2MDA7Ym9yZGVyLXJpZ2h0OjFweCBzb2xpZCB3aGl0ZTtib3gtc2l6aW5nOmJvcmRlci1ib3hcIj4ke2cuU2hhcmUqMTAwfSU8L2Rpdj5gKX08L2Rpdj48L2Rpdj5gKX08L2Rpdj5cbiAgPGRpdiBzdHlsZT1cImRpc3BsYXk6ZmxleDtmbGV4LXdyYXA6d3JhcDtnYXA6MTZweFwiPiR7ZXhhbXBsZUdlbmVzLm1hcChnPT5odG1sYDxzcGFuPjxzcGFuIHN0eWxlPVwiZGlzcGxheTppbmxpbmUtYmxvY2s7d2lkdGg6MTJweDtoZWlnaHQ6MTJweDtiYWNrZ3JvdW5kOiR7Zy5Db2xvdXJ9O21hcmdpbi1yaWdodDo2cHhcIj48L3NwYW4+JHtnLkdlbmV9PC9zcGFuPmApfTwvZGl2PlxuICA8dGFibGUgc3R5bGU9XCJ3aWR0aDoxMDAlO2ZvbnQtc2l6ZTowLjlyZW1cIj48dGhlYWQ+PHRyPjx0aD5HZW5lPC90aD48dGg+Uk5BIGJlZm9yZTwvdGg+PHRoPlJOQSBhZnRlcjwvdGg+PHRoPkV4cGVjdGVkIHJlYWRzIChib3RoKTwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT4ke2V4YW1wbGVHZW5lcy5tYXAoZz0+aHRtbGA8dHI+PHRkPiR7Zy5HZW5lfTwvdGQ+PHRkPiR7Zy5CZWZvcmV9PC90ZD48dGQ+JHtnLkFmdGVyfTwvdGQ+PHRkPiR7Zy5TaGFyZSoxMDAwfTwvdGQ+PC90cj5gKX08L3Rib2R5PjwvdGFibGU+XG4gIDxkaXYgY2xhc3M9XCJyZXNlYXJjaC1pbnRlcnByZXRhdGlvblwiPjxiPiR7bXVsdGlwbGllcj09PTE/XCJObyBiaW9sb2dpY2FsIGNoYW5nZVwiOmBUb3RhbCBSTkEgaXMgJHttdWx0aXBsaWVyfSB0aW1lcyBpdHMgb3JpZ2luYWwgbGV2ZWxgfS48L2I+IFRoZSBleHBlY3RlZCBzZXF1ZW5jaW5nIHByb3BvcnRpb25zIHJlbWFpbiAxMCUsIDIwJSBhbmQgNzAlLiBSZWxhdGl2ZSBzZXF1ZW5jaW5nIGFsb25lIGNhbm5vdCBkaXN0aW5ndWlzaCB0aGVzZSBzdGF0ZXMuPC9kaXY+XG48L2Rpdj5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygc2hhcmVkU0QgPSBJbnB1dHMucmFuZ2UoWzAsMC41XSx7dmFsdWU6MC4yNSxzdGVwOjAuMDEsbGFiZWw6XCJTaGFyZWQgc2NhbGUgdW5jZXJ0YWludHkgKGxvZzIgdW5pdHMpXCJ9KVxucHJlY2lzaW9uQ3VydmUgPSBBcnJheS5mcm9tKHtsZW5ndGg6MTAxfSwoXyxpKT0+e2NvbnN0IEc9TWF0aC5wb3coMTAsaS8yNSk7cmV0dXJuIFt7R2VuZXM6RyxTRDowLjIvTWF0aC5zcXJ0KEcpLE1vZGVsOlwiSW5kZXBlbmRlbnQgbm9pc2Ugb25seVwifSx7R2VuZXM6RyxTRDpNYXRoLnNxcnQoMC4wNC9HK3NoYXJlZFNEKioyKSxNb2RlbDpcIkluY2x1ZGluZyBzaGFyZWQgdW5jZXJ0YWludHlcIn1dfSkuZmxhdCgpXG5QbG90LnBsb3Qoe2hlaWdodDozMjAseDp7dHlwZTpcImxvZ1wiLGxhYmVsOlwiTnVtYmVyIG9mIGdlbmVzXCJ9LHk6e2xhYmVsOlwiVW5jZXJ0YWludHkgb2YgYXZlcmFnZSBsb2cyIGVmZmVjdFwiLGRvbWFpbjpbMCwwLjU1XX0sY29sb3I6e2xlZ2VuZDp0cnVlfSxtYXJrczpbUGxvdC5saW5lKHByZWNpc2lvbkN1cnZlLHt4OlwiR2VuZXNcIix5OlwiU0RcIixzdHJva2U6XCJNb2RlbFwiLHN0cm9rZVdpZHRoOjIuNSx0aXA6dHJ1ZX0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgYWxpZ25tZW50ID0gSW5wdXRzLnJhbmdlKFswLDAuOTVdLHt2YWx1ZTowLjUsc3RlcDowLjAxLGxhYmVsOlwiRnJhY3Rpb24gb2Ygc2lnbmFsIGluZm9ybWF0aW9uIGFsaWduZWQgd2l0aCBzY2FsZVwifSlcbnRyYWRlb2ZmID0gQXJyYXkuZnJvbSh7bGVuZ3RoOjEwMX0sKF8saSk9Pntjb25zdCBrPWkvNTtyZXR1cm4gW3tLOmssUmF0aW86MStrKmFsaWdubWVudCxNZXRob2Q6XCJJZ25vcmUgc2NhbGUgdW5jZXJ0YWludHlcIn0se0s6ayxSYXRpbzoxLygxLWFsaWdubWVudCksTWV0aG9kOlwiRnVsbHkgaW52YXJpYW50XCJ9LHtLOmssUmF0aW86KDEraykvKDErayooMS1hbGlnbm1lbnQpKSxNZXRob2Q6XCJTY2FsZS1hd2FyZSBvcHRpbXVtXCJ9XX0pLmZsYXQoKVxuUGxvdC5wbG90KHtoZWlnaHQ6MzMwLHg6e2xhYmVsOlwiU2NhbGUgdW5jZXJ0YWludHkgcmVsYXRpdmUgdG8gbWVhc3VyZW1lbnQgaW5mb3JtYXRpb25cIn0seTp7bGFiZWw6XCJWYXJpYW5jZSByZWxhdGl2ZSB0byBpZGVhbCBrbm93bi1zY2FsZSBlc3RpbWF0b3JcIn0sY29sb3I6e2xlZ2VuZDp0cnVlfSxtYXJrczpbUGxvdC5saW5lKHRyYWRlb2ZmLHt4OlwiS1wiLHk6XCJSYXRpb1wiLHN0cm9rZTpcIk1ldGhvZFwiLHN0cm9rZVdpZHRoOjIuNSx0aXA6dHJ1ZX0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJkb25vclN1bW1hcnkgPSBGaWxlQXR0YWNobWVudChcImRhdGEvZG9ub3ItdmFsaWRhdGlvbi1zdW1tYXJ5LmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxudmlld29mIGRvbm9yTWV0aG9kID0gSW5wdXRzLnNlbGVjdChbLi4ubmV3IFNldChkb25vclN1bW1hcnkubWFwKGQ9PmQuTWV0aG9kKSldLHtsYWJlbDpcIlNpZ25hdHVyZSBlc3RpbWF0b3JcIn0pXG5kb25vckN1cnZlID0gZG9ub3JTdW1tYXJ5LmZpbHRlcihkPT5kLk1ldGhvZD09PWRvbm9yTWV0aG9kICYmIGQuU2NhbGVTRD09PTApLmZsYXRNYXAoZD0+W3tMYW1iZGE6ZC5MYW1iZGEsRXJyb3I6ZC5STVNFLFR5cGU6XCJIZWxkLW91dCBSTVNFXCJ9LHtMYW1iZGE6ZC5MYW1iZGEsRXJyb3I6ZC5NZWFuUHJlZGljdGVkU0QsVHlwZTpcIk1vZGVsLWltcGxpZWQgcHJlZGljdGlvbiBTRFwifV0pXG5QbG90LnBsb3Qoe2hlaWdodDozNDAseDp7dHlwZTpcImxvZ1wiLGxhYmVsOlwiQ292YXJpYW5jZSByZWd1bGFyaXNhdGlvblwifSx5Ont0eXBlOlwibG9nXCIsbGFiZWw6XCJQcmVkaWN0aW9uIGVycm9yIG9yIHVuY2VydGFpbnR5IChsb2cgc2NhbGUpXCJ9LGNvbG9yOntsZWdlbmQ6dHJ1ZX0sbWFya3M6W1Bsb3QubGluZShkb25vckN1cnZlLHt4OlwiTGFtYmRhXCIseTpcIkVycm9yXCIsc3Ryb2tlOlwiVHlwZVwiLHN0cm9rZVdpZHRoOjIuNX0pLFBsb3QuZG90KGRvbm9yQ3VydmUse3g6XCJMYW1iZGFcIix5OlwiRXJyb3JcIixmaWxsOlwiVHlwZVwiLHI6NCx0aXA6dHJ1ZX0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgYWJ1bmRhbmNlUmF0aW8gPSBJbnB1dHMucmFuZ2UoWy01LDVdLHt2YWx1ZToyLHN0ZXA6MC4xLGxhYmVsOlwiQS9CIGxvZzIgZXhwcmVzc2lvbiByYXRpb1wifSlcbm1peHR1cmVDdXJ2ZSA9IEFycmF5LmZyb20oe2xlbmd0aDoyMDF9LChfLGkpPT57Y29uc3QgeD0tNStpLzIwO3JldHVybiB7eCx5Ok1hdGgubG9nMigoMyoyKip4KzEpLygyKip4KzMpKX19KVxubWl4dHVyZVBvaW50ID0gTWF0aC5sb2cyKCgzKjIqKmFidW5kYW5jZVJhdGlvKzEpLygyKiphYnVuZGFuY2VSYXRpbyszKSlcblBsb3QucGxvdCh7aGVpZ2h0OjMyMCx4OntsYWJlbDpcIkEvQiBsb2cyIGV4cHJlc3Npb24gcmF0aW9cIn0seTp7bGFiZWw6XCJDL0QgbG9nMiBleHByZXNzaW9uIHJhdGlvXCIsZG9tYWluOlstMS44LDEuOF19LG1hcmtzOltQbG90LnJ1bGVZKFstTWF0aC5sb2cyKDMpLE1hdGgubG9nMigzKV0se3N0cm9rZURhc2hhcnJheTpcIjUsNFwifSksUGxvdC5saW5lKG1peHR1cmVDdXJ2ZSx7eDpcInhcIix5OlwieVwiLHN0cm9rZTpcIiMxNjRFNjNcIixzdHJva2VXaWR0aDoyLjV9KSxQbG90LmRvdChbe3g6YWJ1bmRhbmNlUmF0aW8seTptaXh0dXJlUG9pbnR9XSx7eDpcInhcIix5OlwieVwiLGZpbGw6XCIjRDk3NzA2XCIscjo2LHRpcDp0cnVlfSldfSlcbmh0bWxgPHA+QS9CIHJhdGlvOiA8Yj4keygyKiphYnVuZGFuY2VSYXRpbykudG9GaXhlZCgyKX08L2I+LiBFeHBlY3RlZCBDL0QgcmF0aW86IDxiPiR7KDIqKm1peHR1cmVQb2ludCkudG9GaXhlZCgyKX08L2I+LiBNaXhpbmcgY29tcHJlc3NlcyBldmVuIHZlcnkgbGFyZ2UgZGlmZmVyZW5jZXMuPC9wPmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImV4dGVybmFsUmVzdWx0cyA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9zZXFjLWV4dGVybmFsLXBlcmZvcm1hbmNlLmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxudmlld29mIGV4dGVybmFsTGFiID0gSW5wdXRzLnNlbGVjdChbXCJBbGwgbGFib3JhdG9yaWVzXCIsXCJBR1JcIixcIkNOTFwiLFwiQ09IXCIsXCJOVlNcIl0se2xhYmVsOlwiVmFsaWRhdGlvbiBsYWJvcmF0b3J5XCJ9KVxuZXh0ZXJuYWxEaXNwbGF5ID0gZXh0ZXJuYWxMYWI9PT1cIkFsbCBsYWJvcmF0b3JpZXNcIiA/IEFycmF5LmZyb20oZDMuZ3JvdXAoZXh0ZXJuYWxSZXN1bHRzLGQ9PmQuTWV0aG9kKSwoW01ldGhvZCxyb3dzXSk9Pih7TWV0aG9kLEpvaW50Uk1TRTpNYXRoLnNxcnQoZDMubWVhbihyb3dzLGQ9PmQuSm9pbnRSTVNFKioyKSl9KSkgOiBleHRlcm5hbFJlc3VsdHMuZmlsdGVyKGQ9PmQuTGFib3JhdG9yeT09PWV4dGVybmFsTGFiKVxuUGxvdC5wbG90KHtoZWlnaHQ6MzAwLG1hcmdpbkxlZnQ6MTQ1LHg6e2xhYmVsOlwiUmVjb25zdHJ1Y3Rpb24gUk1TRSAobG93ZXIgaXMgYmV0dGVyKVwiLGRvbWFpbjpbMCwwLjJdfSxtYXJrczpbUGxvdC5iYXJYKGV4dGVybmFsRGlzcGxheSx7eDpcIkpvaW50Uk1TRVwiLHk6XCJNZXRob2RcIixzb3J0Ont5OlwieFwiLHJldmVyc2U6dHJ1ZX0sZmlsbDpkPT5kLk1ldGhvZC5pbmNsdWRlcyhcIk1peHR1cmVcIik/XCIjMEQ5NDg4XCI6XCIjNjQ3NDhCXCIsdGlwOnRydWV9KSxQbG90LnJ1bGVYKFswXSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImNhbGlicmF0aW9uID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3B1YmxpY2F0aW9uLWxhYm9yYXRvcnktY2FsaWJyYXRpb24uY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG5jYWxpYnJhdGlvblBvaW50cyA9IGNhbGlicmF0aW9uLmZsYXRNYXAoZD0+W3tMYWJvcmF0b3J5OmQuTGFib3JhdG9yeSxTY2FsZTpkLkxvY2FsU2NhbGVBLFNvdXJjZTpcIkh1bWFuIFJOQSBtaXh0dXJlXCJ9LHtMYWJvcmF0b3J5OmQuTGFib3JhdG9yeSxTY2FsZTpkLkVSQ0NTY2FsZUFCLFNvdXJjZTpcIlN5bnRoZXRpYyBSTkEgY29udHJvbHNcIn1dKVxuUGxvdC5wbG90KHtoZWlnaHQ6MzAwLG1hcmdpbkxlZnQ6NjAseDp7bGFiZWw6XCJFc3RpbWF0ZWQgQS9CIHNjYWxlXCIsZG9tYWluOlsxLDEuNV19LGNvbG9yOntsZWdlbmQ6dHJ1ZX0sbWFya3M6W1Bsb3QucnVsZVgoW2hbXCJGcm96ZW4gc2NhbGUgQUJcIl1dLHtzdHJva2U6XCIjNjQ3NDhCXCIsc3Ryb2tlRGFzaGFycmF5OlwiNSw0XCJ9KSxQbG90LmRvdChjYWxpYnJhdGlvblBvaW50cyx7eDpcIlNjYWxlXCIseTpcIkxhYm9yYXRvcnlcIixzdHJva2U6XCJTb3VyY2VcIixmaWxsOlwiU291cmNlXCIscjo1LHRpcDp0cnVlfSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImVyY2NPdmVyYWxsID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3NlcWMtZXJjYy1vdmVyYWxsLXBlcmZvcm1hbmNlLmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxuUGxvdC5wbG90KHtoZWlnaHQ6MzAwLG1hcmdpbkxlZnQ6MTI1LHg6e2xhYmVsOlwiTG9nMiByYXRpbyByZWNvbnN0cnVjdGlvbiBSTVNFXCJ9LGNvbG9yOntsZWdlbmQ6dHJ1ZX0sbWFya3M6W1Bsb3QuYmFyWChlcmNjT3ZlcmFsbCx7eDpcIlBvb2xlZFJNU0VcIix5OlwiTWV0aG9kXCIsZnk6XCJDb250cmFzdFwiLGZpbGw6XCJNZXRob2RcIix0aXA6dHJ1ZX0pLFBsb3QucnVsZVgoWzBdKV19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRocmVzaG9sZFJlc3VsdHMgPSBGaWxlQXR0YWNobWVudChcImRhdGEvc2VxYy1lcmNjLXRocmVzaG9sZC1zZW5zaXRpdml0eS5jc3ZcIikuY3N2KHt0eXBlZDp0cnVlfSlcbnZpZXdvZiB0aHJlc2hvbGRMYWIgPSBJbnB1dHMuc2VsZWN0KFsuLi5uZXcgU2V0KHRocmVzaG9sZFJlc3VsdHMubWFwKGQ9PmQuTGFib3JhdG9yeSkpXSx7bGFiZWw6XCJMYWJvcmF0b3J5XCJ9KVxuUGxvdC5wbG90KHtoZWlnaHQ6MjgwLHg6e3R5cGU6XCJsb2dcIixsYWJlbDpcIk1pbmltdW0gdHJhbnNjcmlwdCBjb3VudFwifSx5OntsYWJlbDpcIkVzdGltYXRlZCBBL0Igc2NhbGVcIixkb21haW46WzEuMSwxLjRdfSxtYXJrczpbUGxvdC5ydWxlWShbaFtcIkZyb3plbiBzY2FsZSBBQlwiXV0se3N0cm9rZURhc2hhcnJheTpcIjUsNFwifSksUGxvdC5saW5lKHRocmVzaG9sZFJlc3VsdHMuZmlsdGVyKGQ9PmQuTGFib3JhdG9yeT09PXRocmVzaG9sZExhYikse3g6XCJNaW5pbXVtQ291bnRcIix5OlwiU2NhbGVBQlwiLHN0cm9rZTpcIiMxNjRFNjNcIixzdHJva2VXaWR0aDoyLjV9KSxQbG90LmRvdCh0aHJlc2hvbGRSZXN1bHRzLmZpbHRlcihkPT5kLkxhYm9yYXRvcnk9PT10aHJlc2hvbGRMYWIpLHt4OlwiTWluaW11bUNvdW50XCIseTpcIlNjYWxlQUJcIixmaWxsOlwiIzE2NEU2M1wiLHI6NCx0aXA6dHJ1ZX0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTExIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicHJlcFJlc3VsdHMgPSBGaWxlQXR0YWNobWVudChcImRhdGEvc2VxYy1lcmNjLXByZXBhcmF0aW9uLXJlc3VsdHMuY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG5QbG90LnBsb3Qoe2hlaWdodDozMTAseDp7bGFiZWw6XCJMYWJvcmF0b3J5XCJ9LHk6e2xhYmVsOlwiRVJDQy1kZXJpdmVkIEEvQiBzY2FsZVwifSxjb2xvcjp7bGVnZW5kOnRydWV9LG1hcmtzOltQbG90LnJ1bGVZKFtoW1wiRnJvemVuIHNjYWxlIEFCXCJdXSx7c3Ryb2tlRGFzaGFycmF5OlwiNSw0XCJ9KSxQbG90LmRvdChwcmVwUmVzdWx0cyx7eDpcIkxhYm9yYXRvcnlcIix5OlwiU2NhbGVBQlwiLGZpbGw6XCJQcmVwYXJhdGlvblR5cGVcIixyOjUsdGlwOnRydWV9KV19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtdWx0aXBsaWVyJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3NoYXJlZFNEJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2FsaWdubWVudCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdkb25vck1ldGhvZCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdhYnVuZGFuY2VSYXRpbycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdleHRlcm5hbExhYicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd0aHJlc2hvbGRMYWInKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../papers/05-robust-genomic-inference";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+  const viewSource = window.document.getElementById('quarto-view-source') ||
+                     window.document.getElementById('quarto-code-tools-source');
+  if (viewSource) {
+    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+    viewSource.addEventListener("click", function(e) {
+      if (sourceUrl) {
+        // rstudio viewer pane
+        if (/\bcapabilities=\b/.test(window.location)) {
+          window.open(sourceUrl);
+        } else {
+          window.location.href = sourceUrl;
+        }
+      } else {
+        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+        modal.show();
+      }
+      return false;
+    });
+  }
+  function toggleCodeHandler(show) {
+    return function(e) {
+      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+      for (let i=0; i<detailsSrc.length; i++) {
+        const details = detailsSrc[i].parentElement;
+        if (show) {
+          details.open = true;
+        } else {
+          details.removeAttribute("open");
+        }
+      }
+      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+      const fromCls = show ? "hidden" : "unhidden";
+      const toCls = show ? "unhidden" : "hidden";
+      for (let i=0; i<cellCodeDivs.length; i++) {
+        const codeDiv = cellCodeDivs[i];
+        if (codeDiv.classList.contains(fromCls)) {
+          codeDiv.classList.remove(fromCls);
+          codeDiv.classList.add(toCls);
+        } 
+      }
+      return false;
+    }
+  }
+  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+  if (hideAllCode) {
+    hideAllCode.addEventListener("click", toggleCodeHandler(false));
+  }
+  const showAllCode = window.document.getElementById("quarto-show-all-code");
+  if (showAllCode) {
+    showAllCode.addEventListener("click", toggleCodeHandler(true));
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/weatherquant\.github\.io\/statistical-genomics\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb13" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "The Limits of Genomic Discovery"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Identifiability, artificial precision and the recovery of biological information through experimental design"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Jason West"</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: false</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Overview</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>Can a sequencing experiment become increasingly precise without becoming more informative about the biological question of interest? This investigation distinguishes three problems: missing measurement scale, uncertainty shared across genomic features, and the failure of fitted statistical precision to generalise to new observations. It then examines how known experimental mixtures can supply information missing from ordinary relative expression measurements.</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="in">headline = FileAttachment("data/publication-headline-results.csv").csv({typed:true})</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="in">h = Object.fromEntries(headline.map(d =&gt; [d.Metric,d.Value]))</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;div class="research-metrics"&gt;${[["External reconstruction error reduction",h["External improvement versus TMM"].toFixed(1)+"%","Compared with TMM"],["Calibration transfer penalty",h["External calibration penalty"].toFixed(3)+"%","Compared with local fitting"],["External RNA agreement",h["ERCC difference from frozen scale"].toFixed(2)+"%","Difference in aggregate scale estimates"],["Held-out error / model-implied SD",h["Maximum donor error understatement factor"].toFixed(0)+"×","Maximum observed ratio"]].map(([a,b,c])=&gt;html`&lt;div class="research-metric"&gt;&lt;div class="research-metric-label"&gt;${a}&lt;/div&gt;&lt;div class="research-metric-value"&gt;${b}&lt;/div&gt;&lt;div class="research-metric-detail"&gt;${c}&lt;/div&gt;&lt;/div&gt;`)}&lt;/div&gt;`</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>These are descriptive results from specific experiments, not universal performance guarantees. The laboratory validation concerns shared reference RNA materials, not independent patient populations.</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. The biological change we cannot see</span></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>Imagine three genes producing 100, 200 and 700 RNA molecules. If every gene doubles its output, the proportions remain 10%, 20% and 70%. A measurement that records only these proportions cannot distinguish the two biological states.</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>**Experiment.** Change the total RNA output and observe what happens to the expected sequencing composition.</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a><span class="in">viewof multiplier = Inputs.range([0.25,4],{value:2,step:0.25,label:"Total RNA multiplier"})</span></span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="in">exampleGenes = [100,200,700].map((v,i)=&gt;({Gene:`Gene ${i+1}`,Before:v,After:v*multiplier,Share:v/1000,Colour:["#164E63","#0D9488","#D97706"][i]}))</span></span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;div style="display:grid;gap:24px;margin:20px 0;color:inherit"&gt;</span></span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;div&gt;&lt;strong&gt;1. What is actually happening in the sample&lt;/strong&gt;&lt;p&gt;RNA molecules before and after the biological change. Both bars use the same scale.&lt;/p&gt;</span></span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a><span class="in">  ${[["Before",1000],["After",1000*multiplier]].map(([state,total])=&gt;html`&lt;div style="margin:12px 0"&gt;&lt;div style="display:flex;justify-content:space-between;gap:8px"&gt;&lt;b&gt;${state}&lt;/b&gt;&lt;span&gt;${total.toLocaleString()} molecules&lt;/span&gt;&lt;/div&gt;&lt;div style="display:flex;height:38px;width:100%;background:#e8edf0;border-radius:4px;overflow:hidden"&gt;${exampleGenes.map(g=&gt;html`&lt;div title="${g.Gene}: ${g[state]} molecules" style="width:${g[state]/Math.max(1000,1000*multiplier)*100}%;background:${g.Colour};border-right:1px solid white;box-sizing:border-box"&gt;&lt;/div&gt;`)}&lt;/div&gt;&lt;/div&gt;`)}&lt;/div&gt;</span></span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;div&gt;&lt;strong&gt;2. What ordinary relative sequencing can see&lt;/strong&gt;&lt;p&gt;Expected composition of a fixed library of 1,000 reads. Each bar represents 100% of the reads.&lt;/p&gt;</span></span>
+<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a><span class="in">  ${["Before","After"].map(state=&gt;html`&lt;div style="margin:12px 0"&gt;&lt;b&gt;${state}&lt;/b&gt;&lt;div style="display:flex;height:42px;width:100%;border-radius:4px;overflow:hidden"&gt;${exampleGenes.map(g=&gt;html`&lt;div title="${g.Gene}: ${g.Share*100}%" style="width:${g.Share*100}%;background:${g.Colour};color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-right:1px solid white;box-sizing:border-box"&gt;${g.Share*100}%&lt;/div&gt;`)}&lt;/div&gt;&lt;/div&gt;`)}&lt;/div&gt;</span></span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;div style="display:flex;flex-wrap:wrap;gap:16px"&gt;${exampleGenes.map(g=&gt;html`&lt;span&gt;&lt;span style="display:inline-block;width:12px;height:12px;background:${g.Colour};margin-right:6px"&gt;&lt;/span&gt;${g.Gene}&lt;/span&gt;`)}&lt;/div&gt;</span></span>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;table style="width:100%;font-size:0.9rem"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Gene&lt;/th&gt;&lt;th&gt;RNA before&lt;/th&gt;&lt;th&gt;RNA after&lt;/th&gt;&lt;th&gt;Expected reads (both)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${exampleGenes.map(g=&gt;html`&lt;tr&gt;&lt;td&gt;${g.Gene}&lt;/td&gt;&lt;td&gt;${g.Before}&lt;/td&gt;&lt;td&gt;${g.After}&lt;/td&gt;&lt;td&gt;${g.Share*1000}&lt;/td&gt;&lt;/tr&gt;`)}&lt;/tbody&gt;&lt;/table&gt;</span></span>
+<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;div class="research-interpretation"&gt;&lt;b&gt;${multiplier===1?"No biological change":`Total RNA is ${multiplier} times its original level`}.&lt;/b&gt; The expected sequencing proportions remain 10%, 20% and 70%. Relative sequencing alone cannot distinguish these states.&lt;/div&gt;</span></span>
+<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/div&gt;`</span></span>
+<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a>The upper bars show the actual number of molecules, using a common scale within each comparison. The lower bars show what a fixed-depth sequencing experiment would measure: the same expected composition in both samples. Actual read counts fluctuate through sampling; the expected counts shown here are illustrative. Even increasing sequencing depth cannot identify the missing common scale under this ideal relative sampling model.</span>
+<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mathematical formulation</span></span>
+<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a>Let $A_{gj}&gt;0$ denote measurable abundance of gene $g$ in sample $j$, and $S_j=\sum_g A_{gj}$. Under an ideal relative sampling model,</span>
+<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a>$$p_{gj}=A_{gj}/S_j,\qquad K_j\mid N_j\sim\operatorname{Multinomial}(N_j,p_j).$$</span>
+<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a>For any positive $c_j$, replacing $A_{gj}$ with $c_j A_{gj}$ leaves the likelihood unchanged. Absolute abundance is therefore not identified by this likelihood. For two samples, the absolute log fold change satisfies</span>
+<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a>$$\beta_g=\theta_g+\delta,\qquad \theta_g=\log_2(p_{g1}/p_{g0}),\quad \delta=\log_2(S_1/S_0).$$</span>
+<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a>If external information restricts $\delta$ to $<span class="co">[</span><span class="ot">L,U</span><span class="co">]</span>$, the identified set for $\beta_g$ is $<span class="co">[</span><span class="ot">\theta_g+L,\theta_g+U</span><span class="co">]</span>$. This is an identification interval, not a confidence interval. Sampling uncertainty must be added separately. Contrasts $\beta_g-\beta_h$ eliminate the unknown common scale.</span>
+<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. When more information creates false confidence</span></span>
+<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a>A thousand measurements can share the same systematic error. Averaging reduces independent noise, but cannot average away an error common to every measurement.</span>
+<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-74"><a href="#cb13-74" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-75"><a href="#cb13-75" aria-hidden="true" tabindex="-1"></a><span class="in">viewof sharedSD = Inputs.range([0,0.5],{value:0.25,step:0.01,label:"Shared scale uncertainty (log2 units)"})</span></span>
+<span id="cb13-76"><a href="#cb13-76" aria-hidden="true" tabindex="-1"></a><span class="in">precisionCurve = Array.from({length:101},(_,i)=&gt;{const G=Math.pow(10,i/25);return [{Genes:G,SD:0.2/Math.sqrt(G),Model:"Independent noise only"},{Genes:G,SD:Math.sqrt(0.04/G+sharedSD**2),Model:"Including shared uncertainty"}]}).flat()</span></span>
+<span id="cb13-77"><a href="#cb13-77" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:320,x:{type:"log",label:"Number of genes"},y:{label:"Uncertainty of average log2 effect",domain:[0,0.55]},color:{legend:true},marks:[Plot.line(precisionCurve,{x:"Genes",y:"SD",stroke:"Model",strokeWidth:2.5,tip:true})]})</span></span>
+<span id="cb13-78"><a href="#cb13-78" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-79"><a href="#cb13-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-80"><a href="#cb13-80" aria-hidden="true" tabindex="-1"></a>Here the independent measurement noise is fixed at 0.20 log2 units. The adjustable shared component is illustrative, not estimated from a clinical cohort.</span>
+<span id="cb13-81"><a href="#cb13-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-82"><a href="#cb13-82" aria-hidden="true" tabindex="-1"></a>For an error vector $\epsilon+u\mathbf 1$, with independent $u$ of variance $\tau^2$ and $\operatorname{Cov}(\epsilon)=\Sigma$,</span>
+<span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-84"><a href="#cb13-84" aria-hidden="true" tabindex="-1"></a>$$V=\Sigma+\tau^2\mathbf 1\mathbf 1^T.$$</span>
+<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a>When $\Sigma=\sigma^2 I$, the common direction has eigenvalue $\sigma^2+G\tau^2$ and the other $G-1$ directions have eigenvalue $\sigma^2$. The variance of the equal-weight mean is $\sigma^2/G+\tau^2$. The second term persists even as the number of genes grows without bound.</span>
+<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. The mathematical price of robustness</span></span>
+<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a>A genomic signature can be made insensitive to a common scale shift by requiring its weights to sum to zero. But this may discard genuine biological information aligned with the common direction. The appropriate trade-off depends on how much information lies in that direction and how uncertain the scale is.</span>
+<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a>Let $\mu$ be a specified signal vector and $\Sigma$ positive definite. Consider weights satisfying $w^T\mu=1$. Define</span>
+<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-94"><a href="#cb13-94" aria-hidden="true" tabindex="-1"></a>$$A=\mu^T\Sigma^{-1}\mu,\quad B=\mu^T\Sigma^{-1}\mathbf1,\quad C=\mathbf1^T\Sigma^{-1}\mathbf1,\quad r=B^2/(AC).$$</span>
+<span id="cb13-95"><a href="#cb13-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-96"><a href="#cb13-96" aria-hidden="true" tabindex="-1"></a>The conventional minimum-variance weights are $w_C=\Sigma^{-1}\mu/A$. With the additional constraint $w^T\mathbf1=0$, the optimal weights are</span>
+<span id="cb13-97"><a href="#cb13-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-98"><a href="#cb13-98" aria-hidden="true" tabindex="-1"></a>$$w_I=\frac{\Sigma^{-1}(\mu-(B/C)\mathbf1)}{A-B^2/C}.$$</span>
+<span id="cb13-99"><a href="#cb13-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-100"><a href="#cb13-100" aria-hidden="true" tabindex="-1"></a>For $r&lt;1$, their variance is $1/<span class="co">[</span><span class="ot">A(1-r)</span><span class="co">]</span>$. If $r=1$, a unit-response invariant signature is infeasible. Under the shared random-error model, the scale-aware optimum is $V^{-1}\mu/(\mu^TV^{-1}\mu)$. Applying the Sherman–Morrison identity and defining $\kappa=\tau^2 C$ gives the variance ratios relative to the conventional variance in the absence of scale error:</span>
+<span id="cb13-101"><a href="#cb13-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-102"><a href="#cb13-102" aria-hidden="true" tabindex="-1"></a>$$R_C=1+\kappa r,\quad R_I=\frac1{1-r},\quad R_* =\frac{1+\kappa}{1+\kappa(1-r)}.$$</span>
+<span id="cb13-103"><a href="#cb13-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-106"><a href="#cb13-106" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-107"><a href="#cb13-107" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-108"><a href="#cb13-108" aria-hidden="true" tabindex="-1"></a><span class="in">viewof alignment = Inputs.range([0,0.95],{value:0.5,step:0.01,label:"Fraction of signal information aligned with scale"})</span></span>
+<span id="cb13-109"><a href="#cb13-109" aria-hidden="true" tabindex="-1"></a><span class="in">tradeoff = Array.from({length:101},(_,i)=&gt;{const k=i/5;return [{K:k,Ratio:1+k*alignment,Method:"Ignore scale uncertainty"},{K:k,Ratio:1/(1-alignment),Method:"Fully invariant"},{K:k,Ratio:(1+k)/(1+k*(1-alignment)),Method:"Scale-aware optimum"}]}).flat()</span></span>
+<span id="cb13-110"><a href="#cb13-110" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:330,x:{label:"Scale uncertainty relative to measurement information"},y:{label:"Variance relative to ideal known-scale estimator"},color:{legend:true},marks:[Plot.line(tradeoff,{x:"K",y:"Ratio",stroke:"Method",strokeWidth:2.5,tip:true})]})</span></span>
+<span id="cb13-111"><a href="#cb13-111" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-112"><a href="#cb13-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-113"><a href="#cb13-113" aria-hidden="true" tabindex="-1"></a>For $0&lt;r&lt;1$, the conventional and invariant strategies break even at $\kappa=1/(1-r)$. Partial invariance is optimal under the specified covariance model. Its advantage is conditional on knowing the signal and covariance; estimating them introduces additional uncertainty.</span>
+<span id="cb13-114"><a href="#cb13-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-115"><a href="#cb13-115" aria-hidden="true" tabindex="-1"></a>The relative variance reduction of the scale-aware optimum compared with the better of the two fixed strategies is largest at their crossing for fixed $r$. Another useful comparison is the gain relative to the conventional estimator, $1-R_*/R_C=\kappa^2r(1-r)/(1+\kappa+\kappa^2r(1-r))$, maximised over $r$ at one-half. These are algebraic results, not claims of new statistical methodology.</span>
+<span id="cb13-116"><a href="#cb13-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-117"><a href="#cb13-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Testing precision against real donor data</span></span>
+<span id="cb13-118"><a href="#cb13-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-119"><a href="#cb13-119" aria-hidden="true" tabindex="-1"></a>The Bioconductor airway dataset contains paired treated and untreated airway smooth muscle RNA sequencing measurements from four donors. After filtering, the full covariance experiment retained 15,926 genes. A covariance matrix estimated from four centred donor profiles has rank at most three, despite containing more than 126 million distinct entries.</span>
+<span id="cb13-120"><a href="#cb13-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-121"><a href="#cb13-121" aria-hidden="true" tabindex="-1"></a>Regularisation makes the matrix invertible but does not create new independent donor observations. For centred response matrix $X$ and positive diagonal target $D$, we use</span>
+<span id="cb13-122"><a href="#cb13-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-123"><a href="#cb13-123" aria-hidden="true" tabindex="-1"></a>$$\widehat\Sigma_\lambda=(1-\lambda)XX^T/(n-1)+\lambda D.$$</span>
+<span id="cb13-124"><a href="#cb13-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-125"><a href="#cb13-125" aria-hidden="true" tabindex="-1"></a>The Woodbury identity reduces inversion to a small donor-dimensional system. With $U=\sqrt{(1-\lambda)/(n-1)}X$ and $D_\lambda=\lambda D$,</span>
+<span id="cb13-126"><a href="#cb13-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-127"><a href="#cb13-127" aria-hidden="true" tabindex="-1"></a>$$\widehat\Sigma_\lambda^{-1}=D_\lambda^{-1}-D_\lambda^{-1}U(I+U^TD_\lambda^{-1}U)^{-1}U^TD_\lambda^{-1}.$$</span>
+<span id="cb13-128"><a href="#cb13-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-129"><a href="#cb13-129" aria-hidden="true" tabindex="-1"></a>In whitened coordinates, directions in the empirical covariance null space have regularised variance proportional to $\lambda$. If the fitted signal projects into those directions, model-implied information can diverge as regularisation vanishes. This is not evidence that biological variability vanishes.</span>
+<span id="cb13-130"><a href="#cb13-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-131"><a href="#cb13-131" aria-hidden="true" tabindex="-1"></a><span class="fu">### Held-out donor experiment</span></span>
+<span id="cb13-132"><a href="#cb13-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-133"><a href="#cb13-133" aria-hidden="true" tabindex="-1"></a>Each donor was excluded in turn. Filtering, reference normalisation, signal estimation and covariance fitting used the remaining three donors. Weights were normalised to give a training mean score of one. The held-out score was then compared with one. The four folds overlap and do not constitute four independent validation studies.</span>
+<span id="cb13-134"><a href="#cb13-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-137"><a href="#cb13-137" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-138"><a href="#cb13-138" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-139"><a href="#cb13-139" aria-hidden="true" tabindex="-1"></a><span class="in">donorSummary = FileAttachment("data/donor-validation-summary.csv").csv({typed:true})</span></span>
+<span id="cb13-140"><a href="#cb13-140" aria-hidden="true" tabindex="-1"></a><span class="in">viewof donorMethod = Inputs.select([...new Set(donorSummary.map(d=&gt;d.Method))],{label:"Signature estimator"})</span></span>
+<span id="cb13-141"><a href="#cb13-141" aria-hidden="true" tabindex="-1"></a><span class="in">donorCurve = donorSummary.filter(d=&gt;d.Method===donorMethod &amp;&amp; d.ScaleSD===0).flatMap(d=&gt;[{Lambda:d.Lambda,Error:d.RMSE,Type:"Held-out RMSE"},{Lambda:d.Lambda,Error:d.MeanPredictedSD,Type:"Model-implied prediction SD"}])</span></span>
+<span id="cb13-142"><a href="#cb13-142" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:340,x:{type:"log",label:"Covariance regularisation"},y:{type:"log",label:"Prediction error or uncertainty (log scale)"},color:{legend:true},marks:[Plot.line(donorCurve,{x:"Lambda",y:"Error",stroke:"Type",strokeWidth:2.5}),Plot.dot(donorCurve,{x:"Lambda",y:"Error",fill:"Type",r:4,tip:true})]})</span></span>
+<span id="cb13-143"><a href="#cb13-143" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-144"><a href="#cb13-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-145"><a href="#cb13-145" aria-hidden="true" tabindex="-1"></a>The conventional held-out RMSE remains near 0.155 across the regularisation grid, whereas its plug-in prediction SD falls from approximately 0.00319 to 0.00032. The largest ratio of held-out RMSE to model-implied SD is approximately 485. This compares two different quantities: empirical error around the training target and a fixed-weight prediction approximation that ignores weight estimation. It is a diagnostic of overconfidence in this fitted procedure, not a population estimate of uncertainty miscalibration. Scale-invariant signatures have similar held-out errors in this small dataset; there is no demonstrated predictive advantage here.</span>
+<span id="cb13-146"><a href="#cb13-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-147"><a href="#cb13-147" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Recovering missing information through experimental design</span></span>
+<span id="cb13-148"><a href="#cb13-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-149"><a href="#cb13-149" aria-hidden="true" tabindex="-1"></a>The SEQC reference materials contain two RNA sources, A and B, and two mixtures, C and D, with nominal proportions 75:25 and 25:75. Unlike an ordinary comparison of two samples, these mixtures provide additional equations linking the measurements.</span>
+<span id="cb13-150"><a href="#cb13-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-151"><a href="#cb13-151" aria-hidden="true" tabindex="-1"></a>For ideal linear mixing, $a_g,b_g$ are measurable abundances per common input unit and</span>
+<span id="cb13-152"><a href="#cb13-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-153"><a href="#cb13-153" aria-hidden="true" tabindex="-1"></a>$$c_g=(3a_g+b_g)/4,\qquad d_g=(a_g+3b_g)/4.$$</span>
+<span id="cb13-154"><a href="#cb13-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-155"><a href="#cb13-155" aria-hidden="true" tabindex="-1"></a>Consequently, if $x=\log_2(a_g/b_g)$,</span>
+<span id="cb13-156"><a href="#cb13-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-157"><a href="#cb13-157" aria-hidden="true" tabindex="-1"></a>$$f(x)=\log_2\frac{3\,2^x+1}{2^x+3},\qquad -\log_2 3&lt;f(x)&lt;\log_2 3.$$</span>
+<span id="cb13-158"><a href="#cb13-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-161"><a href="#cb13-161" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-162"><a href="#cb13-162" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-163"><a href="#cb13-163" aria-hidden="true" tabindex="-1"></a><span class="in">viewof abundanceRatio = Inputs.range([-5,5],{value:2,step:0.1,label:"A/B log2 expression ratio"})</span></span>
+<span id="cb13-164"><a href="#cb13-164" aria-hidden="true" tabindex="-1"></a><span class="in">mixtureCurve = Array.from({length:201},(_,i)=&gt;{const x=-5+i/20;return {x,y:Math.log2((3*2**x+1)/(2**x+3))}})</span></span>
+<span id="cb13-165"><a href="#cb13-165" aria-hidden="true" tabindex="-1"></a><span class="in">mixturePoint = Math.log2((3*2**abundanceRatio+1)/(2**abundanceRatio+3))</span></span>
+<span id="cb13-166"><a href="#cb13-166" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:320,x:{label:"A/B log2 expression ratio"},y:{label:"C/D log2 expression ratio",domain:[-1.8,1.8]},marks:[Plot.ruleY([-Math.log2(3),Math.log2(3)],{strokeDasharray:"5,4"}),Plot.line(mixtureCurve,{x:"x",y:"y",stroke:"#164E63",strokeWidth:2.5}),Plot.dot([{x:abundanceRatio,y:mixturePoint}],{x:"x",y:"y",fill:"#D97706",r:6,tip:true})]})</span></span>
+<span id="cb13-167"><a href="#cb13-167" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;p&gt;A/B ratio: &lt;b&gt;${(2**abundanceRatio).toFixed(2)}&lt;/b&gt;. Expected C/D ratio: &lt;b&gt;${(2**mixturePoint).toFixed(2)}&lt;/b&gt;. Mixing compresses even very large differences.&lt;/p&gt;`</span></span>
+<span id="cb13-168"><a href="#cb13-168" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-169"><a href="#cb13-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-170"><a href="#cb13-170" aria-hidden="true" tabindex="-1"></a><span class="fu">### Identification and estimation</span></span>
+<span id="cb13-171"><a href="#cb13-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-172"><a href="#cb13-172" aria-hidden="true" tabindex="-1"></a>Let $p_A,p_B,p_C,p_D$ denote endogenous count proportions and let $s=S_A/S_B$. Under ideal common-response mixing,</span>
+<span id="cb13-173"><a href="#cb13-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-174"><a href="#cb13-174" aria-hidden="true" tabindex="-1"></a>$$p_C=\frac{3s p_A+p_B}{3s+1},\qquad p_D=\frac{s p_A+3p_B}{s+3}.$$</span>
+<span id="cb13-175"><a href="#cb13-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-176"><a href="#cb13-176" aria-hidden="true" tabindex="-1"></a>We estimate one positive parameter by minimising the sum of squared log2 reconstruction residuals for C and D over training genes. With $S_B=1$, the implied scales are $(s,1,(3s+1)/4,(s+3)/4)$. This imposes the mixture relationship on the total measurable scale as well as the individual gene abundances.</span>
+<span id="cb13-177"><a href="#cb13-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-178"><a href="#cb13-178" aria-hidden="true" tabindex="-1"></a>A related two-offset formulation compares observed log ratios $x_g,y_g$ through residuals $y_g+\delta_{CD}-f(x_g+\delta_{AB})$. Its local Jacobian has rows $(-f'(x_g+\delta_{AB}),1)$, where</span>
+<span id="cb13-179"><a href="#cb13-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-180"><a href="#cb13-180" aria-hidden="true" tabindex="-1"></a>$$f'(x)=\frac{8\,2^x}{(3\,2^x+1)(2^x+3)}.$$</span>
+<span id="cb13-181"><a href="#cb13-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-182"><a href="#cb13-182" aria-hidden="true" tabindex="-1"></a>For positive weights $w_g$, the determinant of the weighted Gram matrix is $(\sum_g w_g)^2\operatorname{Var}_w(f')$. Diverse expression ratios, not simply more genes, supply local identifying information. This diagnostic concerns the two-offset model, not a confidence interval for the fitted one-parameter estimator.</span>
+<span id="cb13-183"><a href="#cb13-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-184"><a href="#cb13-184" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Does the calibration transfer?</span></span>
+<span id="cb13-185"><a href="#cb13-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-186"><a href="#cb13-186" aria-hidden="true" tabindex="-1"></a>The development experiment used BGI and MAY, with 11,566 training genes and 4,958 held-out genes. The geometric mean of the two fitted scales was frozen before evaluating AGR, CNL, COH and NVS. The common external evaluation universe retained 4,853 held-out genes. All laboratories used the same underlying reference materials.</span>
+<span id="cb13-187"><a href="#cb13-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-190"><a href="#cb13-190" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-191"><a href="#cb13-191" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-192"><a href="#cb13-192" aria-hidden="true" tabindex="-1"></a><span class="in">externalResults = FileAttachment("data/seqc-external-performance.csv").csv({typed:true})</span></span>
+<span id="cb13-193"><a href="#cb13-193" aria-hidden="true" tabindex="-1"></a><span class="in">viewof externalLab = Inputs.select(["All laboratories","AGR","CNL","COH","NVS"],{label:"Validation laboratory"})</span></span>
+<span id="cb13-194"><a href="#cb13-194" aria-hidden="true" tabindex="-1"></a><span class="in">externalDisplay = externalLab==="All laboratories" ? Array.from(d3.group(externalResults,d=&gt;d.Method),([Method,rows])=&gt;({Method,JointRMSE:Math.sqrt(d3.mean(rows,d=&gt;d.JointRMSE**2))})) : externalResults.filter(d=&gt;d.Laboratory===externalLab)</span></span>
+<span id="cb13-195"><a href="#cb13-195" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:300,marginLeft:145,x:{label:"Reconstruction RMSE (lower is better)",domain:[0,0.2]},marks:[Plot.barX(externalDisplay,{x:"JointRMSE",y:"Method",sort:{y:"x",reverse:true},fill:d=&gt;d.Method.includes("Mixture")?"#0D9488":"#64748B",tip:true}),Plot.ruleX([0])]})</span></span>
+<span id="cb13-196"><a href="#cb13-196" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-197"><a href="#cb13-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-198"><a href="#cb13-198" aria-hidden="true" tabindex="-1"></a>The frozen calibration reduces pooled reconstruction RMSE by 55.21% relative to TMM, 30.06% relative to total count and 56.47% relative to median of ratios. Its pooled error is only 0.134% higher than the locally fitted mixture calibration. CNL exhibits larger residual errors than the other validation laboratories, despite a similar local scale estimate. This is evidence that a common correction cannot remove all measurement discrepancies.</span>
+<span id="cb13-199"><a href="#cb13-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-202"><a href="#cb13-202" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-203"><a href="#cb13-203" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-204"><a href="#cb13-204" aria-hidden="true" tabindex="-1"></a><span class="in">calibration = FileAttachment("data/publication-laboratory-calibration.csv").csv({typed:true})</span></span>
+<span id="cb13-205"><a href="#cb13-205" aria-hidden="true" tabindex="-1"></a><span class="in">calibrationPoints = calibration.flatMap(d=&gt;[{Laboratory:d.Laboratory,Scale:d.LocalScaleA,Source:"Human RNA mixture"},{Laboratory:d.Laboratory,Scale:d.ERCCScaleAB,Source:"Synthetic RNA controls"}])</span></span>
+<span id="cb13-206"><a href="#cb13-206" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:300,marginLeft:60,x:{label:"Estimated A/B scale",domain:[1,1.5]},color:{legend:true},marks:[Plot.ruleX([h["Frozen scale AB"]],{stroke:"#64748B",strokeDasharray:"5,4"}),Plot.dot(calibrationPoints,{x:"Scale",y:"Laboratory",stroke:"Source",fill:"Source",r:5,tip:true})]})</span></span>
+<span id="cb13-207"><a href="#cb13-207" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-208"><a href="#cb13-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-209"><a href="#cb13-209" aria-hidden="true" tabindex="-1"></a>The dashed line is the frozen estimate of 1.242144. Local human-RNA estimates across the four validation laboratories differ from it by at most 2.23%. Conventional normalisation in the development laboratories instead produced scale estimates near 0.8. The comparison evaluates compatibility with the known mixture relationships, not absolute transcription per cell or universal superiority for differential expression.</span>
+<span id="cb13-210"><a href="#cb13-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-211"><a href="#cb13-211" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. An external synthetic RNA benchmark</span></span>
+<span id="cb13-212"><a href="#cb13-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-213"><a href="#cb13-213" aria-hidden="true" tabindex="-1"></a>The ERCC reference table contains 92 synthetic transcripts with known concentration ratios, including four groups of 23. The human-gene estimator did not use their counts. Under the assumed spike-in assignment and equal relative dosing, the expected log2 ratio minus the observed endogenous-depth-normalised log2 ratio estimates a common scale offset. We use the median across transcripts with at least 100 counts in each relevant sample.</span>
+<span id="cb13-214"><a href="#cb13-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-217"><a href="#cb13-217" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-218"><a href="#cb13-218" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-219"><a href="#cb13-219" aria-hidden="true" tabindex="-1"></a><span class="in">erccOverall = FileAttachment("data/seqc-ercc-overall-performance.csv").csv({typed:true})</span></span>
+<span id="cb13-220"><a href="#cb13-220" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:300,marginLeft:125,x:{label:"Log2 ratio reconstruction RMSE"},color:{legend:true},marks:[Plot.barX(erccOverall,{x:"PooledRMSE",y:"Method",fy:"Contrast",fill:"Method",tip:true}),Plot.ruleX([0])]})</span></span>
+<span id="cb13-221"><a href="#cb13-221" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-222"><a href="#cb13-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-223"><a href="#cb13-223" aria-hidden="true" tabindex="-1"></a>The geometric mean ERCC scale across six laboratories is 1.274720, 2.62% above the frozen human-gene estimate. The median absolute laboratory difference is 4.80%. The frozen calibration improves ERCC ratio reconstruction relative to total count in all six laboratories and both contrasts, reducing pooled RMSE by 54.75% for A/B and 42.75% for C/D. The ERCC-fitted comparator is an in-sample descriptive benchmark.</span>
+<span id="cb13-224"><a href="#cb13-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-225"><a href="#cb13-225" aria-hidden="true" tabindex="-1"></a><span class="fu">### Is the agreement sensitive to transcript abundance?</span></span>
+<span id="cb13-226"><a href="#cb13-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-229"><a href="#cb13-229" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-230"><a href="#cb13-230" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-231"><a href="#cb13-231" aria-hidden="true" tabindex="-1"></a><span class="in">thresholdResults = FileAttachment("data/seqc-ercc-threshold-sensitivity.csv").csv({typed:true})</span></span>
+<span id="cb13-232"><a href="#cb13-232" aria-hidden="true" tabindex="-1"></a><span class="in">viewof thresholdLab = Inputs.select([...new Set(thresholdResults.map(d=&gt;d.Laboratory))],{label:"Laboratory"})</span></span>
+<span id="cb13-233"><a href="#cb13-233" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:280,x:{type:"log",label:"Minimum transcript count"},y:{label:"Estimated A/B scale",domain:[1.1,1.4]},marks:[Plot.ruleY([h["Frozen scale AB"]],{strokeDasharray:"5,4"}),Plot.line(thresholdResults.filter(d=&gt;d.Laboratory===thresholdLab),{x:"MinimumCount",y:"ScaleAB",stroke:"#164E63",strokeWidth:2.5}),Plot.dot(thresholdResults.filter(d=&gt;d.Laboratory===thresholdLab),{x:"MinimumCount",y:"ScaleAB",fill:"#164E63",r:4,tip:true})]})</span></span>
+<span id="cb13-234"><a href="#cb13-234" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-235"><a href="#cb13-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-236"><a href="#cb13-236" aria-hidden="true" tabindex="-1"></a>Within each laboratory, the maximum-to-minimum scale difference across thresholds 10–1,000 is below 0.8%. Preparation-level variability is more substantial.</span>
+<span id="cb13-237"><a href="#cb13-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-240"><a href="#cb13-240" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb13-241"><a href="#cb13-241" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb13-242"><a href="#cb13-242" aria-hidden="true" tabindex="-1"></a><span class="in">prepResults = FileAttachment("data/seqc-ercc-preparation-results.csv").csv({typed:true})</span></span>
+<span id="cb13-243"><a href="#cb13-243" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:310,x:{label:"Laboratory"},y:{label:"ERCC-derived A/B scale"},color:{legend:true},marks:[Plot.ruleY([h["Frozen scale AB"]],{strokeDasharray:"5,4"}),Plot.dot(prepResults,{x:"Laboratory",y:"ScaleAB",fill:"PreparationType",r:5,tip:true})]})</span></span>
+<span id="cb13-244"><a href="#cb13-244" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-245"><a href="#cb13-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-246"><a href="#cb13-246" aria-hidden="true" tabindex="-1"></a>The three available replicate-5 estimates exceed their corresponding replicate 1–4 medians. Their preparation provenance and the exact spike-in dosing protocol require further documentary verification. We therefore interpret the ERCC comparison as conditional corroboration, not an independently certified absolute scale measurement. The six laboratories share reference materials and the ERCC and endogenous measurements share sequencing and library preparation processes.</span>
+<span id="cb13-247"><a href="#cb13-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-248"><a href="#cb13-248" aria-hidden="true" tabindex="-1"></a><span class="fu">## 8. Implications for genomic research</span></span>
+<span id="cb13-249"><a href="#cb13-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-250"><a href="#cb13-250" aria-hidden="true" tabindex="-1"></a>The central distinction is between sampling precision, identification and generalisation. More reads can reduce sampling noise. More features can improve a well-specified estimator, but cannot remove common uncertainty and may worsen overfitting when independent biological observations are scarce. Experimental constraints can identify otherwise missing parameters if the measurement model is appropriate.</span>
+<span id="cb13-251"><a href="#cb13-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-252"><a href="#cb13-252" aria-hidden="true" tabindex="-1"></a>For future experiments, the relevant design question is which additional observations resolve the dominant uncertainty: more reads, independent biological replicates, calibrated controls or known mixture relationships. These interventions are not interchangeable.</span>
+<span id="cb13-253"><a href="#cb13-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-254"><a href="#cb13-254" aria-hidden="true" tabindex="-1"></a>The present analysis is limited by the four-donor airway dataset, shared reference materials, correlated genes, count-based eligibility selection, measurement error in all mixture profiles, and the absence of a formal uncertainty model for the scale estimator. The mixture objective uses equal gene weights and pooled counts; alternative losses, replicate-aware errors-in-variables models and simultaneous inference are future research directions. No claim of methodological priority is made. The findings do not establish clinical utility or absolute RNA output per cell.</span>
+<span id="cb13-255"><a href="#cb13-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-256"><a href="#cb13-256" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducibility</span></span>
+<span id="cb13-257"><a href="#cb13-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-258"><a href="#cb13-258" aria-hidden="true" tabindex="-1"></a>Nine R scripts in <span class="in">`analysis/`</span> generate the mathematical audits, airway analyses, SEQC calibration experiments and publication data. The <span class="co">[</span><span class="ot">publication manifest</span><span class="co">](data/publication-manifest.csv)</span> records the exported CSV files and checksums. The <span class="co">[</span><span class="ot">validation checks</span><span class="co">](data/publication-validation.csv)</span> document 13 successful computational consistency checks; these are not independent scientific peer review. <span class="co">[</span><span class="ot">Session information</span><span class="co">](data/session-info.txt)</span> records the R environment. Individual gene-level results remain in the computational outputs rather than the browser assets.</span>
+<span id="cb13-259"><a href="#cb13-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-260"><a href="#cb13-260" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data sources and methodological context</span></span>
+<span id="cb13-261"><a href="#cb13-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-262"><a href="#cb13-262" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Himes BE et al. (2014). RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells. *PLOS ONE*. <span class="co">[</span><span class="ot">doi:10.1371/journal.pone.0099625</span><span class="co">](https://doi.org/10.1371/journal.pone.0099625)</span>.</span>
+<span id="cb13-263"><a href="#cb13-263" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SEQC/MAQC-III Consortium (2014). A comprehensive assessment of RNA-seq accuracy, reproducibility and information content by the Sequencing Quality Control Consortium. *Nature Biotechnology*. <span class="co">[</span><span class="ot">Article</span><span class="co">](https://pmc.ncbi.nlm.nih.gov/articles/PMC4321899/)</span>.</span>
+<span id="cb13-264"><a href="#cb13-264" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Bioconductor <span class="co">[</span><span class="ot">airway</span><span class="co">](https://bioconductor.org/packages/airway/)</span> and <span class="co">[</span><span class="ot">seqc</span><span class="co">](https://bioconductor.org/packages/seqc/)</span> data packages.</span>
+<span id="cb13-265"><a href="#cb13-265" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Robinson MD and Oshlack A (2010). A scaling normalization method for differential expression analysis of RNA-seq data. *Genome Biology*. <span class="co">[</span><span class="ot">doi:10.1186/gb-2010-11-3-r25</span><span class="co">](https://doi.org/10.1186/gb-2010-11-3-r25)</span>.</span>
+<span id="cb13-266"><a href="#cb13-266" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Love MI, Huber W and Anders S (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. *Genome Biology*. <span class="co">[</span><span class="ot">doi:10.1186/s13059-014-0550-8</span><span class="co">](https://doi.org/10.1186/s13059-014-0550-8)</span>.</span>
+<span id="cb13-267"><a href="#cb13-267" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ERCC concentration reference: <span class="in">`exp_input`</span> in the R package <span class="in">`CpmERCCutoff`</span>. The original dosing and preparation records remain to be checked before stronger calibration claims are made.</span>
+</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Jason West | Independent Research</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/weatherquant/statistical-genomics/blob/main/papers/05-robust-genomic-inference/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/weatherquant/statistical-genomics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Reproducible statistical research</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
