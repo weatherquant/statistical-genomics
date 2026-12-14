@@ -1,0 +1,14 @@
+"Check","Passed"
+"Two development laboratories",TRUE
+"Four external validation laboratories",TRUE
+"Common held-out gene universe",TRUE
+"Frozen scale retained across laboratories",TRUE
+"Frozen estimator improves on TMM everywhere",TRUE
+"Frozen estimator improves on total count everywhere",TRUE
+"Frozen estimator improves on median ratios everywhere",TRUE
+"External pooled RMSE within one percent of local",TRUE
+"Six ERCC laboratories",TRUE
+"All ERCC scale estimates above one",TRUE
+"ERCC frozen calibration improves all contrasts",TRUE
+"Seven count thresholds per laboratory",TRUE
+"Finite headline results",TRUE

@@ -88,6 +88,27 @@ information influence our understanding of medical outcomes.
 
 [Explore the research investigation](papers/04-survival-analysis/index.qmd){.btn .btn-primary}
 
+## 05 — The Limits of Genomic Discovery
+
+*Identifiability, artificial precision and the recovery of
+biological information through experimental design.*
+
+Can more data and increasingly sophisticated statistical
+methods recover biological information that an experiment
+has failed to capture?
+
+This investigation examines the mathematical limits of
+genomic inference, the reliability of high-dimensional
+estimation, and the trade-off between statistical robustness
+and biological information.
+
+Using real RNA sequencing data, mathematical derivations
+and experimental validation across six sequencing
+laboratories, the research demonstrates how experimental
+design can recover otherwise unidentified information.
+
+[Explore the research investigation](papers/05-robust-genomic-inference/index.qmd){.btn .btn-primary}
+
 ### Future research directions
 
 - Statistical learning and predictive calibration

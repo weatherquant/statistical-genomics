@@ -1,0 +1,245 @@
+---
+title: "The Limits of Genomic Discovery"
+subtitle: "Identifiability, artificial precision and the recovery of biological information through experimental design"
+author: "Jason West"
+format:
+  html:
+    toc: true
+    code-fold: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## Overview
+
+Can a sequencing experiment become increasingly precise without becoming more informative about the biological question of interest? This investigation distinguishes three problems: missing measurement scale, uncertainty shared across genomic features, and the failure of fitted statistical precision to generalise to new observations. It then examines how known experimental mixtures can supply information missing from ordinary relative expression measurements.
+
+```{ojs}
+//| echo: false
+headline = FileAttachment("data/publication-headline-results.csv").csv({typed:true})
+h = Object.fromEntries(headline.map(d => [d.Metric,d.Value]))
+html`<div class="research-metrics">${[["External reconstruction error reduction",h["External improvement versus TMM"].toFixed(1)+"%","Compared with TMM"],["Calibration transfer penalty",h["External calibration penalty"].toFixed(3)+"%","Compared with local fitting"],["External RNA agreement",h["ERCC difference from frozen scale"].toFixed(2)+"%","Difference in aggregate scale estimates"],["Held-out error / model-implied SD",h["Maximum donor error understatement factor"].toFixed(0)+"×","Maximum observed ratio"]].map(([a,b,c])=>html`<div class="research-metric"><div class="research-metric-label">${a}</div><div class="research-metric-value">${b}</div><div class="research-metric-detail">${c}</div></div>`)}</div>`
+```
+
+These are descriptive results from specific experiments, not universal performance guarantees. The laboratory validation concerns shared reference RNA materials, not independent patient populations.
+
+## 1. The biological change we cannot see
+
+Imagine three genes producing 100, 200 and 700 RNA molecules. If every gene doubles its output, the proportions remain 10%, 20% and 70%. A measurement that records only these proportions cannot distinguish the two biological states.
+
+**Experiment.** Change the total RNA output and observe what happens to the expected sequencing composition.
+
+```{ojs}
+//| echo: false
+viewof multiplier = Inputs.range([0.25,4],{value:2,step:0.25,label:"Total RNA multiplier"})
+exampleGenes = [100,200,700].map((v,i)=>({Gene:`Gene ${i+1}`,Before:v,After:v*multiplier,Share:v/1000,Colour:["#164E63","#0D9488","#D97706"][i]}))
+html`<div style="display:grid;gap:24px;margin:20px 0;color:inherit">
+  <div><strong>1. What is actually happening in the sample</strong><p>RNA molecules before and after the biological change. Both bars use the same scale.</p>
+  ${[["Before",1000],["After",1000*multiplier]].map(([state,total])=>html`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${state}</b><span>${total.toLocaleString()} molecules</span></div><div style="display:flex;height:38px;width:100%;background:#e8edf0;border-radius:4px;overflow:hidden">${exampleGenes.map(g=>html`<div title="${g.Gene}: ${g[state]} molecules" style="width:${g[state]/Math.max(1000,1000*multiplier)*100}%;background:${g.Colour};border-right:1px solid white;box-sizing:border-box"></div>`)}</div></div>`)}</div>
+  <div><strong>2. What ordinary relative sequencing can see</strong><p>Expected composition of a fixed library of 1,000 reads. Each bar represents 100% of the reads.</p>
+  ${["Before","After"].map(state=>html`<div style="margin:12px 0"><b>${state}</b><div style="display:flex;height:42px;width:100%;border-radius:4px;overflow:hidden">${exampleGenes.map(g=>html`<div title="${g.Gene}: ${g.Share*100}%" style="width:${g.Share*100}%;background:${g.Colour};color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-right:1px solid white;box-sizing:border-box">${g.Share*100}%</div>`)}</div></div>`)}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px">${exampleGenes.map(g=>html`<span><span style="display:inline-block;width:12px;height:12px;background:${g.Colour};margin-right:6px"></span>${g.Gene}</span>`)}</div>
+  <table style="width:100%;font-size:0.9rem"><thead><tr><th>Gene</th><th>RNA before</th><th>RNA after</th><th>Expected reads (both)</th></tr></thead><tbody>${exampleGenes.map(g=>html`<tr><td>${g.Gene}</td><td>${g.Before}</td><td>${g.After}</td><td>${g.Share*1000}</td></tr>`)}</tbody></table>
+  <div class="research-interpretation"><b>${multiplier===1?"No biological change":`Total RNA is ${multiplier} times its original level`}.</b> The expected sequencing proportions remain 10%, 20% and 70%. Relative sequencing alone cannot distinguish these states.</div>
+</div>`
+```
+
+The upper bars show the actual number of molecules, using a common scale within each comparison. The lower bars show what a fixed-depth sequencing experiment would measure: the same expected composition in both samples. Actual read counts fluctuate through sampling; the expected counts shown here are illustrative. Even increasing sequencing depth cannot identify the missing common scale under this ideal relative sampling model.
+
+### Mathematical formulation
+
+Let $A_{gj}>0$ denote measurable abundance of gene $g$ in sample $j$, and $S_j=\sum_g A_{gj}$. Under an ideal relative sampling model,
+
+$$p_{gj}=A_{gj}/S_j,\qquad K_j\mid N_j\sim\operatorname{Multinomial}(N_j,p_j).$$
+
+For any positive $c_j$, replacing $A_{gj}$ with $c_j A_{gj}$ leaves the likelihood unchanged. Absolute abundance is therefore not identified by this likelihood. For two samples, the absolute log fold change satisfies
+
+$$\beta_g=\theta_g+\delta,\qquad \theta_g=\log_2(p_{g1}/p_{g0}),\quad \delta=\log_2(S_1/S_0).$$
+
+If external information restricts $\delta$ to $[L,U]$, the identified set for $\beta_g$ is $[\theta_g+L,\theta_g+U]$. This is an identification interval, not a confidence interval. Sampling uncertainty must be added separately. Contrasts $\beta_g-\beta_h$ eliminate the unknown common scale.
+
+## 2. When more information creates false confidence
+
+A thousand measurements can share the same systematic error. Averaging reduces independent noise, but cannot average away an error common to every measurement.
+
+```{ojs}
+//| echo: false
+viewof sharedSD = Inputs.range([0,0.5],{value:0.25,step:0.01,label:"Shared scale uncertainty (log2 units)"})
+precisionCurve = Array.from({length:101},(_,i)=>{const G=Math.pow(10,i/25);return [{Genes:G,SD:0.2/Math.sqrt(G),Model:"Independent noise only"},{Genes:G,SD:Math.sqrt(0.04/G+sharedSD**2),Model:"Including shared uncertainty"}]}).flat()
+Plot.plot({height:320,x:{type:"log",label:"Number of genes"},y:{label:"Uncertainty of average log2 effect",domain:[0,0.55]},color:{legend:true},marks:[Plot.line(precisionCurve,{x:"Genes",y:"SD",stroke:"Model",strokeWidth:2.5,tip:true})]})
+```
+
+Here the independent measurement noise is fixed at 0.20 log2 units. The adjustable shared component is illustrative, not estimated from a clinical cohort.
+
+For an error vector $\epsilon+u\mathbf 1$, with independent $u$ of variance $\tau^2$ and $\operatorname{Cov}(\epsilon)=\Sigma$,
+
+$$V=\Sigma+\tau^2\mathbf 1\mathbf 1^T.$$
+
+When $\Sigma=\sigma^2 I$, the common direction has eigenvalue $\sigma^2+G\tau^2$ and the other $G-1$ directions have eigenvalue $\sigma^2$. The variance of the equal-weight mean is $\sigma^2/G+\tau^2$. The second term persists even as the number of genes grows without bound.
+
+## 3. The mathematical price of robustness
+
+A genomic signature can be made insensitive to a common scale shift by requiring its weights to sum to zero. But this may discard genuine biological information aligned with the common direction. The appropriate trade-off depends on how much information lies in that direction and how uncertain the scale is.
+
+Let $\mu$ be a specified signal vector and $\Sigma$ positive definite. Consider weights satisfying $w^T\mu=1$. Define
+
+$$A=\mu^T\Sigma^{-1}\mu,\quad B=\mu^T\Sigma^{-1}\mathbf1,\quad C=\mathbf1^T\Sigma^{-1}\mathbf1,\quad r=B^2/(AC).$$
+
+The conventional minimum-variance weights are $w_C=\Sigma^{-1}\mu/A$. With the additional constraint $w^T\mathbf1=0$, the optimal weights are
+
+$$w_I=\frac{\Sigma^{-1}(\mu-(B/C)\mathbf1)}{A-B^2/C}.$$
+
+For $r<1$, their variance is $1/[A(1-r)]$. If $r=1$, a unit-response invariant signature is infeasible. Under the shared random-error model, the scale-aware optimum is $V^{-1}\mu/(\mu^TV^{-1}\mu)$. Applying the Sherman–Morrison identity and defining $\kappa=\tau^2 C$ gives the variance ratios relative to the conventional variance in the absence of scale error:
+
+$$R_C=1+\kappa r,\quad R_I=\frac1{1-r},\quad R_* =\frac{1+\kappa}{1+\kappa(1-r)}.$$
+
+```{ojs}
+//| echo: false
+viewof alignment = Inputs.range([0,0.95],{value:0.5,step:0.01,label:"Fraction of signal information aligned with scale"})
+tradeoff = Array.from({length:101},(_,i)=>{const k=i/5;return [{K:k,Ratio:1+k*alignment,Method:"Ignore scale uncertainty"},{K:k,Ratio:1/(1-alignment),Method:"Fully invariant"},{K:k,Ratio:(1+k)/(1+k*(1-alignment)),Method:"Scale-aware optimum"}]}).flat()
+Plot.plot({height:330,x:{label:"Scale uncertainty relative to measurement information"},y:{label:"Variance relative to ideal known-scale estimator"},color:{legend:true},marks:[Plot.line(tradeoff,{x:"K",y:"Ratio",stroke:"Method",strokeWidth:2.5,tip:true})]})
+```
+
+For $0<r<1$, the conventional and invariant strategies break even at $\kappa=1/(1-r)$. Partial invariance is optimal under the specified covariance model. Its advantage is conditional on knowing the signal and covariance; estimating them introduces additional uncertainty.
+
+The relative variance reduction of the scale-aware optimum compared with the better of the two fixed strategies is largest at their crossing for fixed $r$. Another useful comparison is the gain relative to the conventional estimator, $1-R_*/R_C=\kappa^2r(1-r)/(1+\kappa+\kappa^2r(1-r))$, maximised over $r$ at one-half. These are algebraic results, not claims of new statistical methodology.
+
+## 4. Testing precision against real donor data
+
+The Bioconductor airway dataset contains paired treated and untreated airway smooth muscle RNA sequencing measurements from four donors. After filtering, the full covariance experiment retained 15,926 genes. A covariance matrix estimated from four centred donor profiles has rank at most three, despite containing more than 126 million distinct entries.
+
+Regularisation makes the matrix invertible but does not create new independent donor observations. For centred response matrix $X$ and positive diagonal target $D$, we use
+
+$$\widehat\Sigma_\lambda=(1-\lambda)XX^T/(n-1)+\lambda D.$$
+
+The Woodbury identity reduces inversion to a small donor-dimensional system. With $U=\sqrt{(1-\lambda)/(n-1)}X$ and $D_\lambda=\lambda D$,
+
+$$\widehat\Sigma_\lambda^{-1}=D_\lambda^{-1}-D_\lambda^{-1}U(I+U^TD_\lambda^{-1}U)^{-1}U^TD_\lambda^{-1}.$$
+
+In whitened coordinates, directions in the empirical covariance null space have regularised variance proportional to $\lambda$. If the fitted signal projects into those directions, model-implied information can diverge as regularisation vanishes. This is not evidence that biological variability vanishes.
+
+### Held-out donor experiment
+
+Each donor was excluded in turn. Filtering, reference normalisation, signal estimation and covariance fitting used the remaining three donors. Weights were normalised to give a training mean score of one. The held-out score was then compared with one. The four folds overlap and do not constitute four independent validation studies.
+
+```{ojs}
+//| echo: false
+donorSummary = FileAttachment("data/donor-validation-summary.csv").csv({typed:true})
+viewof donorMethod = Inputs.select([...new Set(donorSummary.map(d=>d.Method))],{label:"Signature estimator"})
+donorCurve = donorSummary.filter(d=>d.Method===donorMethod && d.ScaleSD===0).flatMap(d=>[{Lambda:d.Lambda,Error:d.RMSE,Type:"Held-out RMSE"},{Lambda:d.Lambda,Error:d.MeanPredictedSD,Type:"Model-implied prediction SD"}])
+Plot.plot({height:340,x:{type:"log",label:"Covariance regularisation"},y:{type:"log",label:"Prediction error or uncertainty (log scale)"},color:{legend:true},marks:[Plot.line(donorCurve,{x:"Lambda",y:"Error",stroke:"Type",strokeWidth:2.5}),Plot.dot(donorCurve,{x:"Lambda",y:"Error",fill:"Type",r:4,tip:true})]})
+```
+
+The conventional held-out RMSE remains near 0.155 across the regularisation grid, whereas its plug-in prediction SD falls from approximately 0.00319 to 0.00032. The largest ratio of held-out RMSE to model-implied SD is approximately 485. This compares two different quantities: empirical error around the training target and a fixed-weight prediction approximation that ignores weight estimation. It is a diagnostic of overconfidence in this fitted procedure, not a population estimate of uncertainty miscalibration. Scale-invariant signatures have similar held-out errors in this small dataset; there is no demonstrated predictive advantage here.
+
+## 5. Recovering missing information through experimental design
+
+The SEQC reference materials contain two RNA sources, A and B, and two mixtures, C and D, with nominal proportions 75:25 and 25:75. Unlike an ordinary comparison of two samples, these mixtures provide additional equations linking the measurements.
+
+For ideal linear mixing, $a_g,b_g$ are measurable abundances per common input unit and
+
+$$c_g=(3a_g+b_g)/4,\qquad d_g=(a_g+3b_g)/4.$$
+
+Consequently, if $x=\log_2(a_g/b_g)$,
+
+$$f(x)=\log_2\frac{3\,2^x+1}{2^x+3},\qquad -\log_2 3<f(x)<\log_2 3.$$
+
+```{ojs}
+//| echo: false
+viewof abundanceRatio = Inputs.range([-5,5],{value:2,step:0.1,label:"A/B log2 expression ratio"})
+mixtureCurve = Array.from({length:201},(_,i)=>{const x=-5+i/20;return {x,y:Math.log2((3*2**x+1)/(2**x+3))}})
+mixturePoint = Math.log2((3*2**abundanceRatio+1)/(2**abundanceRatio+3))
+Plot.plot({height:320,x:{label:"A/B log2 expression ratio"},y:{label:"C/D log2 expression ratio",domain:[-1.8,1.8]},marks:[Plot.ruleY([-Math.log2(3),Math.log2(3)],{strokeDasharray:"5,4"}),Plot.line(mixtureCurve,{x:"x",y:"y",stroke:"#164E63",strokeWidth:2.5}),Plot.dot([{x:abundanceRatio,y:mixturePoint}],{x:"x",y:"y",fill:"#D97706",r:6,tip:true})]})
+html`<p>A/B ratio: <b>${(2**abundanceRatio).toFixed(2)}</b>. Expected C/D ratio: <b>${(2**mixturePoint).toFixed(2)}</b>. Mixing compresses even very large differences.</p>`
+```
+
+### Identification and estimation
+
+Let $p_A,p_B,p_C,p_D$ denote endogenous count proportions and let $s=S_A/S_B$. Under ideal common-response mixing,
+
+$$p_C=\frac{3s p_A+p_B}{3s+1},\qquad p_D=\frac{s p_A+3p_B}{s+3}.$$
+
+We estimate one positive parameter by minimising the sum of squared log2 reconstruction residuals for C and D over training genes. With $S_B=1$, the implied scales are $(s,1,(3s+1)/4,(s+3)/4)$. This imposes the mixture relationship on the total measurable scale as well as the individual gene abundances.
+
+A related two-offset formulation compares observed log ratios $x_g,y_g$ through residuals $y_g+\delta_{CD}-f(x_g+\delta_{AB})$. Its local Jacobian has rows $(-f'(x_g+\delta_{AB}),1)$, where
+
+$$f'(x)=\frac{8\,2^x}{(3\,2^x+1)(2^x+3)}.$$
+
+For positive weights $w_g$, the determinant of the weighted Gram matrix is $(\sum_g w_g)^2\operatorname{Var}_w(f')$. Diverse expression ratios, not simply more genes, supply local identifying information. This diagnostic concerns the two-offset model, not a confidence interval for the fitted one-parameter estimator.
+
+## 6. Does the calibration transfer?
+
+The development experiment used BGI and MAY, with 11,566 training genes and 4,958 held-out genes. The geometric mean of the two fitted scales was frozen before evaluating AGR, CNL, COH and NVS. The common external evaluation universe retained 4,853 held-out genes. All laboratories used the same underlying reference materials.
+
+```{ojs}
+//| echo: false
+externalResults = FileAttachment("data/seqc-external-performance.csv").csv({typed:true})
+viewof externalLab = Inputs.select(["All laboratories","AGR","CNL","COH","NVS"],{label:"Validation laboratory"})
+externalDisplay = externalLab==="All laboratories" ? Array.from(d3.group(externalResults,d=>d.Method),([Method,rows])=>({Method,JointRMSE:Math.sqrt(d3.mean(rows,d=>d.JointRMSE**2))})) : externalResults.filter(d=>d.Laboratory===externalLab)
+Plot.plot({height:300,marginLeft:145,x:{label:"Reconstruction RMSE (lower is better)",domain:[0,0.2]},marks:[Plot.barX(externalDisplay,{x:"JointRMSE",y:"Method",sort:{y:"x",reverse:true},fill:d=>d.Method.includes("Mixture")?"#0D9488":"#64748B",tip:true}),Plot.ruleX([0])]})
+```
+
+The frozen calibration reduces pooled reconstruction RMSE by 55.21% relative to TMM, 30.06% relative to total count and 56.47% relative to median of ratios. Its pooled error is only 0.134% higher than the locally fitted mixture calibration. CNL exhibits larger residual errors than the other validation laboratories, despite a similar local scale estimate. This is evidence that a common correction cannot remove all measurement discrepancies.
+
+```{ojs}
+//| echo: false
+calibration = FileAttachment("data/publication-laboratory-calibration.csv").csv({typed:true})
+calibrationPoints = calibration.flatMap(d=>[{Laboratory:d.Laboratory,Scale:d.LocalScaleA,Source:"Human RNA mixture"},{Laboratory:d.Laboratory,Scale:d.ERCCScaleAB,Source:"Synthetic RNA controls"}])
+Plot.plot({height:300,marginLeft:60,x:{label:"Estimated A/B scale",domain:[1,1.5]},color:{legend:true},marks:[Plot.ruleX([h["Frozen scale AB"]],{stroke:"#64748B",strokeDasharray:"5,4"}),Plot.dot(calibrationPoints,{x:"Scale",y:"Laboratory",stroke:"Source",fill:"Source",r:5,tip:true})]})
+```
+
+The dashed line is the frozen estimate of 1.242144. Local human-RNA estimates across the four validation laboratories differ from it by at most 2.23%. Conventional normalisation in the development laboratories instead produced scale estimates near 0.8. The comparison evaluates compatibility with the known mixture relationships, not absolute transcription per cell or universal superiority for differential expression.
+
+## 7. An external synthetic RNA benchmark
+
+The ERCC reference table contains 92 synthetic transcripts with known concentration ratios, including four groups of 23. The human-gene estimator did not use their counts. Under the assumed spike-in assignment and equal relative dosing, the expected log2 ratio minus the observed endogenous-depth-normalised log2 ratio estimates a common scale offset. We use the median across transcripts with at least 100 counts in each relevant sample.
+
+```{ojs}
+//| echo: false
+erccOverall = FileAttachment("data/seqc-ercc-overall-performance.csv").csv({typed:true})
+Plot.plot({height:300,marginLeft:125,x:{label:"Log2 ratio reconstruction RMSE"},color:{legend:true},marks:[Plot.barX(erccOverall,{x:"PooledRMSE",y:"Method",fy:"Contrast",fill:"Method",tip:true}),Plot.ruleX([0])]})
+```
+
+The geometric mean ERCC scale across six laboratories is 1.274720, 2.62% above the frozen human-gene estimate. The median absolute laboratory difference is 4.80%. The frozen calibration improves ERCC ratio reconstruction relative to total count in all six laboratories and both contrasts, reducing pooled RMSE by 54.75% for A/B and 42.75% for C/D. The ERCC-fitted comparator is an in-sample descriptive benchmark.
+
+### Is the agreement sensitive to transcript abundance?
+
+```{ojs}
+//| echo: false
+thresholdResults = FileAttachment("data/seqc-ercc-threshold-sensitivity.csv").csv({typed:true})
+viewof thresholdLab = Inputs.select([...new Set(thresholdResults.map(d=>d.Laboratory))],{label:"Laboratory"})
+Plot.plot({height:280,x:{type:"log",label:"Minimum transcript count"},y:{label:"Estimated A/B scale",domain:[1.1,1.4]},marks:[Plot.ruleY([h["Frozen scale AB"]],{strokeDasharray:"5,4"}),Plot.line(thresholdResults.filter(d=>d.Laboratory===thresholdLab),{x:"MinimumCount",y:"ScaleAB",stroke:"#164E63",strokeWidth:2.5}),Plot.dot(thresholdResults.filter(d=>d.Laboratory===thresholdLab),{x:"MinimumCount",y:"ScaleAB",fill:"#164E63",r:4,tip:true})]})
+```
+
+Within each laboratory, the maximum-to-minimum scale difference across thresholds 10–1,000 is below 0.8%. Preparation-level variability is more substantial.
+
+```{ojs}
+//| echo: false
+prepResults = FileAttachment("data/seqc-ercc-preparation-results.csv").csv({typed:true})
+Plot.plot({height:310,x:{label:"Laboratory"},y:{label:"ERCC-derived A/B scale"},color:{legend:true},marks:[Plot.ruleY([h["Frozen scale AB"]],{strokeDasharray:"5,4"}),Plot.dot(prepResults,{x:"Laboratory",y:"ScaleAB",fill:"PreparationType",r:5,tip:true})]})
+```
+
+The three available replicate-5 estimates exceed their corresponding replicate 1–4 medians. Their preparation provenance and the exact spike-in dosing protocol require further documentary verification. We therefore interpret the ERCC comparison as conditional corroboration, not an independently certified absolute scale measurement. The six laboratories share reference materials and the ERCC and endogenous measurements share sequencing and library preparation processes.
+
+## 8. Implications for genomic research
+
+The central distinction is between sampling precision, identification and generalisation. More reads can reduce sampling noise. More features can improve a well-specified estimator, but cannot remove common uncertainty and may worsen overfitting when independent biological observations are scarce. Experimental constraints can identify otherwise missing parameters if the measurement model is appropriate.
+
+For future experiments, the relevant design question is which additional observations resolve the dominant uncertainty: more reads, independent biological replicates, calibrated controls or known mixture relationships. These interventions are not interchangeable.
+
+The present analysis is limited by the four-donor airway dataset, shared reference materials, correlated genes, count-based eligibility selection, measurement error in all mixture profiles, and the absence of a formal uncertainty model for the scale estimator. The mixture objective uses equal gene weights and pooled counts; alternative losses, replicate-aware errors-in-variables models and simultaneous inference are future research directions. No claim of methodological priority is made. The findings do not establish clinical utility or absolute RNA output per cell.
+
+## Reproducibility
+
+Nine R scripts in `analysis/` generate the mathematical audits, airway analyses, SEQC calibration experiments and publication data. The [publication manifest](data/publication-manifest.csv) records the exported CSV files and checksums. The [validation checks](data/publication-validation.csv) document 13 successful computational consistency checks; these are not independent scientific peer review. [Session information](data/session-info.txt) records the R environment. Individual gene-level results remain in the computational outputs rather than the browser assets.
+
+## Data sources and methodological context
+
+- Himes BE et al. (2014). RNA-Seq transcriptome profiling identifies CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells. *PLOS ONE*. [doi:10.1371/journal.pone.0099625](https://doi.org/10.1371/journal.pone.0099625).
+- SEQC/MAQC-III Consortium (2014). A comprehensive assessment of RNA-seq accuracy, reproducibility and information content by the Sequencing Quality Control Consortium. *Nature Biotechnology*. [Article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4321899/).
+- Bioconductor [airway](https://bioconductor.org/packages/airway/) and [seqc](https://bioconductor.org/packages/seqc/) data packages.
+- Robinson MD and Oshlack A (2010). A scaling normalization method for differential expression analysis of RNA-seq data. *Genome Biology*. [doi:10.1186/gb-2010-11-3-r25](https://doi.org/10.1186/gb-2010-11-3-r25).
+- Love MI, Huber W and Anders S (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. *Genome Biology*. [doi:10.1186/s13059-014-0550-8](https://doi.org/10.1186/s13059-014-0550-8).
+- ERCC concentration reference: `exp_input` in the R package `CpmERCCutoff`. The original dosing and preparation records remain to be checked before stronger calibration claims are made.
