@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+
+<title>The Mathematics of Survival – Statistical Genomics &amp; Biostatistics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5d5b0afbce8b10ebccab9663d2db2bba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Statistical Genomics &amp; Biostatistics</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../visualisation-lab/index.html"> 
+<span class="menu-text">Visualisation Atlas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../methods.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../laboratory.html"> 
+<span class="menu-text">Laboratory</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#does-surviving-longer-improve-prognosis" id="toc-does-surviving-longer-improve-prognosis" class="nav-link active" data-scroll-target="#does-surviving-longer-improve-prognosis">1. Does surviving longer improve prognosis?</a></li>
+  <li><a href="#what-if-several-clinical-outcomes-are-possible" id="toc-what-if-several-clinical-outcomes-are-possible" class="nav-link" data-scroll-target="#what-if-several-clinical-outcomes-are-possible">2. What if several clinical outcomes are possible?</a></li>
+  <li><a href="#does-more-medical-information-improve-prediction" id="toc-does-more-medical-information-improve-prediction" class="nav-link" data-scroll-target="#does-more-medical-information-improve-prediction">3. Does more medical information improve prediction?</a></li>
+  <li><a href="#how-much-additional-life-does-treatment-provide" id="toc-how-much-additional-life-does-treatment-provide" class="nav-link" data-scroll-target="#how-much-additional-life-does-treatment-provide">4. How much additional life does treatment provide?</a></li>
+  <li><a href="#can-statistical-analysis-manufacture-a-treatment-benefit" id="toc-can-statistical-analysis-manufacture-a-treatment-benefit" class="nav-link" data-scroll-target="#can-statistical-analysis-manufacture-a-treatment-benefit">5. Can statistical analysis manufacture a treatment benefit?</a></li>
+  <li><a href="#what-these-investigations-establish" id="toc-what-these-investigations-establish" class="nav-link" data-scroll-target="#what-these-investigations-establish">What these investigations establish</a></li>
+  <li><a href="#reproducibility-and-sources" id="toc-reproducibility-and-sources" class="nav-link" data-scroll-target="#reproducibility-and-sources">Reproducibility and sources</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/weatherquant/statistical-genomics/blob/main/papers/04-survival-analysis/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/weatherquant/statistical-genomics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">The Mathematics of Survival</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Understanding changing clinical risk, survival probabilities and remaining life expectancy</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Survival is not a fixed probability attached to a diagnosis. It changes with elapsed time, clinical information, treatment and the other events that a patient may experience. This investigation examines five ways in which the mathematics of survival changes the interpretation of medical evidence, using historical clinical datasets distributed with the R <code>survival</code> package.</p>
+<div class="research-metrics">
+<div class="research-metric">
+<p><strong>5 clinical questions</strong></p>
+<p>From prognosis to treatment timing</p>
+</div>
+<div class="research-metric">
+<p><strong>929 trial participants</strong></p>
+<p>Randomised colon cancer comparison</p>
+</div>
+<div class="research-metric">
+<p><strong>11 validation checks</strong></p>
+<p>Reproducible numerical identities</p>
+</div>
+</div>
+<p>These analyses are educational research, not contemporary clinical prognoses or treatment recommendations.</p>
+<section id="does-surviving-longer-improve-prognosis" class="level2">
+<h2 class="anchored" data-anchor-id="does-surviving-longer-improve-prognosis">1. Does surviving longer improve prognosis?</h2>
+<p>Imagine two patients with the same diagnosis. One has just entered a study; the other has already survived six months. Their chances of surviving the next six months need not be identical. The relevant question is not simply how long people survive from diagnosis, but how much survival remains conditional on having reached a particular date.</p>
+<p>In a historical cohort of 228 patients with advanced lung cancer, 165 deaths were recorded. The estimated median survival was 310 days. Baseline functional health was strongly associated with prognosis: median survival was 394 days among fully active patients and 183 days among those with substantial impairment.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="45" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 44;"><span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>lungConditional <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/lung-conditional-survival.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>lungCurves <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/lung-survival-health.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>viewof lungGroup <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(lungConditional<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Group</span>))]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span><span class="st">"Baseline functional health"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span><span class="st">"All patients"</span>})</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>viewof elapsedDays <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span><span class="dv">720</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span><span class="dv">30</span><span class="op">,</span><span class="dt">value</span><span class="op">:</span><span class="dv">180</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Days already survived"</span>})</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>lungSelected <span class="op">=</span> lungConditional<span class="op">.</span><span class="fu">find</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Group</span><span class="op">===</span>lungGroup <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">DaysAlreadySurvived</span><span class="op">===</span>elapsedDays)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="53" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 52;"><span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="research-interpretation"&gt;&lt;strong&gt;</span><span class="sc">${</span>(lungSelected<span class="op">?.</span><span class="at">Supported</span><span class="op">===</span><span class="kw">true</span> <span class="op">||</span> lungSelected<span class="op">?.</span><span class="at">Supported</span><span class="op">===</span><span class="st">"TRUE"</span>) <span class="op">?</span> (<span class="dv">100</span><span class="op">*</span>lungSelected<span class="op">.</span><span class="at">ConditionalSurvival</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">+</span><span class="st">"%"</span> <span class="op">:</span> <span class="st">"Insufficient follow-up"</span><span class="sc">}</span><span class="vs">&lt;/strong&gt;&lt;p&gt;Estimated chance of surviving another 180 days, given survival to day </span><span class="sc">${</span>elapsedDays<span class="sc">}</span><span class="vs">.&lt;/p&gt;&lt;small&gt;</span><span class="sc">${</span>lungSelected<span class="op">?.</span><span class="at">AtRiskNow</span> <span class="op">??</span> <span class="st">"—"</span><span class="sc">}</span><span class="vs"> patients still under observation at the assessment date; </span><span class="sc">${</span>lungSelected<span class="op">?.</span><span class="at">AtRiskFuture</span> <span class="op">??</span> <span class="st">"—"</span><span class="sc">}</span><span class="vs"> at the future horizon.&lt;/small&gt;&lt;/div&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="58" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 57;"><span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">320</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">65</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Days already survived"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="dv">1</span>]<span class="op">,</span><span class="dt">tickFormat</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d<span class="op">*</span><span class="dv">100</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Chance of another 180 days"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span><span class="op">,</span><span class="dv">1</span>]<span class="op">,</span>{<span class="dt">strokeOpacity</span><span class="op">:.</span><span class="dv">15</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">line</span>(lungConditional<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Group</span><span class="op">===</span>lungGroup)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"DaysAlreadySurvived"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span>d<span class="kw">=&gt;</span>(d<span class="op">.</span><span class="at">Supported</span><span class="op">===</span><span class="kw">true</span> <span class="op">||</span> d<span class="op">.</span><span class="at">Supported</span><span class="op">===</span><span class="st">"TRUE"</span>)<span class="op">?</span>d<span class="op">.</span><span class="at">ConditionalSurvival</span><span class="op">:</span><span class="kw">NaN</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"#164E63"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="fl">2.5</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleX</span>([elapsedDays]<span class="op">,</span>{<span class="dt">stroke</span><span class="op">:</span><span class="st">"#D97706"</span><span class="op">,</span><span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>((lungSelected<span class="op">?.</span><span class="at">Supported</span><span class="op">===</span><span class="kw">true</span> <span class="op">||</span> lungSelected<span class="op">?.</span><span class="at">Supported</span><span class="op">===</span><span class="st">"TRUE"</span>)<span class="op">?</span>[lungSelected]<span class="op">:</span>[]<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"DaysAlreadySurvived"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"ConditionalSurvival"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"#D97706"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">6</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="63" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 62;"><span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">340</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">65</span><span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Days since enrolment"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="dv">1</span>]<span class="op">,</span><span class="dt">tickFormat</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d<span class="op">*</span><span class="dv">100</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Survival probability"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">line</span>(lungCurves<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"TimeDays"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Survival"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Group"</span><span class="op">,</span><span class="dt">curve</span><span class="op">:</span><span class="st">"step-after"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="dv">2</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>For the overall cohort, the estimated chance of surviving another 180 days falls from 72.2% at enrolment to 48.8% after 540 days. This is a feature of this historical cohort, not a universal law of cancer survival. Late estimates are particularly sensitive to small risk sets.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Mathematical foundations
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(T\)</span> is time to death and <span class="math inline">\(S(t)=P(T&gt;t)\)</span>, then</p>
+<p><span class="math display">\[P(T&gt;t+u\mid T&gt;t)=\frac{S(t+u)}{S(t)}.\]</span></p>
+<p>The Kaplan–Meier estimator is <span class="math inline">\(\widehat S(t)=\prod_{t_j\le t}(1-d_j/n_j)\)</span>, where <span class="math inline">\(d_j\)</span> deaths occur among <span class="math inline">\(n_j\)</span> patients at risk. Conditional survival is estimated using the ratio of two such estimates. Under a constant hazard it is independent of elapsed time; more general hazard patterns need not have this property. The explorer suppresses estimates with fewer than ten patients at risk at the landmark or five at the future horizon. Conditional confidence intervals have not been calculated here.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="what-if-several-clinical-outcomes-are-possible" class="level2">
+<h2 class="anchored" data-anchor-id="what-if-several-clinical-outcomes-are-possible">2. What if several clinical outcomes are possible?</h2>
+<p>A patient with severe liver disease may die before receiving a transplant, receive a transplant first, or remain alive without transplantation. Once a transplant occurs, death <em>before transplantation</em> is no longer possible. Treating transplantation as ordinary censoring therefore answers a different question from estimating the actual probability of death before transplantation.</p>
+<p>The historical primary biliary cholangitis cohort contains 418 patients, 161 deaths before transplantation and 25 transplantations.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb5" data-startfrom="87" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 86;"><span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>pbcLandmarks <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/pbc-competing-risk-landmarks.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>pbcCurves <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/pbc-competing-risk-curves.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>viewof liverGroup <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(pbcLandmarks<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Group</span>))]<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Disease severity"</span><span class="op">,</span><span class="dt">value</span><span class="op">:</span><span class="st">"All patients"</span>})</span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>viewof liverYears <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="dv">1</span><span class="op">,</span><span class="dv">3</span><span class="op">,</span><span class="dv">5</span><span class="op">,</span><span class="dv">7</span><span class="op">,</span><span class="dv">10</span>]<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Years since enrolment"</span><span class="op">,</span><span class="dt">value</span><span class="op">:</span><span class="dv">10</span>})</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>liverRow <span class="op">=</span> pbcLandmarks<span class="op">.</span><span class="fu">find</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Group</span><span class="op">===</span>liverGroup <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">Years</span><span class="op">===</span>liverYears)</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>liverStates <span class="op">=</span> (liverRow<span class="op">?.</span><span class="at">Supported</span><span class="op">===</span><span class="kw">true</span> <span class="op">||</span> liverRow<span class="op">?.</span><span class="at">Supported</span><span class="op">===</span><span class="st">"TRUE"</span>) <span class="op">?</span> [{<span class="dt">State</span><span class="op">:</span><span class="st">"Death before transplant"</span><span class="op">,</span><span class="dt">Probability</span><span class="op">:</span>liverRow<span class="op">.</span><span class="at">DeathCIF</span>}<span class="op">,</span>{<span class="dt">State</span><span class="op">:</span><span class="st">"Transplant as first event"</span><span class="op">,</span><span class="dt">Probability</span><span class="op">:</span>liverRow<span class="op">.</span><span class="at">TransplantCIF</span>}<span class="op">,</span>{<span class="dt">State</span><span class="op">:</span><span class="st">"Alive without transplant"</span><span class="op">,</span><span class="dt">Probability</span><span class="op">:</span>liverRow<span class="op">.</span><span class="at">EventFree</span>}] <span class="op">:</span> []</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb6" data-startfrom="96" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 95;"><span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="research-interpretation"&gt;</span><span class="sc">${</span>(liverRow<span class="op">?.</span><span class="at">Supported</span><span class="op">===</span><span class="kw">true</span> <span class="op">||</span> liverRow<span class="op">?.</span><span class="at">Supported</span><span class="op">===</span><span class="st">"TRUE"</span>) <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;strong&gt;</span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>liverRow<span class="op">.</span><span class="at">DeathCIF</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">% death before transplantation&lt;/strong&gt;&lt;p&gt;Ignoring the competing event gives </span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>liverRow<span class="op">.</span><span class="at">NaiveDeath</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%, a difference of </span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>(liverRow<span class="op">.</span><span class="at">NaiveDeath</span><span class="op">-</span>liverRow<span class="op">.</span><span class="at">DeathCIF</span>))<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> percentage points.&lt;/p&gt;&lt;small&gt;</span><span class="sc">${</span>liverRow<span class="op">.</span><span class="at">AtRisk</span><span class="sc">}</span><span class="vs"> patients at risk at this horizon.&lt;/small&gt;`</span> <span class="op">:</span> <span class="st">"Insufficient follow-up at this horizon."</span><span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb7" data-startfrom="101" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 100;"><span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">210</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">165</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="dv">1</span>]<span class="op">,</span><span class="dt">tickFormat</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span><span class="op">*</span>d)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Estimated probability"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="kw">null</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="st">"Death before transplant"</span><span class="op">,</span><span class="st">"Transplant as first event"</span><span class="op">,</span><span class="st">"Alive without transplant"</span>]<span class="op">,</span><span class="dt">range</span><span class="op">:</span>[<span class="st">"#933B52"</span><span class="op">,</span><span class="st">"#D97706"</span><span class="op">,</span><span class="st">"#0D9488"</span>]}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">barX</span>(liverStates<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Probability"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"State"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"State"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">text</span>(liverStates<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Probability"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"State"</span><span class="op">,</span><span class="dt">text</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="vs">`</span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>d<span class="op">.</span><span class="at">Probability</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span><span class="dt">dx</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">textAnchor</span><span class="op">:</span><span class="st">"start"</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb8" data-startfrom="106" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 105;"><span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">320</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">65</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Years since enrolment"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="dv">1</span>]<span class="op">,</span><span class="dt">tickFormat</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span><span class="op">*</span>d)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Death probability"</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">line</span>(pbcCurves<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Group</span><span class="op">===</span>liverGroup)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"TimeYears"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"DeathCIF"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"#164E63"</span><span class="op">,</span><span class="dt">curve</span><span class="op">:</span><span class="st">"step-after"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="fl">2.5</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">line</span>(pbcCurves<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Group</span><span class="op">===</span>liverGroup)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"TimeYears"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"NaiveDeath"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"#D97706"</span><span class="op">,</span><span class="dt">curve</span><span class="op">:</span><span class="st">"step-after"</span><span class="op">,</span><span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"5,3"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="dv">2</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>Solid blue: cumulative incidence of death before transplantation. Dashed orange: net-risk estimate treating transplantation as censoring. The latter is not the observed-world incidence. At ten years the overall estimates are 52.7% and 55.8%, respectively. Only 35 patients remain at risk at that horizon; the stage-four subgroup has just six.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Mathematical foundations
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For cause-specific hazards <span class="math inline">\(h_D\)</span> and <span class="math inline">\(h_T\)</span>, event-free survival is</p>
+<p><span class="math display">\[S(t)=\exp\left[-\int_0^t(h_D(u)+h_T(u))\,du\right].\]</span></p>
+<p>The cumulative incidence of death is <span class="math inline">\(F_D(t)=\int_0^t S(u-)h_D(u)\,du\)</span>. Together with transplantation incidence, <span class="math inline">\(S(t)+F_D(t)+F_T(t)=1\)</span>. The numerical identity was verified to within <span class="math inline">\(1.6\times10^{-15}\)</span>. Transplantation incidence describes the first event, not whether recipients remain alive subsequently. No causal effect of transplantation is inferred.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="does-more-medical-information-improve-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="does-more-medical-information-improve-prediction">3. Does more medical information improve prediction?</h2>
+<p>A blood test taken years ago may be less informative than a recent result. But does estimating the entire trajectory of a biomarker improve prediction further? More complex models may capture additional information while also introducing estimation error.</p>
+<p>We use 1,945 repeated clinical measurements from 312 patients with liver disease. At each landmark, three Cox models predict death or transplantation within the following 730 days: baseline bilirubin and albumin, latest available values, and latest values plus estimated historical slopes. All include age and sex. Five-fold patient-level cross-validation compares the models on the same eligible patients, using inverse censoring weights.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb9" data-startfrom="130" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 129;"><span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>predictionScores <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/dynamic-performance.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a>predictionIntervals <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/dynamic-predictive-uncertainty.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a>predictionChanges <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/dynamic-change-summary.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb9-133"><a href="#cb9-133" aria-hidden="true" tabindex="-1"></a>viewof predictionDay <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="dv">365</span><span class="op">,</span><span class="dv">730</span><span class="op">,</span><span class="dv">1095</span><span class="op">,</span><span class="dv">1826</span>]<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Assessment day"</span><span class="op">,</span><span class="dt">value</span><span class="op">:</span><span class="dv">365</span>})</span>
+<span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a>scoreRows <span class="op">=</span> predictionScores<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Landmark</span><span class="op">===</span>predictionDay)</span>
+<span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a>scoreBaseline <span class="op">=</span> scoreRows<span class="op">.</span><span class="fu">find</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span><span class="op">===</span><span class="st">"Baseline"</span>)<span class="op">.</span><span class="at">BrierScore</span></span>
+<span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a>scoreUpdated <span class="op">=</span> scoreRows<span class="op">.</span><span class="fu">find</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Method</span><span class="op">===</span><span class="st">"Updated"</span>)<span class="op">.</span><span class="at">BrierScore</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb10" data-startfrom="140" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 139;"><span id="cb10-140"><a href="#cb10-140" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="research-interpretation"&gt;&lt;strong&gt;</span><span class="sc">${</span>(<span class="dv">100</span><span class="op">*</span>(<span class="dv">1</span><span class="op">-</span>scoreUpdated<span class="op">/</span>scoreBaseline))<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">% lower prediction error&lt;/strong&gt;&lt;p&gt;Using latest measurements rather than baseline measurements at the selected assessment date.&lt;/p&gt;&lt;/div&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb11" data-startfrom="145" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 144;"><span id="cb11-145"><a href="#cb11-145" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">230</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">100</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,.</span><span class="dv">16</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Prediction error (lower is better)"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="kw">null</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="st">"Baseline"</span><span class="op">,</span><span class="st">"Updated"</span><span class="op">,</span><span class="st">"Trajectory"</span>]<span class="op">,</span><span class="dt">range</span><span class="op">:</span>[<span class="st">"#64748B"</span><span class="op">,</span><span class="st">"#0D9488"</span><span class="op">,</span><span class="st">"#164E63"</span>]}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">barX</span>(scoreRows<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"BrierScore"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Method"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">text</span>(scoreRows<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"BrierScore"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Method"</span><span class="op">,</span><span class="dt">text</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">BrierScore</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span><span class="dt">dx</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">textAnchor</span><span class="op">:</span><span class="st">"start"</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-11" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb12" data-startfrom="151" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 150;"><span id="cb12-151"><a href="#cb12-151" aria-hidden="true" tabindex="-1"></a>relativeIntervals <span class="op">=</span> predictionIntervals<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Comparison</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"Relative"</span>))<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span>({<span class="op">...</span>d<span class="op">,</span><span class="dt">Label</span><span class="op">:</span><span class="vs">`Year </span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(d<span class="op">.</span><span class="at">Landmark</span><span class="op">/</span><span class="fl">365.25</span>)<span class="sc">}</span><span class="vs"> — </span><span class="sc">${</span>d<span class="op">.</span><span class="at">Comparison</span><span class="op">.</span><span class="fu">includes</span>(<span class="st">"Updated"</span>)<span class="op">?</span><span class="st">"Latest values"</span><span class="op">:</span><span class="st">"With slopes"</span><span class="sc">}</span><span class="vs">`</span>}))</span>
+<span id="cb12-152"><a href="#cb12-152" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">340</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">145</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Reduction in prediction error (%)"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="kw">null</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="st">"RelativeUpdatedGain"</span><span class="op">,</span><span class="st">"RelativeTrajectoryGain"</span>]<span class="op">,</span><span class="dt">range</span><span class="op">:</span>[<span class="st">"#0D9488"</span><span class="op">,</span><span class="st">"#164E63"</span>]}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleY</span>(relativeIntervals<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Label"</span><span class="op">,</span><span class="dt">x1</span><span class="op">:</span><span class="st">"Lower"</span><span class="op">,</span><span class="dt">x2</span><span class="op">:</span><span class="st">"Upper"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Comparison"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="dv">2</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(relativeIntervals<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Label"</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span><span class="st">"Estimate"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Comparison"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-12-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>The latest measurements improved the observed Brier score at all four landmarks, by 1.5% to 18.6%. Adding slopes did not improve it further. Only the year-one relative improvements had bootstrap intervals excluding zero. The trajectory models did achieve slightly higher discrimination (AUC) at years two, three and five, so the finding is specific to prediction error, not every measure of performance.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Mathematical foundations
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For a binary outcome <span class="math inline">\(Y\)</span> and predicted probability <span class="math inline">\(p\)</span>, squared prediction error is <span class="math inline">\((Y-p)^2\)</span>. With censoring, we estimate the Brier score using inverse probabilities of remaining uncensored. The Cox model estimates risk over a horizon <span class="math inline">\(u\)</span> as <span class="math inline">\(1-\exp[-H_0(u)\exp(x^\top\beta)]\)</span>.</p>
+<p>For nested information sets <span class="math inline">\(\mathcal F\subseteq\mathcal G\)</span>, the optimal conditional predictions satisfy</p>
+<p><span class="math display">\[E[(Y-p_{\mathcal F})^2]-E[(Y-p_{\mathcal G})^2]=E[(p_{\mathcal G}-p_{\mathcal F})^2].\]</span></p>
+<p>This population identity does not guarantee that fitted models improve with additional predictors. Estimated slopes introduce estimation uncertainty. Baseline and updated models replace rather than nest measurements; the identity is most relevant to the updated versus trajectory comparison.</p>
+<p>The 5,000 paired bootstrap resamples per landmark hold fitted cross-validation predictions and weights fixed. Their intervals do not capture all training uncertainty or dependence between cross-validation folds. No external validation, joint longitudinal model or equivalence test was performed. Visit timing may be informative, and an extreme albumin measurement warrants further investigation.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="how-much-additional-life-does-treatment-provide" class="level2">
+<h2 class="anchored" data-anchor-id="how-much-additional-life-does-treatment-provide">4. How much additional life does treatment provide?</h2>
+<p>A hazard ratio describes relative instantaneous event rates. It does not directly tell patients how much additional time alive a treatment provides. Restricted mean survival time answers that question over a specified horizon.</p>
+<p>The historical randomised colon cancer trial includes 929 participants allocated to observation, levamisole or levamisole plus fluorouracil. We examine overall survival and disease-free survival (recurrence or death).</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb13" data-startfrom="179" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 178;"><span id="cb13-179"><a href="#cb13-179" aria-hidden="true" tabindex="-1"></a>colonGains <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/colon-rmst-benefit.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb13-180"><a href="#cb13-180" aria-hidden="true" tabindex="-1"></a>colonStates <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/colon-clinical-states.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb13-181"><a href="#cb13-181" aria-hidden="true" tabindex="-1"></a>colonCurves <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/colon-survival-curves.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb13-182"><a href="#cb13-182" aria-hidden="true" tabindex="-1"></a>viewof treatmentYears <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span><span class="dv">7</span>]<span class="op">,</span>{<span class="dt">step</span><span class="op">:</span><span class="dv">1</span><span class="op">,</span><span class="dt">value</span><span class="op">:</span><span class="dv">5</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Assessment horizon (years)"</span>})</span>
+<span id="cb13-183"><a href="#cb13-183" aria-hidden="true" tabindex="-1"></a>viewof treatmentChoice <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="st">"Combined treatment"</span><span class="op">,</span><span class="st">"Levamisole"</span>]<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Treatment compared with observation"</span>})</span>
+<span id="cb13-184"><a href="#cb13-184" aria-hidden="true" tabindex="-1"></a>selectedGains <span class="op">=</span> colonGains<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Years</span><span class="op">===</span>treatmentYears <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">Treatment</span><span class="op">===</span>treatmentChoice)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-13-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-13-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-13-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-13-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-13-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-13-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb14" data-startfrom="188" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 187;"><span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="research-interpretation"&gt;</span><span class="sc">${</span>selectedGains<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span><span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;strong&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">GainMonths</span><span class="op">&gt;=</span><span class="dv">0</span><span class="op">?</span><span class="st">"+"</span><span class="op">:</span><span class="st">""</span><span class="sc">}${</span>d<span class="op">.</span><span class="at">GainMonths</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> months&lt;/strong&gt; — </span><span class="sc">${</span>d<span class="op">.</span><span class="at">Endpoint</span><span class="op">.</span><span class="fu">toLowerCase</span>()<span class="sc">}</span><span class="vs">&lt;br&gt;&lt;small&gt;95% interval: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">LowerGainMonths</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> to </span><span class="sc">${</span>d<span class="op">.</span><span class="at">UpperGainMonths</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> months&lt;/small&gt;&lt;/p&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-14" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb15" data-startfrom="193" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 192;"><span id="cb15-193"><a href="#cb15-193" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">300</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">65</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Assessment horizon (years)"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Additional months versus observation"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">line</span>(colonGains<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Treatment</span><span class="op">===</span>treatmentChoice)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Years"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"GainMonths"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Endpoint"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="fl">2.5</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(selectedGains<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Years"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"GainMonths"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Endpoint"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">6</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleX</span>([treatmentYears]<span class="op">,</span>{<span class="dt">strokeOpacity</span><span class="op">:.</span><span class="dv">3</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-15" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb16" data-startfrom="199" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 198;"><span id="cb16-199"><a href="#cb16-199" aria-hidden="true" tabindex="-1"></a>stateRows <span class="op">=</span> colonStates<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Years</span><span class="op">===</span>treatmentYears)<span class="op">.</span><span class="fu">flatMap</span>(d<span class="kw">=&gt;</span>[{<span class="dt">Treatment</span><span class="op">:</span>d<span class="op">.</span><span class="at">Treatment</span><span class="op">,</span><span class="dt">State</span><span class="op">:</span><span class="st">"Alive disease-free"</span><span class="op">,</span><span class="dt">Months</span><span class="op">:</span>d<span class="op">.</span><span class="at">AliveDiseaseFree</span>}<span class="op">,</span>{<span class="dt">Treatment</span><span class="op">:</span>d<span class="op">.</span><span class="at">Treatment</span><span class="op">,</span><span class="dt">State</span><span class="op">:</span><span class="st">"Alive after recurrence"</span><span class="op">,</span><span class="dt">Months</span><span class="op">:</span>d<span class="op">.</span><span class="at">AliveFollowingRecurrence</span>}<span class="op">,</span>{<span class="dt">Treatment</span><span class="op">:</span>d<span class="op">.</span><span class="at">Treatment</span><span class="op">,</span><span class="dt">State</span><span class="op">:</span><span class="st">"After death"</span><span class="op">,</span><span class="dt">Months</span><span class="op">:</span>d<span class="op">.</span><span class="at">TimeAfterDeath</span>}])</span>
+<span id="cb16-200"><a href="#cb16-200" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">230</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">140</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span>treatmentYears<span class="op">*</span><span class="dv">12</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Average months within horizon"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="kw">null</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="st">"Alive disease-free"</span><span class="op">,</span><span class="st">"Alive after recurrence"</span><span class="op">,</span><span class="st">"After death"</span>]<span class="op">,</span><span class="dt">range</span><span class="op">:</span>[<span class="st">"#0D9488"</span><span class="op">,</span><span class="st">"#D97706"</span><span class="op">,</span><span class="st">"#94A3B8"</span>]}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">barX</span>(stateRows<span class="op">,</span>Plot<span class="op">.</span><span class="fu">stackX</span>({<span class="dt">x</span><span class="op">:</span><span class="st">"Months"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Treatment"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"State"</span>}))]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-16-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-16-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>At five years, combined treatment adds an estimated <strong>7.54 disease-free months</strong> (95% CI 3.89–11.19) and <strong>3.66 months alive</strong> (95% CI 0.63–6.69). Estimated five-year survival increases from 52.6% to 63.4%, equivalent to about 108 additional survivors per 1,000 comparable trial participants. Levamisole alone shows no clear benefit in these comparisons.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb17" data-startfrom="207" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 206;"><span id="cb17-207"><a href="#cb17-207" aria-hidden="true" tabindex="-1"></a>viewof colonEndpoint <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="st">"Overall survival"</span><span class="op">,</span><span class="st">"Disease-free survival"</span>]<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Clinical endpoint"</span>})</span>
+<span id="cb17-208"><a href="#cb17-208" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">330</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">65</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Days since enrolment"</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="dv">2557</span>]}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="dv">1</span>]<span class="op">,</span><span class="dt">tickFormat</span><span class="op">:</span>d<span class="kw">=&gt;</span><span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span><span class="op">*</span>d)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Survival probability"</span>}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">line</span>(colonCurves<span class="op">.</span><span class="fu">filter</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Endpoint</span><span class="op">===</span>colonEndpoint)<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"TimeDays"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Survival"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span><span class="st">"Treatment"</span><span class="op">,</span><span class="dt">curve</span><span class="op">:</span><span class="st">"step-after"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="dv">2</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleX</span>([treatmentYears<span class="op">*</span><span class="fl">365.25</span>]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-17-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-17-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Mathematical foundations
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Restricted mean survival is the area beneath the survival curve:</p>
+<p><span class="math display">\[\mu(\tau)=E[\min(T,\tau)]=\int_0^\tau S(t)\,dt.\]</span></p>
+<p>The treatment difference is <span class="math inline">\(\Delta(\tau)=\int_0^\tau[S_1(t)-S_0(t)]\,dt\)</span>. Its derivative, wherever defined, is the instantaneous difference in survival probabilities. The numerical integration discrepancy was below <span class="math inline">\(2\times10^{-13}\)</span> days.</p>
+<p>The clinical state graphic subtracts disease-free RMST from overall RMST to estimate time alive following recurrence. It is a decomposition of separately estimated survival curves, not a fitted multistate model, and relies on compatible endpoint and censoring assumptions. Confidence intervals are pointwise, without multiplicity adjustment across horizons. The historical treatment regimens are not recommendations for current care.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="can-statistical-analysis-manufacture-a-treatment-benefit" class="level2">
+<h2 class="anchored" data-anchor-id="can-statistical-analysis-manufacture-a-treatment-benefit">5. Can statistical analysis manufacture a treatment benefit?</h2>
+<p>A patient must survive long enough to receive a heart transplant. If we classify everyone who eventually receives one as treated from the beginning of follow-up, we credit treatment with survival that occurred before it was administered. This is immortal time bias.</p>
+<p>In a historical cohort of 103 patients, 69 received transplants. Retrospective classification incorrectly allocates 2,668.5 patient-days to treatment, removing 44.8% of the actual untreated observation time.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb18" data-startfrom="231" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 230;"><span id="cb18-231"><a href="#cb18-231" aria-hidden="true" tabindex="-1"></a>heartSensitivity <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/heart-immortal-time-sensitivity.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb18-232"><a href="#cb18-232" aria-hidden="true" tabindex="-1"></a>heartModels <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/heart-cox-summary.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb18-233"><a href="#cb18-233" aria-hidden="true" tabindex="-1"></a>heartRisk <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/heart-risk-sets.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span><span class="kw">true</span>})</span>
+<span id="cb18-234"><a href="#cb18-234" aria-hidden="true" tabindex="-1"></a>viewof misclassification <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span><span class="dv">100</span>]<span class="op">,</span>{<span class="dt">step</span><span class="op">:</span><span class="dv">1</span><span class="op">,</span><span class="dt">value</span><span class="op">:</span><span class="dv">100</span><span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Percentage of eligible waiting time misclassified"</span>})</span>
+<span id="cb18-235"><a href="#cb18-235" aria-hidden="true" tabindex="-1"></a>heartRow <span class="op">=</span> heartSensitivity[<span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(misclassification<span class="op">*</span><span class="dv">2</span>)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-18-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-18-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-18-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-18-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-18-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb19" data-startfrom="239" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 238;"><span id="cb19-239"><a href="#cb19-239" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="research-interpretation"&gt;&lt;strong&gt;</span><span class="sc">${</span>heartRow<span class="op">.</span><span class="at">MisclassifiedDays</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs"> incorrectly allocated patient-days&lt;/strong&gt;&lt;p&gt;Apparent mortality rate reduction: </span><span class="sc">${</span>heartRow<span class="op">.</span><span class="at">ApparentRateReduction</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%.&lt;/p&gt;&lt;small&gt;The same 75 deaths and 31,954 patient-days remain in the dataset.&lt;/small&gt;&lt;div style="display:flex;height:28px;margin-top:12px;overflow:hidden;border-radius:4px"&gt;&lt;div style="background:#64748B;width:</span><span class="sc">${</span><span class="dv">100</span><span class="op">*</span>heartRow<span class="op">.</span><span class="at">WaitingDays</span><span class="op">/</span><span class="dv">31954</span><span class="sc">}</span><span class="vs">%"&gt;&lt;/div&gt;&lt;div style="background:#D97706;width:</span><span class="sc">${</span><span class="dv">100</span><span class="op">*</span>heartRow<span class="op">.</span><span class="at">MisclassifiedDays</span><span class="op">/</span><span class="dv">31954</span><span class="sc">}</span><span class="vs">%"&gt;&lt;/div&gt;&lt;div style="background:#0D9488;width:</span><span class="sc">${</span><span class="dv">100</span><span class="op">*</span><span class="fl">25998.5</span><span class="op">/</span><span class="dv">31954</span><span class="sc">}</span><span class="vs">%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;Grey: correctly allocated waiting time. Orange: misclassified waiting time. Teal: post-transplant time.&lt;/p&gt;&lt;/div&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-19" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb20" data-startfrom="244" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 243;"><span id="cb20-244"><a href="#cb20-244" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">230</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">145</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="dv">350</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Deaths per 100 patient-years"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="kw">null</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">barX</span>([{<span class="dt">Group</span><span class="op">:</span><span class="st">"Without transplant"</span><span class="op">,</span><span class="dt">Rate</span><span class="op">:</span>heartRow<span class="op">.</span><span class="at">WaitingMortalityRate</span>}<span class="op">,</span>{<span class="dt">Group</span><span class="op">:</span><span class="st">"With transplant"</span><span class="op">,</span><span class="dt">Rate</span><span class="op">:</span>heartRow<span class="op">.</span><span class="at">TransplantMortalityRate</span>}]<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"Rate"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Group"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Group</span><span class="op">===</span><span class="st">"With transplant"</span><span class="op">?</span><span class="st">"#0D9488"</span><span class="op">:</span><span class="st">"#64748B"</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-20" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>The crude rate ratio almost halves under retrospective classification. The Cox model, which compares patients at the same death times rather than pooling person-time, changes even more dramatically.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb21" data-startfrom="251" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 250;"><span id="cb21-251"><a href="#cb21-251" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">260</span><span class="op">,</span><span class="dt">marginLeft</span><span class="op">:</span><span class="dv">175</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">type</span><span class="op">:</span><span class="st">"log"</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="op">.</span><span class="dv">08</span><span class="op">,</span><span class="dv">3</span>]<span class="op">,</span><span class="dt">label</span><span class="op">:</span><span class="st">"Mortality hazard ratio (log scale)"</span>}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">label</span><span class="op">:</span><span class="kw">null</span>}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">1</span>]<span class="op">,</span>{<span class="dt">strokeDasharray</span><span class="op">:</span><span class="st">"4,4"</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">ruleY</span>(heartModels<span class="op">,</span>{<span class="dt">y</span><span class="op">:</span><span class="st">"Model"</span><span class="op">,</span><span class="dt">x1</span><span class="op">:</span><span class="st">"Lower"</span><span class="op">,</span><span class="dt">x2</span><span class="op">:</span><span class="st">"Upper"</span><span class="op">,</span><span class="dt">stroke</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Model</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"Naive"</span>)<span class="op">?</span><span class="st">"#D97706"</span><span class="op">:</span><span class="st">"#164E63"</span><span class="op">,</span><span class="dt">strokeWidth</span><span class="op">:</span><span class="fl">2.5</span>})<span class="op">,</span>Plot<span class="op">.</span><span class="fu">dot</span>(heartModels<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"HazardRatio"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"Model"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span>d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">Model</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"Naive"</span>)<span class="op">?</span><span class="st">"#D97706"</span><span class="op">:</span><span class="st">"#164E63"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-21" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>The adjusted hazard ratio changes from <strong>0.182 to 0.990</strong> (corrected 95% CI 0.532–1.842). The apparent strong association disappears, despite adjustment for age, entry year and prior surgery in both models. This does not establish that transplantation is ineffective: the corrected observational comparison remains susceptible to confounding and has substantial uncertainty.</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb22" data-startfrom="259" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 258;"><span id="cb22-259"><a href="#cb22-259" aria-hidden="true" tabindex="-1"></a>viewof riskDay <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(heartRisk<span class="op">.</span><span class="fu">map</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">TimeDays</span>)<span class="op">,</span>{<span class="dt">label</span><span class="op">:</span><span class="st">"Select an observed death time (days)"</span>})</span>
+<span id="cb22-260"><a href="#cb22-260" aria-hidden="true" tabindex="-1"></a>riskRow <span class="op">=</span> heartRisk<span class="op">.</span><span class="fu">find</span>(d<span class="kw">=&gt;</span>d<span class="op">.</span><span class="at">TimeDays</span><span class="op">===</span>riskDay)</span>
+<span id="cb22-261"><a href="#cb22-261" aria-hidden="true" tabindex="-1"></a>riskDots <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>riskRow<span class="op">.</span><span class="at">AtRisk</span>}<span class="op">,</span>(_<span class="op">,</span>i)<span class="kw">=&gt;</span>({<span class="dt">x</span><span class="op">:</span>i<span class="op">%</span><span class="dv">20</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(i<span class="op">/</span><span class="dv">20</span>)<span class="op">,</span><span class="dt">Group</span><span class="op">:</span>i<span class="op">&lt;</span>riskRow<span class="op">.</span><span class="at">CorrectTreatedAtRisk</span><span class="op">?</span><span class="st">"Already transplanted"</span><span class="op">:</span>i<span class="op">&lt;</span>riskRow<span class="op">.</span><span class="at">NaiveTreatedAtRisk</span><span class="op">?</span><span class="st">"Future recipient, still waiting"</span><span class="op">:</span><span class="st">"Never transplanted"</span>}))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-22-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-22-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-22-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb23" data-startfrom="265" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 264;"><span id="cb23-265"><a href="#cb23-265" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="research-interpretation"&gt;&lt;strong&gt;</span><span class="sc">${</span>riskRow<span class="op">.</span><span class="at">MisclassifiedAtRisk</span><span class="sc">}</span><span class="vs"> of </span><span class="sc">${</span>riskRow<span class="op">.</span><span class="at">AtRisk</span><span class="sc">}</span><span class="vs"> patients misclassified&lt;/strong&gt;&lt;p&gt;At day </span><span class="sc">${</span>riskDay<span class="sc">}</span><span class="vs">, </span><span class="sc">${</span>riskRow<span class="op">.</span><span class="at">CorrectTreatedAtRisk</span><span class="sc">}</span><span class="vs"> patients had already received a transplant, but retrospective classification counted </span><span class="sc">${</span>riskRow<span class="op">.</span><span class="at">NaiveTreatedAtRisk</span><span class="sc">}</span><span class="vs"> as treated.&lt;/p&gt;&lt;/div&gt;`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-23" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb24" data-startfrom="270" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 269;"><span id="cb24-270"><a href="#cb24-270" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">height</span><span class="op">:</span><span class="dv">190</span><span class="op">,</span><span class="dt">axis</span><span class="op">:</span><span class="kw">null</span><span class="op">,</span><span class="dt">x</span><span class="op">:</span>{<span class="dt">domain</span><span class="op">:</span>[<span class="op">-</span><span class="dv">1</span><span class="op">,</span><span class="dv">20</span>]}<span class="op">,</span><span class="dt">y</span><span class="op">:</span>{<span class="dt">reverse</span><span class="op">:</span><span class="kw">true</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="dv">0</span><span class="op">,</span><span class="dv">5</span>]}<span class="op">,</span><span class="dt">color</span><span class="op">:</span>{<span class="dt">legend</span><span class="op">:</span><span class="kw">true</span><span class="op">,</span><span class="dt">domain</span><span class="op">:</span>[<span class="st">"Already transplanted"</span><span class="op">,</span><span class="st">"Future recipient, still waiting"</span><span class="op">,</span><span class="st">"Never transplanted"</span>]<span class="op">,</span><span class="dt">range</span><span class="op">:</span>[<span class="st">"#0D9488"</span><span class="op">,</span><span class="st">"#D97706"</span><span class="op">,</span><span class="st">"#64748B"</span>]}<span class="op">,</span><span class="dt">marks</span><span class="op">:</span>[Plot<span class="op">.</span><span class="fu">dot</span>(riskDots<span class="op">,</span>{<span class="dt">x</span><span class="op">:</span><span class="st">"x"</span><span class="op">,</span><span class="dt">y</span><span class="op">:</span><span class="st">"y"</span><span class="op">,</span><span class="dt">fill</span><span class="op">:</span><span class="st">"Group"</span><span class="op">,</span><span class="dt">r</span><span class="op">:</span><span class="dv">5</span>})]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-24" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>Misclassification affects 64 of 75 deaths and persists until day 308. The first death occurs when none of the 103 patients has yet entered the treated risk set, although the naive model labels 69 as treated.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Mathematical foundations
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(T_0,T_1\)</span> denote untreated and treated person-time, and <span class="math inline">\(I\)</span> the event-free waiting time incorrectly transferred between them. With death counts unchanged,</p>
+<p><span class="math display">\[\frac{RR_{naive}}{RR_{correct}}=\frac{1-I/T_0}{1+I/T_1}.\]</span></p>
+<p>For positive <span class="math inline">\(I&lt;T_0\)</span>, this factor is less than one. In this dataset it is approximately 0.501. This identity concerns crude rates, not hazard ratios.</p>
+<p>For an unadjusted binary Cox model at a single untied death time, the risk-set denominator is <span class="math inline">\(\sum_{i\in R(t)}\exp(\beta Z_i(t))\)</span>. Misclassifying <span class="math inline">\(m\)</span> waiting patients changes the denominator by <span class="math inline">\(m(e^\beta-1)\)</span>. The fitted models use Efron handling of tied deaths. Correct treatment timing removes this particular distortion, not time-varying confounding or clinical selection bias.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="what-these-investigations-establish" class="level2">
+<h2 class="anchored" data-anchor-id="what-these-investigations-establish">What these investigations establish</h2>
+<p>The central lesson is that a survival estimate is meaningful only in relation to a precisely defined question. Conditional prognosis, competing-event incidence, predictive accuracy, restricted survival and treatment-associated hazard are distinct quantities. Each requires its own definition of time, population and clinical outcome.</p>
+<p>The five examples show why statistical sophistication must follow, rather than substitute for, correct clinical reasoning. More complex models do not automatically predict better, and highly significant associations can arise from incorrect exposure classification.</p>
+</section>
+<section id="reproducibility-and-sources" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility-and-sources">Reproducibility and sources</h2>
+<p>All analyses use historical datasets distributed with the R <code>survival</code> package: <code>lung</code>, <code>pbc</code>, <code>pbcseq</code>, <code>colon</code> and <code>heart</code>. The PBC longitudinal cohort overlaps the baseline PBC study and is not an independent replication. The underlying package documentation describes the original studies and variable definitions.</p>
+<p>The seven R scripts in the <a href="https://github.com/weatherquant/statistical-genomics/tree/main/papers/04-survival-analysis/analysis">analysis directory</a> generate the empirical results, uncertainty estimates and publication datasets. The <a href="data/publication-manifest.csv">publication manifest</a> records file dimensions and checksums; the <a href="data/publication-validation.csv">validation report</a> records eleven successful numerical checks. Patient-level prediction records and bootstrap draws are excluded from the browser data.</p>
+<p>Further reading: <a href="https://cran.r-project.org/package=survival">R survival package documentation</a>; Kaplan and Meier (1958), <em>Nonparametric estimation from incomplete observations</em>; Cox (1972), <em>Regression models and life-tables</em>; Aalen and Johansen (1978), <em>An empirical transition matrix for non-homogeneous Markov chains based on censored observations</em>; Royston and Parmar (2013), <em>Restricted mean survival time: an alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome</em>.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imx1bmdDb25kaXRpb25hbCA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9sdW5nLWNvbmRpdGlvbmFsLXN1cnZpdmFsLmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxubHVuZ0N1cnZlcyA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9sdW5nLXN1cnZpdmFsLWhlYWx0aC5jc3ZcIikuY3N2KHt0eXBlZDp0cnVlfSlcbnZpZXdvZiBsdW5nR3JvdXAgPSBJbnB1dHMuc2VsZWN0KFsuLi5uZXcgU2V0KGx1bmdDb25kaXRpb25hbC5tYXAoZD0+ZC5Hcm91cCkpXSwge2xhYmVsOlwiQmFzZWxpbmUgZnVuY3Rpb25hbCBoZWFsdGhcIiwgdmFsdWU6XCJBbGwgcGF0aWVudHNcIn0pXG52aWV3b2YgZWxhcHNlZERheXMgPSBJbnB1dHMucmFuZ2UoWzAsNzIwXSwge3N0ZXA6MzAsdmFsdWU6MTgwLGxhYmVsOlwiRGF5cyBhbHJlYWR5IHN1cnZpdmVkXCJ9KVxubHVuZ1NlbGVjdGVkID0gbHVuZ0NvbmRpdGlvbmFsLmZpbmQoZD0+ZC5Hcm91cD09PWx1bmdHcm91cCAmJiBkLkRheXNBbHJlYWR5U3Vydml2ZWQ9PT1lbGFwc2VkRGF5cylcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPGRpdiBjbGFzcz1cInJlc2VhcmNoLWludGVycHJldGF0aW9uXCI+PHN0cm9uZz4keyhsdW5nU2VsZWN0ZWQ/LlN1cHBvcnRlZD09PXRydWUgfHwgbHVuZ1NlbGVjdGVkPy5TdXBwb3J0ZWQ9PT1cIlRSVUVcIikgPyAoMTAwKmx1bmdTZWxlY3RlZC5Db25kaXRpb25hbFN1cnZpdmFsKS50b0ZpeGVkKDEpK1wiJVwiIDogXCJJbnN1ZmZpY2llbnQgZm9sbG93LXVwXCJ9PC9zdHJvbmc+PHA+RXN0aW1hdGVkIGNoYW5jZSBvZiBzdXJ2aXZpbmcgYW5vdGhlciAxODAgZGF5cywgZ2l2ZW4gc3Vydml2YWwgdG8gZGF5ICR7ZWxhcHNlZERheXN9LjwvcD48c21hbGw+JHtsdW5nU2VsZWN0ZWQ/LkF0Umlza05vdyA/PyBcIuKAlFwifSBwYXRpZW50cyBzdGlsbCB1bmRlciBvYnNlcnZhdGlvbiBhdCB0aGUgYXNzZXNzbWVudCBkYXRlOyAke2x1bmdTZWxlY3RlZD8uQXRSaXNrRnV0dXJlID8/IFwi4oCUXCJ9IGF0IHRoZSBmdXR1cmUgaG9yaXpvbi48L3NtYWxsPjwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7aGVpZ2h0OjMyMCxtYXJnaW5MZWZ0OjY1LHg6e2xhYmVsOlwiRGF5cyBhbHJlYWR5IHN1cnZpdmVkXCJ9LHk6e2RvbWFpbjpbMCwxXSx0aWNrRm9ybWF0OmQ9PmAke01hdGgucm91bmQoZCoxMDApfSVgLGxhYmVsOlwiQ2hhbmNlIG9mIGFub3RoZXIgMTgwIGRheXNcIn0sbWFya3M6W1Bsb3QucnVsZVkoWzAsMV0se3N0cm9rZU9wYWNpdHk6LjE1fSksUGxvdC5saW5lKGx1bmdDb25kaXRpb25hbC5maWx0ZXIoZD0+ZC5Hcm91cD09PWx1bmdHcm91cCkse3g6XCJEYXlzQWxyZWFkeVN1cnZpdmVkXCIseTpkPT4oZC5TdXBwb3J0ZWQ9PT10cnVlIHx8IGQuU3VwcG9ydGVkPT09XCJUUlVFXCIpP2QuQ29uZGl0aW9uYWxTdXJ2aXZhbDpOYU4sc3Ryb2tlOlwiIzE2NEU2M1wiLHN0cm9rZVdpZHRoOjIuNX0pLFBsb3QucnVsZVgoW2VsYXBzZWREYXlzXSx7c3Ryb2tlOlwiI0Q5NzcwNlwiLHN0cm9rZURhc2hhcnJheTpcIjQsNFwifSksUGxvdC5kb3QoKGx1bmdTZWxlY3RlZD8uU3VwcG9ydGVkPT09dHJ1ZSB8fCBsdW5nU2VsZWN0ZWQ/LlN1cHBvcnRlZD09PVwiVFJVRVwiKT9bbHVuZ1NlbGVjdGVkXTpbXSx7eDpcIkRheXNBbHJlYWR5U3Vydml2ZWRcIix5OlwiQ29uZGl0aW9uYWxTdXJ2aXZhbFwiLGZpbGw6XCIjRDk3NzA2XCIscjo2fSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7aGVpZ2h0OjM0MCxtYXJnaW5MZWZ0OjY1LGNvbG9yOntsZWdlbmQ6dHJ1ZX0seDp7bGFiZWw6XCJEYXlzIHNpbmNlIGVucm9sbWVudFwifSx5Ontkb21haW46WzAsMV0sdGlja0Zvcm1hdDpkPT5gJHtNYXRoLnJvdW5kKGQqMTAwKX0lYCxsYWJlbDpcIlN1cnZpdmFsIHByb2JhYmlsaXR5XCJ9LG1hcmtzOltQbG90LmxpbmUobHVuZ0N1cnZlcyx7eDpcIlRpbWVEYXlzXCIseTpcIlN1cnZpdmFsXCIsc3Ryb2tlOlwiR3JvdXBcIixjdXJ2ZTpcInN0ZXAtYWZ0ZXJcIixzdHJva2VXaWR0aDoyfSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InBiY0xhbmRtYXJrcyA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9wYmMtY29tcGV0aW5nLXJpc2stbGFuZG1hcmtzLmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxucGJjQ3VydmVzID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL3BiYy1jb21wZXRpbmctcmlzay1jdXJ2ZXMuY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG52aWV3b2YgbGl2ZXJHcm91cCA9IElucHV0cy5zZWxlY3QoWy4uLm5ldyBTZXQocGJjTGFuZG1hcmtzLm1hcChkPT5kLkdyb3VwKSldLHtsYWJlbDpcIkRpc2Vhc2Ugc2V2ZXJpdHlcIix2YWx1ZTpcIkFsbCBwYXRpZW50c1wifSlcbnZpZXdvZiBsaXZlclllYXJzID0gSW5wdXRzLnNlbGVjdChbMSwzLDUsNywxMF0se2xhYmVsOlwiWWVhcnMgc2luY2UgZW5yb2xtZW50XCIsdmFsdWU6MTB9KVxubGl2ZXJSb3cgPSBwYmNMYW5kbWFya3MuZmluZChkPT5kLkdyb3VwPT09bGl2ZXJHcm91cCAmJiBkLlllYXJzPT09bGl2ZXJZZWFycylcbmxpdmVyU3RhdGVzID0gKGxpdmVyUm93Py5TdXBwb3J0ZWQ9PT10cnVlIHx8IGxpdmVyUm93Py5TdXBwb3J0ZWQ9PT1cIlRSVUVcIikgPyBbe1N0YXRlOlwiRGVhdGggYmVmb3JlIHRyYW5zcGxhbnRcIixQcm9iYWJpbGl0eTpsaXZlclJvdy5EZWF0aENJRn0se1N0YXRlOlwiVHJhbnNwbGFudCBhcyBmaXJzdCBldmVudFwiLFByb2JhYmlsaXR5OmxpdmVyUm93LlRyYW5zcGxhbnRDSUZ9LHtTdGF0ZTpcIkFsaXZlIHdpdGhvdXQgdHJhbnNwbGFudFwiLFByb2JhYmlsaXR5OmxpdmVyUm93LkV2ZW50RnJlZX1dIDogW11cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPGRpdiBjbGFzcz1cInJlc2VhcmNoLWludGVycHJldGF0aW9uXCI+JHsobGl2ZXJSb3c/LlN1cHBvcnRlZD09PXRydWUgfHwgbGl2ZXJSb3c/LlN1cHBvcnRlZD09PVwiVFJVRVwiKSA/IGh0bWxgPHN0cm9uZz4keygxMDAqbGl2ZXJSb3cuRGVhdGhDSUYpLnRvRml4ZWQoMSl9JSBkZWF0aCBiZWZvcmUgdHJhbnNwbGFudGF0aW9uPC9zdHJvbmc+PHA+SWdub3JpbmcgdGhlIGNvbXBldGluZyBldmVudCBnaXZlcyAkeygxMDAqbGl2ZXJSb3cuTmFpdmVEZWF0aCkudG9GaXhlZCgxKX0lLCBhIGRpZmZlcmVuY2Ugb2YgJHsoMTAwKihsaXZlclJvdy5OYWl2ZURlYXRoLWxpdmVyUm93LkRlYXRoQ0lGKSkudG9GaXhlZCgyKX0gcGVyY2VudGFnZSBwb2ludHMuPC9wPjxzbWFsbD4ke2xpdmVyUm93LkF0Umlza30gcGF0aWVudHMgYXQgcmlzayBhdCB0aGlzIGhvcml6b24uPC9zbWFsbD5gIDogXCJJbnN1ZmZpY2llbnQgZm9sbG93LXVwIGF0IHRoaXMgaG9yaXpvbi5cIn08L2Rpdj5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJQbG90LnBsb3Qoe2hlaWdodDoyMTAsbWFyZ2luTGVmdDoxNjUseDp7ZG9tYWluOlswLDFdLHRpY2tGb3JtYXQ6ZD0+YCR7TWF0aC5yb3VuZCgxMDAqZCl9JWAsbGFiZWw6XCJFc3RpbWF0ZWQgcHJvYmFiaWxpdHlcIn0seTp7bGFiZWw6bnVsbH0sY29sb3I6e2RvbWFpbjpbXCJEZWF0aCBiZWZvcmUgdHJhbnNwbGFudFwiLFwiVHJhbnNwbGFudCBhcyBmaXJzdCBldmVudFwiLFwiQWxpdmUgd2l0aG91dCB0cmFuc3BsYW50XCJdLHJhbmdlOltcIiM5MzNCNTJcIixcIiNEOTc3MDZcIixcIiMwRDk0ODhcIl19LG1hcmtzOltQbG90LmJhclgobGl2ZXJTdGF0ZXMse3g6XCJQcm9iYWJpbGl0eVwiLHk6XCJTdGF0ZVwiLGZpbGw6XCJTdGF0ZVwifSksUGxvdC50ZXh0KGxpdmVyU3RhdGVzLHt4OlwiUHJvYmFiaWxpdHlcIix5OlwiU3RhdGVcIix0ZXh0OmQ9PmAkeygxMDAqZC5Qcm9iYWJpbGl0eSkudG9GaXhlZCgxKX0lYCxkeDo1LHRleHRBbmNob3I6XCJzdGFydFwifSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7aGVpZ2h0OjMyMCxtYXJnaW5MZWZ0OjY1LHg6e2xhYmVsOlwiWWVhcnMgc2luY2UgZW5yb2xtZW50XCJ9LHk6e2RvbWFpbjpbMCwxXSx0aWNrRm9ybWF0OmQ9PmAke01hdGgucm91bmQoMTAwKmQpfSVgLGxhYmVsOlwiRGVhdGggcHJvYmFiaWxpdHlcIn0sbWFya3M6W1Bsb3QubGluZShwYmNDdXJ2ZXMuZmlsdGVyKGQ9PmQuR3JvdXA9PT1saXZlckdyb3VwKSx7eDpcIlRpbWVZZWFyc1wiLHk6XCJEZWF0aENJRlwiLHN0cm9rZTpcIiMxNjRFNjNcIixjdXJ2ZTpcInN0ZXAtYWZ0ZXJcIixzdHJva2VXaWR0aDoyLjV9KSxQbG90LmxpbmUocGJjQ3VydmVzLmZpbHRlcihkPT5kLkdyb3VwPT09bGl2ZXJHcm91cCkse3g6XCJUaW1lWWVhcnNcIix5OlwiTmFpdmVEZWF0aFwiLHN0cm9rZTpcIiNEOTc3MDZcIixjdXJ2ZTpcInN0ZXAtYWZ0ZXJcIixzdHJva2VEYXNoYXJyYXk6XCI1LDNcIixzdHJva2VXaWR0aDoyfSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InByZWRpY3Rpb25TY29yZXMgPSBGaWxlQXR0YWNobWVudChcImRhdGEvZHluYW1pYy1wZXJmb3JtYW5jZS5jc3ZcIikuY3N2KHt0eXBlZDp0cnVlfSlcbnByZWRpY3Rpb25JbnRlcnZhbHMgPSBGaWxlQXR0YWNobWVudChcImRhdGEvZHluYW1pYy1wcmVkaWN0aXZlLXVuY2VydGFpbnR5LmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxucHJlZGljdGlvbkNoYW5nZXMgPSBGaWxlQXR0YWNobWVudChcImRhdGEvZHluYW1pYy1jaGFuZ2Utc3VtbWFyeS5jc3ZcIikuY3N2KHt0eXBlZDp0cnVlfSlcbnZpZXdvZiBwcmVkaWN0aW9uRGF5ID0gSW5wdXRzLnNlbGVjdChbMzY1LDczMCwxMDk1LDE4MjZdLHtsYWJlbDpcIkFzc2Vzc21lbnQgZGF5XCIsdmFsdWU6MzY1fSlcbnNjb3JlUm93cyA9IHByZWRpY3Rpb25TY29yZXMuZmlsdGVyKGQ9PmQuTGFuZG1hcms9PT1wcmVkaWN0aW9uRGF5KVxuc2NvcmVCYXNlbGluZSA9IHNjb3JlUm93cy5maW5kKGQ9PmQuTWV0aG9kPT09XCJCYXNlbGluZVwiKS5CcmllclNjb3JlXG5zY29yZVVwZGF0ZWQgPSBzY29yZVJvd3MuZmluZChkPT5kLk1ldGhvZD09PVwiVXBkYXRlZFwiKS5CcmllclNjb3JlXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8ZGl2IGNsYXNzPVwicmVzZWFyY2gtaW50ZXJwcmV0YXRpb25cIj48c3Ryb25nPiR7KDEwMCooMS1zY29yZVVwZGF0ZWQvc2NvcmVCYXNlbGluZSkpLnRvRml4ZWQoMSl9JSBsb3dlciBwcmVkaWN0aW9uIGVycm9yPC9zdHJvbmc+PHA+VXNpbmcgbGF0ZXN0IG1lYXN1cmVtZW50cyByYXRoZXIgdGhhbiBiYXNlbGluZSBtZWFzdXJlbWVudHMgYXQgdGhlIHNlbGVjdGVkIGFzc2Vzc21lbnQgZGF0ZS48L3A+PC9kaXY+YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7aGVpZ2h0OjIzMCxtYXJnaW5MZWZ0OjEwMCx4Ontkb21haW46WzAsLjE2XSxsYWJlbDpcIlByZWRpY3Rpb24gZXJyb3IgKGxvd2VyIGlzIGJldHRlcilcIn0seTp7bGFiZWw6bnVsbH0sY29sb3I6e2RvbWFpbjpbXCJCYXNlbGluZVwiLFwiVXBkYXRlZFwiLFwiVHJhamVjdG9yeVwiXSxyYW5nZTpbXCIjNjQ3NDhCXCIsXCIjMEQ5NDg4XCIsXCIjMTY0RTYzXCJdfSxtYXJrczpbUGxvdC5iYXJYKHNjb3JlUm93cyx7eDpcIkJyaWVyU2NvcmVcIix5OlwiTWV0aG9kXCIsZmlsbDpcIk1ldGhvZFwifSksUGxvdC50ZXh0KHNjb3JlUm93cyx7eDpcIkJyaWVyU2NvcmVcIix5OlwiTWV0aG9kXCIsdGV4dDpkPT5kLkJyaWVyU2NvcmUudG9GaXhlZCgzKSxkeDo1LHRleHRBbmNob3I6XCJzdGFydFwifSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJyZWxhdGl2ZUludGVydmFscyA9IHByZWRpY3Rpb25JbnRlcnZhbHMuZmlsdGVyKGQ9PmQuQ29tcGFyaXNvbi5zdGFydHNXaXRoKFwiUmVsYXRpdmVcIikpLm1hcChkPT4oey4uLmQsTGFiZWw6YFllYXIgJHtNYXRoLnJvdW5kKGQuTGFuZG1hcmsvMzY1LjI1KX0g4oCUICR7ZC5Db21wYXJpc29uLmluY2x1ZGVzKFwiVXBkYXRlZFwiKT9cIkxhdGVzdCB2YWx1ZXNcIjpcIldpdGggc2xvcGVzXCJ9YH0pKVxuUGxvdC5wbG90KHtoZWlnaHQ6MzQwLG1hcmdpbkxlZnQ6MTQ1LHg6e2xhYmVsOlwiUmVkdWN0aW9uIGluIHByZWRpY3Rpb24gZXJyb3IgKCUpXCJ9LHk6e2xhYmVsOm51bGx9LGNvbG9yOntkb21haW46W1wiUmVsYXRpdmVVcGRhdGVkR2FpblwiLFwiUmVsYXRpdmVUcmFqZWN0b3J5R2FpblwiXSxyYW5nZTpbXCIjMEQ5NDg4XCIsXCIjMTY0RTYzXCJdfSxtYXJrczpbUGxvdC5ydWxlWChbMF0se3N0cm9rZURhc2hhcnJheTpcIjQsNFwifSksUGxvdC5ydWxlWShyZWxhdGl2ZUludGVydmFscyx7eTpcIkxhYmVsXCIseDE6XCJMb3dlclwiLHgyOlwiVXBwZXJcIixzdHJva2U6XCJDb21wYXJpc29uXCIsc3Ryb2tlV2lkdGg6Mn0pLFBsb3QuZG90KHJlbGF0aXZlSW50ZXJ2YWxzLHt5OlwiTGFiZWxcIix4OlwiRXN0aW1hdGVcIixmaWxsOlwiQ29tcGFyaXNvblwiLHI6NX0pXX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEzIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiY29sb25HYWlucyA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9jb2xvbi1ybXN0LWJlbmVmaXQuY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG5jb2xvblN0YXRlcyA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9jb2xvbi1jbGluaWNhbC1zdGF0ZXMuY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG5jb2xvbkN1cnZlcyA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9jb2xvbi1zdXJ2aXZhbC1jdXJ2ZXMuY3N2XCIpLmNzdih7dHlwZWQ6dHJ1ZX0pXG52aWV3b2YgdHJlYXRtZW50WWVhcnMgPSBJbnB1dHMucmFuZ2UoWzEsN10se3N0ZXA6MSx2YWx1ZTo1LGxhYmVsOlwiQXNzZXNzbWVudCBob3Jpem9uICh5ZWFycylcIn0pXG52aWV3b2YgdHJlYXRtZW50Q2hvaWNlID0gSW5wdXRzLnNlbGVjdChbXCJDb21iaW5lZCB0cmVhdG1lbnRcIixcIkxldmFtaXNvbGVcIl0se2xhYmVsOlwiVHJlYXRtZW50IGNvbXBhcmVkIHdpdGggb2JzZXJ2YXRpb25cIn0pXG5zZWxlY3RlZEdhaW5zID0gY29sb25HYWlucy5maWx0ZXIoZD0+ZC5ZZWFycz09PXRyZWF0bWVudFllYXJzICYmIGQuVHJlYXRtZW50PT09dHJlYXRtZW50Q2hvaWNlKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPGRpdiBjbGFzcz1cInJlc2VhcmNoLWludGVycHJldGF0aW9uXCI+JHtzZWxlY3RlZEdhaW5zLm1hcChkPT5odG1sYDxwPjxzdHJvbmc+JHtkLkdhaW5Nb250aHM+PTA/XCIrXCI6XCJcIn0ke2QuR2Fpbk1vbnRocy50b0ZpeGVkKDIpfSBtb250aHM8L3N0cm9uZz4g4oCUICR7ZC5FbmRwb2ludC50b0xvd2VyQ2FzZSgpfTxicj48c21hbGw+OTUlIGludGVydmFsOiAke2QuTG93ZXJHYWluTW9udGhzLnRvRml4ZWQoMil9IHRvICR7ZC5VcHBlckdhaW5Nb250aHMudG9GaXhlZCgyKX0gbW9udGhzPC9zbWFsbD48L3A+YCl9PC9kaXY+YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7aGVpZ2h0OjMwMCxtYXJnaW5MZWZ0OjY1LHg6e2xhYmVsOlwiQXNzZXNzbWVudCBob3Jpem9uICh5ZWFycylcIn0seTp7bGFiZWw6XCJBZGRpdGlvbmFsIG1vbnRocyB2ZXJzdXMgb2JzZXJ2YXRpb25cIn0sY29sb3I6e2xlZ2VuZDp0cnVlfSxtYXJrczpbUGxvdC5ydWxlWShbMF0se3N0cm9rZURhc2hhcnJheTpcIjQsNFwifSksUGxvdC5saW5lKGNvbG9uR2FpbnMuZmlsdGVyKGQ9PmQuVHJlYXRtZW50PT09dHJlYXRtZW50Q2hvaWNlKSx7eDpcIlllYXJzXCIseTpcIkdhaW5Nb250aHNcIixzdHJva2U6XCJFbmRwb2ludFwiLHN0cm9rZVdpZHRoOjIuNX0pLFBsb3QuZG90KHNlbGVjdGVkR2FpbnMse3g6XCJZZWFyc1wiLHk6XCJHYWluTW9udGhzXCIsZmlsbDpcIkVuZHBvaW50XCIscjo2fSksUGxvdC5ydWxlWChbdHJlYXRtZW50WWVhcnNdLHtzdHJva2VPcGFjaXR5Oi4zfSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJzdGF0ZVJvd3MgPSBjb2xvblN0YXRlcy5maWx0ZXIoZD0+ZC5ZZWFycz09PXRyZWF0bWVudFllYXJzKS5mbGF0TWFwKGQ9Plt7VHJlYXRtZW50OmQuVHJlYXRtZW50LFN0YXRlOlwiQWxpdmUgZGlzZWFzZS1mcmVlXCIsTW9udGhzOmQuQWxpdmVEaXNlYXNlRnJlZX0se1RyZWF0bWVudDpkLlRyZWF0bWVudCxTdGF0ZTpcIkFsaXZlIGFmdGVyIHJlY3VycmVuY2VcIixNb250aHM6ZC5BbGl2ZUZvbGxvd2luZ1JlY3VycmVuY2V9LHtUcmVhdG1lbnQ6ZC5UcmVhdG1lbnQsU3RhdGU6XCJBZnRlciBkZWF0aFwiLE1vbnRoczpkLlRpbWVBZnRlckRlYXRofV0pXG5QbG90LnBsb3Qoe2hlaWdodDoyMzAsbWFyZ2luTGVmdDoxNDAseDp7ZG9tYWluOlswLHRyZWF0bWVudFllYXJzKjEyXSxsYWJlbDpcIkF2ZXJhZ2UgbW9udGhzIHdpdGhpbiBob3Jpem9uXCJ9LHk6e2xhYmVsOm51bGx9LGNvbG9yOntsZWdlbmQ6dHJ1ZSxkb21haW46W1wiQWxpdmUgZGlzZWFzZS1mcmVlXCIsXCJBbGl2ZSBhZnRlciByZWN1cnJlbmNlXCIsXCJBZnRlciBkZWF0aFwiXSxyYW5nZTpbXCIjMEQ5NDg4XCIsXCIjRDk3NzA2XCIsXCIjOTRBM0I4XCJdfSxtYXJrczpbUGxvdC5iYXJYKHN0YXRlUm93cyxQbG90LnN0YWNrWCh7eDpcIk1vbnRoc1wiLHk6XCJUcmVhdG1lbnRcIixmaWxsOlwiU3RhdGVcIn0pKV19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBjb2xvbkVuZHBvaW50ID0gSW5wdXRzLnNlbGVjdChbXCJPdmVyYWxsIHN1cnZpdmFsXCIsXCJEaXNlYXNlLWZyZWUgc3Vydml2YWxcIl0se2xhYmVsOlwiQ2xpbmljYWwgZW5kcG9pbnRcIn0pXG5QbG90LnBsb3Qoe2hlaWdodDozMzAsbWFyZ2luTGVmdDo2NSx4OntsYWJlbDpcIkRheXMgc2luY2UgZW5yb2xtZW50XCIsZG9tYWluOlswLDI1NTddfSx5Ontkb21haW46WzAsMV0sdGlja0Zvcm1hdDpkPT5gJHtNYXRoLnJvdW5kKDEwMCpkKX0lYCxsYWJlbDpcIlN1cnZpdmFsIHByb2JhYmlsaXR5XCJ9LGNvbG9yOntsZWdlbmQ6dHJ1ZX0sbWFya3M6W1Bsb3QubGluZShjb2xvbkN1cnZlcy5maWx0ZXIoZD0+ZC5FbmRwb2ludD09PWNvbG9uRW5kcG9pbnQpLHt4OlwiVGltZURheXNcIix5OlwiU3Vydml2YWxcIixzdHJva2U6XCJUcmVhdG1lbnRcIixjdXJ2ZTpcInN0ZXAtYWZ0ZXJcIixzdHJva2VXaWR0aDoyfSksUGxvdC5ydWxlWChbdHJlYXRtZW50WWVhcnMqMzY1LjI1XSx7c3Ryb2tlRGFzaGFycmF5OlwiNCw0XCJ9KV19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImhlYXJ0U2Vuc2l0aXZpdHkgPSBGaWxlQXR0YWNobWVudChcImRhdGEvaGVhcnQtaW1tb3J0YWwtdGltZS1zZW5zaXRpdml0eS5jc3ZcIikuY3N2KHt0eXBlZDp0cnVlfSlcbmhlYXJ0TW9kZWxzID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL2hlYXJ0LWNveC1zdW1tYXJ5LmNzdlwiKS5jc3Yoe3R5cGVkOnRydWV9KVxuaGVhcnRSaXNrID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL2hlYXJ0LXJpc2stc2V0cy5jc3ZcIikuY3N2KHt0eXBlZDp0cnVlfSlcbnZpZXdvZiBtaXNjbGFzc2lmaWNhdGlvbiA9IElucHV0cy5yYW5nZShbMCwxMDBdLHtzdGVwOjEsdmFsdWU6MTAwLGxhYmVsOlwiUGVyY2VudGFnZSBvZiBlbGlnaWJsZSB3YWl0aW5nIHRpbWUgbWlzY2xhc3NpZmllZFwifSlcbmhlYXJ0Um93ID0gaGVhcnRTZW5zaXRpdml0eVtNYXRoLnJvdW5kKG1pc2NsYXNzaWZpY2F0aW9uKjIpXVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPGRpdiBjbGFzcz1cInJlc2VhcmNoLWludGVycHJldGF0aW9uXCI+PHN0cm9uZz4ke2hlYXJ0Um93Lk1pc2NsYXNzaWZpZWREYXlzLnRvRml4ZWQoMSl9IGluY29ycmVjdGx5IGFsbG9jYXRlZCBwYXRpZW50LWRheXM8L3N0cm9uZz48cD5BcHBhcmVudCBtb3J0YWxpdHkgcmF0ZSByZWR1Y3Rpb246ICR7aGVhcnRSb3cuQXBwYXJlbnRSYXRlUmVkdWN0aW9uLnRvRml4ZWQoMSl9JS48L3A+PHNtYWxsPlRoZSBzYW1lIDc1IGRlYXRocyBhbmQgMzEsOTU0IHBhdGllbnQtZGF5cyByZW1haW4gaW4gdGhlIGRhdGFzZXQuPC9zbWFsbD48ZGl2IHN0eWxlPVwiZGlzcGxheTpmbGV4O2hlaWdodDoyOHB4O21hcmdpbi10b3A6MTJweDtvdmVyZmxvdzpoaWRkZW47Ym9yZGVyLXJhZGl1czo0cHhcIj48ZGl2IHN0eWxlPVwiYmFja2dyb3VuZDojNjQ3NDhCO3dpZHRoOiR7MTAwKmhlYXJ0Um93LldhaXRpbmdEYXlzLzMxOTU0fSVcIj48L2Rpdj48ZGl2IHN0eWxlPVwiYmFja2dyb3VuZDojRDk3NzA2O3dpZHRoOiR7MTAwKmhlYXJ0Um93Lk1pc2NsYXNzaWZpZWREYXlzLzMxOTU0fSVcIj48L2Rpdj48ZGl2IHN0eWxlPVwiYmFja2dyb3VuZDojMEQ5NDg4O3dpZHRoOiR7MTAwKjI1OTk4LjUvMzE5NTR9JVwiPjwvZGl2PjwvZGl2PjxwPkdyZXk6IGNvcnJlY3RseSBhbGxvY2F0ZWQgd2FpdGluZyB0aW1lLiBPcmFuZ2U6IG1pc2NsYXNzaWZpZWQgd2FpdGluZyB0aW1lLiBUZWFsOiBwb3N0LXRyYW5zcGxhbnQgdGltZS48L3A+PC9kaXY+YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yMCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7aGVpZ2h0OjIzMCxtYXJnaW5MZWZ0OjE0NSx4Ontkb21haW46WzAsMzUwXSxsYWJlbDpcIkRlYXRocyBwZXIgMTAwIHBhdGllbnQteWVhcnNcIn0seTp7bGFiZWw6bnVsbH0sbWFya3M6W1Bsb3QuYmFyWChbe0dyb3VwOlwiV2l0aG91dCB0cmFuc3BsYW50XCIsUmF0ZTpoZWFydFJvdy5XYWl0aW5nTW9ydGFsaXR5UmF0ZX0se0dyb3VwOlwiV2l0aCB0cmFuc3BsYW50XCIsUmF0ZTpoZWFydFJvdy5UcmFuc3BsYW50TW9ydGFsaXR5UmF0ZX1dLHt4OlwiUmF0ZVwiLHk6XCJHcm91cFwiLGZpbGw6ZD0+ZC5Hcm91cD09PVwiV2l0aCB0cmFuc3BsYW50XCI/XCIjMEQ5NDg4XCI6XCIjNjQ3NDhCXCJ9KV19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlBsb3QucGxvdCh7aGVpZ2h0OjI2MCxtYXJnaW5MZWZ0OjE3NSx4Ont0eXBlOlwibG9nXCIsZG9tYWluOlsuMDgsM10sbGFiZWw6XCJNb3J0YWxpdHkgaGF6YXJkIHJhdGlvIChsb2cgc2NhbGUpXCJ9LHk6e2xhYmVsOm51bGx9LG1hcmtzOltQbG90LnJ1bGVYKFsxXSx7c3Ryb2tlRGFzaGFycmF5OlwiNCw0XCJ9KSxQbG90LnJ1bGVZKGhlYXJ0TW9kZWxzLHt5OlwiTW9kZWxcIix4MTpcIkxvd2VyXCIseDI6XCJVcHBlclwiLHN0cm9rZTpkPT5kLk1vZGVsLnN0YXJ0c1dpdGgoXCJOYWl2ZVwiKT9cIiNEOTc3MDZcIjpcIiMxNjRFNjNcIixzdHJva2VXaWR0aDoyLjV9KSxQbG90LmRvdChoZWFydE1vZGVscyx7eDpcIkhhemFyZFJhdGlvXCIseTpcIk1vZGVsXCIsZmlsbDpkPT5kLk1vZGVsLnN0YXJ0c1dpdGgoXCJOYWl2ZVwiKT9cIiNEOTc3MDZcIjpcIiMxNjRFNjNcIixyOjV9KV19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiByaXNrRGF5ID0gSW5wdXRzLnNlbGVjdChoZWFydFJpc2subWFwKGQ9PmQuVGltZURheXMpLHtsYWJlbDpcIlNlbGVjdCBhbiBvYnNlcnZlZCBkZWF0aCB0aW1lIChkYXlzKVwifSlcbnJpc2tSb3cgPSBoZWFydFJpc2suZmluZChkPT5kLlRpbWVEYXlzPT09cmlza0RheSlcbnJpc2tEb3RzID0gQXJyYXkuZnJvbSh7bGVuZ3RoOnJpc2tSb3cuQXRSaXNrfSwoXyxpKT0+KHt4OmklMjAseTpNYXRoLmZsb29yKGkvMjApLEdyb3VwOmk8cmlza1Jvdy5Db3JyZWN0VHJlYXRlZEF0Umlzaz9cIkFscmVhZHkgdHJhbnNwbGFudGVkXCI6aTxyaXNrUm93Lk5haXZlVHJlYXRlZEF0Umlzaz9cIkZ1dHVyZSByZWNpcGllbnQsIHN0aWxsIHdhaXRpbmdcIjpcIk5ldmVyIHRyYW5zcGxhbnRlZFwifSkpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIzIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8ZGl2IGNsYXNzPVwicmVzZWFyY2gtaW50ZXJwcmV0YXRpb25cIj48c3Ryb25nPiR7cmlza1Jvdy5NaXNjbGFzc2lmaWVkQXRSaXNrfSBvZiAke3Jpc2tSb3cuQXRSaXNrfSBwYXRpZW50cyBtaXNjbGFzc2lmaWVkPC9zdHJvbmc+PHA+QXQgZGF5ICR7cmlza0RheX0sICR7cmlza1Jvdy5Db3JyZWN0VHJlYXRlZEF0Umlza30gcGF0aWVudHMgaGFkIGFscmVhZHkgcmVjZWl2ZWQgYSB0cmFuc3BsYW50LCBidXQgcmV0cm9zcGVjdGl2ZSBjbGFzc2lmaWNhdGlvbiBjb3VudGVkICR7cmlza1Jvdy5OYWl2ZVRyZWF0ZWRBdFJpc2t9IGFzIHRyZWF0ZWQuPC9wPjwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMjQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJQbG90LnBsb3Qoe2hlaWdodDoxOTAsYXhpczpudWxsLHg6e2RvbWFpbjpbLTEsMjBdfSx5OntyZXZlcnNlOnRydWUsZG9tYWluOlswLDVdfSxjb2xvcjp7bGVnZW5kOnRydWUsZG9tYWluOltcIkFscmVhZHkgdHJhbnNwbGFudGVkXCIsXCJGdXR1cmUgcmVjaXBpZW50LCBzdGlsbCB3YWl0aW5nXCIsXCJOZXZlciB0cmFuc3BsYW50ZWRcIl0scmFuZ2U6W1wiIzBEOTQ4OFwiLFwiI0Q5NzcwNlwiLFwiIzY0NzQ4QlwiXX0sbWFya3M6W1Bsb3QuZG90KHJpc2tEb3RzLHt4OlwieFwiLHk6XCJ5XCIsZmlsbDpcIkdyb3VwXCIscjo1fSldfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbHVuZ0dyb3VwJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2VsYXBzZWREYXlzJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2xpdmVyR3JvdXAnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbGl2ZXJZZWFycycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwcmVkaWN0aW9uRGF5JykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3RyZWF0bWVudFllYXJzJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3RyZWF0bWVudENob2ljZScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjb2xvbkVuZHBvaW50JykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ21pc2NsYXNzaWZpY2F0aW9uJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3Jpc2tEYXknKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../papers/04-survival-analysis";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+  const viewSource = window.document.getElementById('quarto-view-source') ||
+                     window.document.getElementById('quarto-code-tools-source');
+  if (viewSource) {
+    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+    viewSource.addEventListener("click", function(e) {
+      if (sourceUrl) {
+        // rstudio viewer pane
+        if (/\bcapabilities=\b/.test(window.location)) {
+          window.open(sourceUrl);
+        } else {
+          window.location.href = sourceUrl;
+        }
+      } else {
+        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+        modal.show();
+      }
+      return false;
+    });
+  }
+  function toggleCodeHandler(show) {
+    return function(e) {
+      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+      for (let i=0; i<detailsSrc.length; i++) {
+        const details = detailsSrc[i].parentElement;
+        if (show) {
+          details.open = true;
+        } else {
+          details.removeAttribute("open");
+        }
+      }
+      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+      const fromCls = show ? "hidden" : "unhidden";
+      const toCls = show ? "unhidden" : "hidden";
+      for (let i=0; i<cellCodeDivs.length; i++) {
+        const codeDiv = cellCodeDivs[i];
+        if (codeDiv.classList.contains(fromCls)) {
+          codeDiv.classList.remove(fromCls);
+          codeDiv.classList.add(toCls);
+        } 
+      }
+      return false;
+    }
+  }
+  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+  if (hideAllCode) {
+    hideAllCode.addEventListener("click", toggleCodeHandler(false));
+  }
+  const showAllCode = window.document.getElementById("quarto-show-all-code");
+  if (showAllCode) {
+    showAllCode.addEventListener("click", toggleCodeHandler(true));
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/weatherquant\.github\.io\/statistical-genomics\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb25" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "The Mathematics of Survival"</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Understanding changing clinical risk, survival probabilities and remaining life expectancy"</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> Jason West</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: false</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>Survival is not a fixed probability attached to a diagnosis. It changes with elapsed time, clinical information, treatment and the other events that a patient may experience. This investigation examines five ways in which the mathematics of survival changes the interpretation of medical evidence, using historical clinical datasets distributed with the R <span class="in">`survival`</span> package.</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>::: {.research-metrics}</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>::: {.research-metric}</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>**5 clinical questions**</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>From prognosis to treatment timing</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>::: {.research-metric}</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>**929 trial participants**</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>Randomised colon cancer comparison</span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>::: {.research-metric}</span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>**11 validation checks**</span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a>Reproducible numerical identities</span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a>These analyses are educational research, not contemporary clinical prognoses or treatment recommendations.</span>
+<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Does surviving longer improve prognosis?</span></span>
+<span id="cb25-38"><a href="#cb25-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-39"><a href="#cb25-39" aria-hidden="true" tabindex="-1"></a>Imagine two patients with the same diagnosis. One has just entered a study; the other has already survived six months. Their chances of surviving the next six months need not be identical. The relevant question is not simply how long people survive from diagnosis, but how much survival remains conditional on having reached a particular date.</span>
+<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a>In a historical cohort of 228 patients with advanced lung cancer, 165 deaths were recorded. The estimated median survival was 310 days. Baseline functional health was strongly associated with prognosis: median survival was 394 days among fully active patients and 183 days among those with substantial impairment.</span>
+<span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-45"><a href="#cb25-45" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-46"><a href="#cb25-46" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-47"><a href="#cb25-47" aria-hidden="true" tabindex="-1"></a><span class="in">lungConditional = FileAttachment("data/lung-conditional-survival.csv").csv({typed:true})</span></span>
+<span id="cb25-48"><a href="#cb25-48" aria-hidden="true" tabindex="-1"></a><span class="in">lungCurves = FileAttachment("data/lung-survival-health.csv").csv({typed:true})</span></span>
+<span id="cb25-49"><a href="#cb25-49" aria-hidden="true" tabindex="-1"></a><span class="in">viewof lungGroup = Inputs.select([...new Set(lungConditional.map(d=&gt;d.Group))], {label:"Baseline functional health", value:"All patients"})</span></span>
+<span id="cb25-50"><a href="#cb25-50" aria-hidden="true" tabindex="-1"></a><span class="in">viewof elapsedDays = Inputs.range([0,720], {step:30,value:180,label:"Days already survived"})</span></span>
+<span id="cb25-51"><a href="#cb25-51" aria-hidden="true" tabindex="-1"></a><span class="in">lungSelected = lungConditional.find(d=&gt;d.Group===lungGroup &amp;&amp; d.DaysAlreadySurvived===elapsedDays)</span></span>
+<span id="cb25-52"><a href="#cb25-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-53"><a href="#cb25-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-56"><a href="#cb25-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-57"><a href="#cb25-57" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-58"><a href="#cb25-58" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;div class="research-interpretation"&gt;&lt;strong&gt;${(lungSelected?.Supported===true || lungSelected?.Supported==="TRUE") ? (100*lungSelected.ConditionalSurvival).toFixed(1)+"%" : "Insufficient follow-up"}&lt;/strong&gt;&lt;p&gt;Estimated chance of surviving another 180 days, given survival to day ${elapsedDays}.&lt;/p&gt;&lt;small&gt;${lungSelected?.AtRiskNow ?? "—"} patients still under observation at the assessment date; ${lungSelected?.AtRiskFuture ?? "—"} at the future horizon.&lt;/small&gt;&lt;/div&gt;`</span></span>
+<span id="cb25-59"><a href="#cb25-59" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-60"><a href="#cb25-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-63"><a href="#cb25-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-64"><a href="#cb25-64" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-65"><a href="#cb25-65" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:320,marginLeft:65,x:{label:"Days already survived"},y:{domain:[0,1],tickFormat:d=&gt;`${Math.round(d*100)}%`,label:"Chance of another 180 days"},marks:[Plot.ruleY([0,1],{strokeOpacity:.15}),Plot.line(lungConditional.filter(d=&gt;d.Group===lungGroup),{x:"DaysAlreadySurvived",y:d=&gt;(d.Supported===true || d.Supported==="TRUE")?d.ConditionalSurvival:NaN,stroke:"#164E63",strokeWidth:2.5}),Plot.ruleX([elapsedDays],{stroke:"#D97706",strokeDasharray:"4,4"}),Plot.dot((lungSelected?.Supported===true || lungSelected?.Supported==="TRUE")?[lungSelected]:[],{x:"DaysAlreadySurvived",y:"ConditionalSurvival",fill:"#D97706",r:6})]})</span></span>
+<span id="cb25-66"><a href="#cb25-66" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-67"><a href="#cb25-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-70"><a href="#cb25-70" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-71"><a href="#cb25-71" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-72"><a href="#cb25-72" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:340,marginLeft:65,color:{legend:true},x:{label:"Days since enrolment"},y:{domain:[0,1],tickFormat:d=&gt;`${Math.round(d*100)}%`,label:"Survival probability"},marks:[Plot.line(lungCurves,{x:"TimeDays",y:"Survival",stroke:"Group",curve:"step-after",strokeWidth:2})]})</span></span>
+<span id="cb25-73"><a href="#cb25-73" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-74"><a href="#cb25-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-75"><a href="#cb25-75" aria-hidden="true" tabindex="-1"></a>For the overall cohort, the estimated chance of surviving another 180 days falls from 72.2% at enrolment to 48.8% after 540 days. This is a feature of this historical cohort, not a universal law of cancer survival. Late estimates are particularly sensitive to small risk sets.</span>
+<span id="cb25-76"><a href="#cb25-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-77"><a href="#cb25-77" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb25-78"><a href="#cb25-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mathematical foundations</span></span>
+<span id="cb25-79"><a href="#cb25-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-80"><a href="#cb25-80" aria-hidden="true" tabindex="-1"></a>If $T$ is time to death and $S(t)=P(T&gt;t)$, then</span>
+<span id="cb25-81"><a href="#cb25-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-82"><a href="#cb25-82" aria-hidden="true" tabindex="-1"></a>$$P(T&gt;t+u\mid T&gt;t)=\frac{S(t+u)}{S(t)}.$$</span>
+<span id="cb25-83"><a href="#cb25-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-84"><a href="#cb25-84" aria-hidden="true" tabindex="-1"></a>The Kaplan–Meier estimator is $\widehat S(t)=\prod_{t_j\le t}(1-d_j/n_j)$, where $d_j$ deaths occur among $n_j$ patients at risk. Conditional survival is estimated using the ratio of two such estimates. Under a constant hazard it is independent of elapsed time; more general hazard patterns need not have this property. The explorer suppresses estimates with fewer than ten patients at risk at the landmark or five at the future horizon. Conditional confidence intervals have not been calculated here.</span>
+<span id="cb25-85"><a href="#cb25-85" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-86"><a href="#cb25-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-87"><a href="#cb25-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. What if several clinical outcomes are possible?</span></span>
+<span id="cb25-88"><a href="#cb25-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-89"><a href="#cb25-89" aria-hidden="true" tabindex="-1"></a>A patient with severe liver disease may die before receiving a transplant, receive a transplant first, or remain alive without transplantation. Once a transplant occurs, death *before transplantation* is no longer possible. Treating transplantation as ordinary censoring therefore answers a different question from estimating the actual probability of death before transplantation.</span>
+<span id="cb25-90"><a href="#cb25-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-91"><a href="#cb25-91" aria-hidden="true" tabindex="-1"></a>The historical primary biliary cholangitis cohort contains 418 patients, 161 deaths before transplantation and 25 transplantations.</span>
+<span id="cb25-92"><a href="#cb25-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-95"><a href="#cb25-95" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-96"><a href="#cb25-96" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-97"><a href="#cb25-97" aria-hidden="true" tabindex="-1"></a><span class="in">pbcLandmarks = FileAttachment("data/pbc-competing-risk-landmarks.csv").csv({typed:true})</span></span>
+<span id="cb25-98"><a href="#cb25-98" aria-hidden="true" tabindex="-1"></a><span class="in">pbcCurves = FileAttachment("data/pbc-competing-risk-curves.csv").csv({typed:true})</span></span>
+<span id="cb25-99"><a href="#cb25-99" aria-hidden="true" tabindex="-1"></a><span class="in">viewof liverGroup = Inputs.select([...new Set(pbcLandmarks.map(d=&gt;d.Group))],{label:"Disease severity",value:"All patients"})</span></span>
+<span id="cb25-100"><a href="#cb25-100" aria-hidden="true" tabindex="-1"></a><span class="in">viewof liverYears = Inputs.select([1,3,5,7,10],{label:"Years since enrolment",value:10})</span></span>
+<span id="cb25-101"><a href="#cb25-101" aria-hidden="true" tabindex="-1"></a><span class="in">liverRow = pbcLandmarks.find(d=&gt;d.Group===liverGroup &amp;&amp; d.Years===liverYears)</span></span>
+<span id="cb25-102"><a href="#cb25-102" aria-hidden="true" tabindex="-1"></a><span class="in">liverStates = (liverRow?.Supported===true || liverRow?.Supported==="TRUE") ? [{State:"Death before transplant",Probability:liverRow.DeathCIF},{State:"Transplant as first event",Probability:liverRow.TransplantCIF},{State:"Alive without transplant",Probability:liverRow.EventFree}] : []</span></span>
+<span id="cb25-103"><a href="#cb25-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-104"><a href="#cb25-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-107"><a href="#cb25-107" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-108"><a href="#cb25-108" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-109"><a href="#cb25-109" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;div class="research-interpretation"&gt;${(liverRow?.Supported===true || liverRow?.Supported==="TRUE") ? html`&lt;strong&gt;${(100*liverRow.DeathCIF).toFixed(1)}% death before transplantation&lt;/strong&gt;&lt;p&gt;Ignoring the competing event gives ${(100*liverRow.NaiveDeath).toFixed(1)}%, a difference of ${(100*(liverRow.NaiveDeath-liverRow.DeathCIF)).toFixed(2)} percentage points.&lt;/p&gt;&lt;small&gt;${liverRow.AtRisk} patients at risk at this horizon.&lt;/small&gt;` : "Insufficient follow-up at this horizon."}&lt;/div&gt;`</span></span>
+<span id="cb25-110"><a href="#cb25-110" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-111"><a href="#cb25-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-114"><a href="#cb25-114" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-115"><a href="#cb25-115" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-116"><a href="#cb25-116" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:210,marginLeft:165,x:{domain:[0,1],tickFormat:d=&gt;`${Math.round(100*d)}%`,label:"Estimated probability"},y:{label:null},color:{domain:["Death before transplant","Transplant as first event","Alive without transplant"],range:["#933B52","#D97706","#0D9488"]},marks:[Plot.barX(liverStates,{x:"Probability",y:"State",fill:"State"}),Plot.text(liverStates,{x:"Probability",y:"State",text:d=&gt;`${(100*d.Probability).toFixed(1)}%`,dx:5,textAnchor:"start"})]})</span></span>
+<span id="cb25-117"><a href="#cb25-117" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-118"><a href="#cb25-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-121"><a href="#cb25-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-122"><a href="#cb25-122" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-123"><a href="#cb25-123" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:320,marginLeft:65,x:{label:"Years since enrolment"},y:{domain:[0,1],tickFormat:d=&gt;`${Math.round(100*d)}%`,label:"Death probability"},marks:[Plot.line(pbcCurves.filter(d=&gt;d.Group===liverGroup),{x:"TimeYears",y:"DeathCIF",stroke:"#164E63",curve:"step-after",strokeWidth:2.5}),Plot.line(pbcCurves.filter(d=&gt;d.Group===liverGroup),{x:"TimeYears",y:"NaiveDeath",stroke:"#D97706",curve:"step-after",strokeDasharray:"5,3",strokeWidth:2})]})</span></span>
+<span id="cb25-124"><a href="#cb25-124" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-125"><a href="#cb25-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-126"><a href="#cb25-126" aria-hidden="true" tabindex="-1"></a>Solid blue: cumulative incidence of death before transplantation. Dashed orange: net-risk estimate treating transplantation as censoring. The latter is not the observed-world incidence. At ten years the overall estimates are 52.7% and 55.8%, respectively. Only 35 patients remain at risk at that horizon; the stage-four subgroup has just six.</span>
+<span id="cb25-127"><a href="#cb25-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-128"><a href="#cb25-128" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb25-129"><a href="#cb25-129" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mathematical foundations</span></span>
+<span id="cb25-130"><a href="#cb25-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-131"><a href="#cb25-131" aria-hidden="true" tabindex="-1"></a>For cause-specific hazards $h_D$ and $h_T$, event-free survival is</span>
+<span id="cb25-132"><a href="#cb25-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-133"><a href="#cb25-133" aria-hidden="true" tabindex="-1"></a>$$S(t)=\exp\left<span class="co">[</span><span class="ot">-\int_0^t(h_D(u)+h_T(u))\,du\right</span><span class="co">]</span>.$$</span>
+<span id="cb25-134"><a href="#cb25-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-135"><a href="#cb25-135" aria-hidden="true" tabindex="-1"></a>The cumulative incidence of death is $F_D(t)=\int_0^t S(u-)h_D(u)\,du$. Together with transplantation incidence, $S(t)+F_D(t)+F_T(t)=1$. The numerical identity was verified to within $1.6\times10^{-15}$. Transplantation incidence describes the first event, not whether recipients remain alive subsequently. No causal effect of transplantation is inferred.</span>
+<span id="cb25-136"><a href="#cb25-136" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-137"><a href="#cb25-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-138"><a href="#cb25-138" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Does more medical information improve prediction?</span></span>
+<span id="cb25-139"><a href="#cb25-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-140"><a href="#cb25-140" aria-hidden="true" tabindex="-1"></a>A blood test taken years ago may be less informative than a recent result. But does estimating the entire trajectory of a biomarker improve prediction further? More complex models may capture additional information while also introducing estimation error.</span>
+<span id="cb25-141"><a href="#cb25-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-142"><a href="#cb25-142" aria-hidden="true" tabindex="-1"></a>We use 1,945 repeated clinical measurements from 312 patients with liver disease. At each landmark, three Cox models predict death or transplantation within the following 730 days: baseline bilirubin and albumin, latest available values, and latest values plus estimated historical slopes. All include age and sex. Five-fold patient-level cross-validation compares the models on the same eligible patients, using inverse censoring weights.</span>
+<span id="cb25-143"><a href="#cb25-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-146"><a href="#cb25-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-147"><a href="#cb25-147" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-148"><a href="#cb25-148" aria-hidden="true" tabindex="-1"></a><span class="in">predictionScores = FileAttachment("data/dynamic-performance.csv").csv({typed:true})</span></span>
+<span id="cb25-149"><a href="#cb25-149" aria-hidden="true" tabindex="-1"></a><span class="in">predictionIntervals = FileAttachment("data/dynamic-predictive-uncertainty.csv").csv({typed:true})</span></span>
+<span id="cb25-150"><a href="#cb25-150" aria-hidden="true" tabindex="-1"></a><span class="in">predictionChanges = FileAttachment("data/dynamic-change-summary.csv").csv({typed:true})</span></span>
+<span id="cb25-151"><a href="#cb25-151" aria-hidden="true" tabindex="-1"></a><span class="in">viewof predictionDay = Inputs.select([365,730,1095,1826],{label:"Assessment day",value:365})</span></span>
+<span id="cb25-152"><a href="#cb25-152" aria-hidden="true" tabindex="-1"></a><span class="in">scoreRows = predictionScores.filter(d=&gt;d.Landmark===predictionDay)</span></span>
+<span id="cb25-153"><a href="#cb25-153" aria-hidden="true" tabindex="-1"></a><span class="in">scoreBaseline = scoreRows.find(d=&gt;d.Method==="Baseline").BrierScore</span></span>
+<span id="cb25-154"><a href="#cb25-154" aria-hidden="true" tabindex="-1"></a><span class="in">scoreUpdated = scoreRows.find(d=&gt;d.Method==="Updated").BrierScore</span></span>
+<span id="cb25-155"><a href="#cb25-155" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-156"><a href="#cb25-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-159"><a href="#cb25-159" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-160"><a href="#cb25-160" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-161"><a href="#cb25-161" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;div class="research-interpretation"&gt;&lt;strong&gt;${(100*(1-scoreUpdated/scoreBaseline)).toFixed(1)}% lower prediction error&lt;/strong&gt;&lt;p&gt;Using latest measurements rather than baseline measurements at the selected assessment date.&lt;/p&gt;&lt;/div&gt;`</span></span>
+<span id="cb25-162"><a href="#cb25-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-163"><a href="#cb25-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-166"><a href="#cb25-166" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-167"><a href="#cb25-167" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-168"><a href="#cb25-168" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:230,marginLeft:100,x:{domain:[0,.16],label:"Prediction error (lower is better)"},y:{label:null},color:{domain:["Baseline","Updated","Trajectory"],range:["#64748B","#0D9488","#164E63"]},marks:[Plot.barX(scoreRows,{x:"BrierScore",y:"Method",fill:"Method"}),Plot.text(scoreRows,{x:"BrierScore",y:"Method",text:d=&gt;d.BrierScore.toFixed(3),dx:5,textAnchor:"start"})]})</span></span>
+<span id="cb25-169"><a href="#cb25-169" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-170"><a href="#cb25-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-173"><a href="#cb25-173" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-174"><a href="#cb25-174" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-175"><a href="#cb25-175" aria-hidden="true" tabindex="-1"></a><span class="in">relativeIntervals = predictionIntervals.filter(d=&gt;d.Comparison.startsWith("Relative")).map(d=&gt;({...d,Label:`Year ${Math.round(d.Landmark/365.25)} — ${d.Comparison.includes("Updated")?"Latest values":"With slopes"}`}))</span></span>
+<span id="cb25-176"><a href="#cb25-176" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:340,marginLeft:145,x:{label:"Reduction in prediction error (%)"},y:{label:null},color:{domain:["RelativeUpdatedGain","RelativeTrajectoryGain"],range:["#0D9488","#164E63"]},marks:[Plot.ruleX([0],{strokeDasharray:"4,4"}),Plot.ruleY(relativeIntervals,{y:"Label",x1:"Lower",x2:"Upper",stroke:"Comparison",strokeWidth:2}),Plot.dot(relativeIntervals,{y:"Label",x:"Estimate",fill:"Comparison",r:5})]})</span></span>
+<span id="cb25-177"><a href="#cb25-177" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-178"><a href="#cb25-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-179"><a href="#cb25-179" aria-hidden="true" tabindex="-1"></a>The latest measurements improved the observed Brier score at all four landmarks, by 1.5% to 18.6%. Adding slopes did not improve it further. Only the year-one relative improvements had bootstrap intervals excluding zero. The trajectory models did achieve slightly higher discrimination (AUC) at years two, three and five, so the finding is specific to prediction error, not every measure of performance.</span>
+<span id="cb25-180"><a href="#cb25-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-181"><a href="#cb25-181" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb25-182"><a href="#cb25-182" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mathematical foundations</span></span>
+<span id="cb25-183"><a href="#cb25-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-184"><a href="#cb25-184" aria-hidden="true" tabindex="-1"></a>For a binary outcome $Y$ and predicted probability $p$, squared prediction error is $(Y-p)^2$. With censoring, we estimate the Brier score using inverse probabilities of remaining uncensored. The Cox model estimates risk over a horizon $u$ as $1-\exp<span class="co">[</span><span class="ot">-H_0(u)\exp(x^\top\beta)</span><span class="co">]</span>$.</span>
+<span id="cb25-185"><a href="#cb25-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-186"><a href="#cb25-186" aria-hidden="true" tabindex="-1"></a>For nested information sets $\mathcal F\subseteq\mathcal G$, the optimal conditional predictions satisfy</span>
+<span id="cb25-187"><a href="#cb25-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-188"><a href="#cb25-188" aria-hidden="true" tabindex="-1"></a>$$E<span class="co">[</span><span class="ot">(Y-p_{\mathcal F})^2</span><span class="co">]</span>-E<span class="co">[</span><span class="ot">(Y-p_{\mathcal G})^2</span><span class="co">]</span>=E<span class="co">[</span><span class="ot">(p_{\mathcal G}-p_{\mathcal F})^2</span><span class="co">]</span>.$$</span>
+<span id="cb25-189"><a href="#cb25-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-190"><a href="#cb25-190" aria-hidden="true" tabindex="-1"></a>This population identity does not guarantee that fitted models improve with additional predictors. Estimated slopes introduce estimation uncertainty. Baseline and updated models replace rather than nest measurements; the identity is most relevant to the updated versus trajectory comparison.</span>
+<span id="cb25-191"><a href="#cb25-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-192"><a href="#cb25-192" aria-hidden="true" tabindex="-1"></a>The 5,000 paired bootstrap resamples per landmark hold fitted cross-validation predictions and weights fixed. Their intervals do not capture all training uncertainty or dependence between cross-validation folds. No external validation, joint longitudinal model or equivalence test was performed. Visit timing may be informative, and an extreme albumin measurement warrants further investigation.</span>
+<span id="cb25-193"><a href="#cb25-193" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-194"><a href="#cb25-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-195"><a href="#cb25-195" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. How much additional life does treatment provide?</span></span>
+<span id="cb25-196"><a href="#cb25-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-197"><a href="#cb25-197" aria-hidden="true" tabindex="-1"></a>A hazard ratio describes relative instantaneous event rates. It does not directly tell patients how much additional time alive a treatment provides. Restricted mean survival time answers that question over a specified horizon.</span>
+<span id="cb25-198"><a href="#cb25-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-199"><a href="#cb25-199" aria-hidden="true" tabindex="-1"></a>The historical randomised colon cancer trial includes 929 participants allocated to observation, levamisole or levamisole plus fluorouracil. We examine overall survival and disease-free survival (recurrence or death).</span>
+<span id="cb25-200"><a href="#cb25-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-203"><a href="#cb25-203" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-204"><a href="#cb25-204" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-205"><a href="#cb25-205" aria-hidden="true" tabindex="-1"></a><span class="in">colonGains = FileAttachment("data/colon-rmst-benefit.csv").csv({typed:true})</span></span>
+<span id="cb25-206"><a href="#cb25-206" aria-hidden="true" tabindex="-1"></a><span class="in">colonStates = FileAttachment("data/colon-clinical-states.csv").csv({typed:true})</span></span>
+<span id="cb25-207"><a href="#cb25-207" aria-hidden="true" tabindex="-1"></a><span class="in">colonCurves = FileAttachment("data/colon-survival-curves.csv").csv({typed:true})</span></span>
+<span id="cb25-208"><a href="#cb25-208" aria-hidden="true" tabindex="-1"></a><span class="in">viewof treatmentYears = Inputs.range([1,7],{step:1,value:5,label:"Assessment horizon (years)"})</span></span>
+<span id="cb25-209"><a href="#cb25-209" aria-hidden="true" tabindex="-1"></a><span class="in">viewof treatmentChoice = Inputs.select(["Combined treatment","Levamisole"],{label:"Treatment compared with observation"})</span></span>
+<span id="cb25-210"><a href="#cb25-210" aria-hidden="true" tabindex="-1"></a><span class="in">selectedGains = colonGains.filter(d=&gt;d.Years===treatmentYears &amp;&amp; d.Treatment===treatmentChoice)</span></span>
+<span id="cb25-211"><a href="#cb25-211" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-212"><a href="#cb25-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-215"><a href="#cb25-215" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-216"><a href="#cb25-216" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-217"><a href="#cb25-217" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;div class="research-interpretation"&gt;${selectedGains.map(d=&gt;html`&lt;p&gt;&lt;strong&gt;${d.GainMonths&gt;=0?"+":""}${d.GainMonths.toFixed(2)} months&lt;/strong&gt; — ${d.Endpoint.toLowerCase()}&lt;br&gt;&lt;small&gt;95% interval: ${d.LowerGainMonths.toFixed(2)} to ${d.UpperGainMonths.toFixed(2)} months&lt;/small&gt;&lt;/p&gt;`)}&lt;/div&gt;`</span></span>
+<span id="cb25-218"><a href="#cb25-218" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-219"><a href="#cb25-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-222"><a href="#cb25-222" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-223"><a href="#cb25-223" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-224"><a href="#cb25-224" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:300,marginLeft:65,x:{label:"Assessment horizon (years)"},y:{label:"Additional months versus observation"},color:{legend:true},marks:[Plot.ruleY([0],{strokeDasharray:"4,4"}),Plot.line(colonGains.filter(d=&gt;d.Treatment===treatmentChoice),{x:"Years",y:"GainMonths",stroke:"Endpoint",strokeWidth:2.5}),Plot.dot(selectedGains,{x:"Years",y:"GainMonths",fill:"Endpoint",r:6}),Plot.ruleX([treatmentYears],{strokeOpacity:.3})]})</span></span>
+<span id="cb25-225"><a href="#cb25-225" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-226"><a href="#cb25-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-229"><a href="#cb25-229" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-230"><a href="#cb25-230" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-231"><a href="#cb25-231" aria-hidden="true" tabindex="-1"></a><span class="in">stateRows = colonStates.filter(d=&gt;d.Years===treatmentYears).flatMap(d=&gt;[{Treatment:d.Treatment,State:"Alive disease-free",Months:d.AliveDiseaseFree},{Treatment:d.Treatment,State:"Alive after recurrence",Months:d.AliveFollowingRecurrence},{Treatment:d.Treatment,State:"After death",Months:d.TimeAfterDeath}])</span></span>
+<span id="cb25-232"><a href="#cb25-232" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:230,marginLeft:140,x:{domain:[0,treatmentYears*12],label:"Average months within horizon"},y:{label:null},color:{legend:true,domain:["Alive disease-free","Alive after recurrence","After death"],range:["#0D9488","#D97706","#94A3B8"]},marks:[Plot.barX(stateRows,Plot.stackX({x:"Months",y:"Treatment",fill:"State"}))]})</span></span>
+<span id="cb25-233"><a href="#cb25-233" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-234"><a href="#cb25-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-235"><a href="#cb25-235" aria-hidden="true" tabindex="-1"></a>At five years, combined treatment adds an estimated **7.54 disease-free months** (95% CI 3.89–11.19) and **3.66 months alive** (95% CI 0.63–6.69). Estimated five-year survival increases from 52.6% to 63.4%, equivalent to about 108 additional survivors per 1,000 comparable trial participants. Levamisole alone shows no clear benefit in these comparisons.</span>
+<span id="cb25-236"><a href="#cb25-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-239"><a href="#cb25-239" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-240"><a href="#cb25-240" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-241"><a href="#cb25-241" aria-hidden="true" tabindex="-1"></a><span class="in">viewof colonEndpoint = Inputs.select(["Overall survival","Disease-free survival"],{label:"Clinical endpoint"})</span></span>
+<span id="cb25-242"><a href="#cb25-242" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:330,marginLeft:65,x:{label:"Days since enrolment",domain:[0,2557]},y:{domain:[0,1],tickFormat:d=&gt;`${Math.round(100*d)}%`,label:"Survival probability"},color:{legend:true},marks:[Plot.line(colonCurves.filter(d=&gt;d.Endpoint===colonEndpoint),{x:"TimeDays",y:"Survival",stroke:"Treatment",curve:"step-after",strokeWidth:2}),Plot.ruleX([treatmentYears*365.25],{strokeDasharray:"4,4"})]})</span></span>
+<span id="cb25-243"><a href="#cb25-243" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-244"><a href="#cb25-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-245"><a href="#cb25-245" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb25-246"><a href="#cb25-246" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mathematical foundations</span></span>
+<span id="cb25-247"><a href="#cb25-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-248"><a href="#cb25-248" aria-hidden="true" tabindex="-1"></a>Restricted mean survival is the area beneath the survival curve:</span>
+<span id="cb25-249"><a href="#cb25-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-250"><a href="#cb25-250" aria-hidden="true" tabindex="-1"></a>$$\mu(\tau)=E<span class="co">[</span><span class="ot">\min(T,\tau)</span><span class="co">]</span>=\int_0^\tau S(t)\,dt.$$</span>
+<span id="cb25-251"><a href="#cb25-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-252"><a href="#cb25-252" aria-hidden="true" tabindex="-1"></a>The treatment difference is $\Delta(\tau)=\int_0^\tau<span class="co">[</span><span class="ot">S_1(t)-S_0(t)</span><span class="co">]</span>\,dt$. Its derivative, wherever defined, is the instantaneous difference in survival probabilities. The numerical integration discrepancy was below $2\times10^{-13}$ days.</span>
+<span id="cb25-253"><a href="#cb25-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-254"><a href="#cb25-254" aria-hidden="true" tabindex="-1"></a>The clinical state graphic subtracts disease-free RMST from overall RMST to estimate time alive following recurrence. It is a decomposition of separately estimated survival curves, not a fitted multistate model, and relies on compatible endpoint and censoring assumptions. Confidence intervals are pointwise, without multiplicity adjustment across horizons. The historical treatment regimens are not recommendations for current care.</span>
+<span id="cb25-255"><a href="#cb25-255" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-256"><a href="#cb25-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-257"><a href="#cb25-257" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Can statistical analysis manufacture a treatment benefit?</span></span>
+<span id="cb25-258"><a href="#cb25-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-259"><a href="#cb25-259" aria-hidden="true" tabindex="-1"></a>A patient must survive long enough to receive a heart transplant. If we classify everyone who eventually receives one as treated from the beginning of follow-up, we credit treatment with survival that occurred before it was administered. This is immortal time bias.</span>
+<span id="cb25-260"><a href="#cb25-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-261"><a href="#cb25-261" aria-hidden="true" tabindex="-1"></a>In a historical cohort of 103 patients, 69 received transplants. Retrospective classification incorrectly allocates 2,668.5 patient-days to treatment, removing 44.8% of the actual untreated observation time.</span>
+<span id="cb25-262"><a href="#cb25-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-265"><a href="#cb25-265" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-266"><a href="#cb25-266" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-267"><a href="#cb25-267" aria-hidden="true" tabindex="-1"></a><span class="in">heartSensitivity = FileAttachment("data/heart-immortal-time-sensitivity.csv").csv({typed:true})</span></span>
+<span id="cb25-268"><a href="#cb25-268" aria-hidden="true" tabindex="-1"></a><span class="in">heartModels = FileAttachment("data/heart-cox-summary.csv").csv({typed:true})</span></span>
+<span id="cb25-269"><a href="#cb25-269" aria-hidden="true" tabindex="-1"></a><span class="in">heartRisk = FileAttachment("data/heart-risk-sets.csv").csv({typed:true})</span></span>
+<span id="cb25-270"><a href="#cb25-270" aria-hidden="true" tabindex="-1"></a><span class="in">viewof misclassification = Inputs.range([0,100],{step:1,value:100,label:"Percentage of eligible waiting time misclassified"})</span></span>
+<span id="cb25-271"><a href="#cb25-271" aria-hidden="true" tabindex="-1"></a><span class="in">heartRow = heartSensitivity[Math.round(misclassification*2)]</span></span>
+<span id="cb25-272"><a href="#cb25-272" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-273"><a href="#cb25-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-276"><a href="#cb25-276" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-277"><a href="#cb25-277" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-278"><a href="#cb25-278" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;div class="research-interpretation"&gt;&lt;strong&gt;${heartRow.MisclassifiedDays.toFixed(1)} incorrectly allocated patient-days&lt;/strong&gt;&lt;p&gt;Apparent mortality rate reduction: ${heartRow.ApparentRateReduction.toFixed(1)}%.&lt;/p&gt;&lt;small&gt;The same 75 deaths and 31,954 patient-days remain in the dataset.&lt;/small&gt;&lt;div style="display:flex;height:28px;margin-top:12px;overflow:hidden;border-radius:4px"&gt;&lt;div style="background:#64748B;width:${100*heartRow.WaitingDays/31954}%"&gt;&lt;/div&gt;&lt;div style="background:#D97706;width:${100*heartRow.MisclassifiedDays/31954}%"&gt;&lt;/div&gt;&lt;div style="background:#0D9488;width:${100*25998.5/31954}%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;Grey: correctly allocated waiting time. Orange: misclassified waiting time. Teal: post-transplant time.&lt;/p&gt;&lt;/div&gt;`</span></span>
+<span id="cb25-279"><a href="#cb25-279" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-280"><a href="#cb25-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-283"><a href="#cb25-283" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-284"><a href="#cb25-284" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-285"><a href="#cb25-285" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:230,marginLeft:145,x:{domain:[0,350],label:"Deaths per 100 patient-years"},y:{label:null},marks:[Plot.barX([{Group:"Without transplant",Rate:heartRow.WaitingMortalityRate},{Group:"With transplant",Rate:heartRow.TransplantMortalityRate}],{x:"Rate",y:"Group",fill:d=&gt;d.Group==="With transplant"?"#0D9488":"#64748B"})]})</span></span>
+<span id="cb25-286"><a href="#cb25-286" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-287"><a href="#cb25-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-288"><a href="#cb25-288" aria-hidden="true" tabindex="-1"></a>The crude rate ratio almost halves under retrospective classification. The Cox model, which compares patients at the same death times rather than pooling person-time, changes even more dramatically.</span>
+<span id="cb25-289"><a href="#cb25-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-292"><a href="#cb25-292" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-293"><a href="#cb25-293" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-294"><a href="#cb25-294" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:260,marginLeft:175,x:{type:"log",domain:[.08,3],label:"Mortality hazard ratio (log scale)"},y:{label:null},marks:[Plot.ruleX([1],{strokeDasharray:"4,4"}),Plot.ruleY(heartModels,{y:"Model",x1:"Lower",x2:"Upper",stroke:d=&gt;d.Model.startsWith("Naive")?"#D97706":"#164E63",strokeWidth:2.5}),Plot.dot(heartModels,{x:"HazardRatio",y:"Model",fill:d=&gt;d.Model.startsWith("Naive")?"#D97706":"#164E63",r:5})]})</span></span>
+<span id="cb25-295"><a href="#cb25-295" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-296"><a href="#cb25-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-297"><a href="#cb25-297" aria-hidden="true" tabindex="-1"></a>The adjusted hazard ratio changes from **0.182 to 0.990** (corrected 95% CI 0.532–1.842). The apparent strong association disappears, despite adjustment for age, entry year and prior surgery in both models. This does not establish that transplantation is ineffective: the corrected observational comparison remains susceptible to confounding and has substantial uncertainty.</span>
+<span id="cb25-298"><a href="#cb25-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-301"><a href="#cb25-301" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-302"><a href="#cb25-302" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-303"><a href="#cb25-303" aria-hidden="true" tabindex="-1"></a><span class="in">viewof riskDay = Inputs.select(heartRisk.map(d=&gt;d.TimeDays),{label:"Select an observed death time (days)"})</span></span>
+<span id="cb25-304"><a href="#cb25-304" aria-hidden="true" tabindex="-1"></a><span class="in">riskRow = heartRisk.find(d=&gt;d.TimeDays===riskDay)</span></span>
+<span id="cb25-305"><a href="#cb25-305" aria-hidden="true" tabindex="-1"></a><span class="in">riskDots = Array.from({length:riskRow.AtRisk},(_,i)=&gt;({x:i%20,y:Math.floor(i/20),Group:i&lt;riskRow.CorrectTreatedAtRisk?"Already transplanted":i&lt;riskRow.NaiveTreatedAtRisk?"Future recipient, still waiting":"Never transplanted"}))</span></span>
+<span id="cb25-306"><a href="#cb25-306" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-307"><a href="#cb25-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-310"><a href="#cb25-310" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-311"><a href="#cb25-311" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-312"><a href="#cb25-312" aria-hidden="true" tabindex="-1"></a><span class="in">html`&lt;div class="research-interpretation"&gt;&lt;strong&gt;${riskRow.MisclassifiedAtRisk} of ${riskRow.AtRisk} patients misclassified&lt;/strong&gt;&lt;p&gt;At day ${riskDay}, ${riskRow.CorrectTreatedAtRisk} patients had already received a transplant, but retrospective classification counted ${riskRow.NaiveTreatedAtRisk} as treated.&lt;/p&gt;&lt;/div&gt;`</span></span>
+<span id="cb25-313"><a href="#cb25-313" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-314"><a href="#cb25-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-317"><a href="#cb25-317" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
+<span id="cb25-318"><a href="#cb25-318" aria-hidden="true" tabindex="-1"></a><span class="in">//| echo: false</span></span>
+<span id="cb25-319"><a href="#cb25-319" aria-hidden="true" tabindex="-1"></a><span class="in">Plot.plot({height:190,axis:null,x:{domain:[-1,20]},y:{reverse:true,domain:[0,5]},color:{legend:true,domain:["Already transplanted","Future recipient, still waiting","Never transplanted"],range:["#0D9488","#D97706","#64748B"]},marks:[Plot.dot(riskDots,{x:"x",y:"y",fill:"Group",r:5})]})</span></span>
+<span id="cb25-320"><a href="#cb25-320" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-321"><a href="#cb25-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-322"><a href="#cb25-322" aria-hidden="true" tabindex="-1"></a>Misclassification affects 64 of 75 deaths and persists until day 308. The first death occurs when none of the 103 patients has yet entered the treated risk set, although the naive model labels 69 as treated.</span>
+<span id="cb25-323"><a href="#cb25-323" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-324"><a href="#cb25-324" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb25-325"><a href="#cb25-325" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mathematical foundations</span></span>
+<span id="cb25-326"><a href="#cb25-326" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-327"><a href="#cb25-327" aria-hidden="true" tabindex="-1"></a>Let $T_0,T_1$ denote untreated and treated person-time, and $I$ the event-free waiting time incorrectly transferred between them. With death counts unchanged,</span>
+<span id="cb25-328"><a href="#cb25-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-329"><a href="#cb25-329" aria-hidden="true" tabindex="-1"></a>$$\frac{RR_{naive}}{RR_{correct}}=\frac{1-I/T_0}{1+I/T_1}.$$</span>
+<span id="cb25-330"><a href="#cb25-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-331"><a href="#cb25-331" aria-hidden="true" tabindex="-1"></a>For positive $I&lt;T_0$, this factor is less than one. In this dataset it is approximately 0.501. This identity concerns crude rates, not hazard ratios.</span>
+<span id="cb25-332"><a href="#cb25-332" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-333"><a href="#cb25-333" aria-hidden="true" tabindex="-1"></a>For an unadjusted binary Cox model at a single untied death time, the risk-set denominator is $\sum_{i\in R(t)}\exp(\beta Z_i(t))$. Misclassifying $m$ waiting patients changes the denominator by $m(e^\beta-1)$. The fitted models use Efron handling of tied deaths. Correct treatment timing removes this particular distortion, not time-varying confounding or clinical selection bias.</span>
+<span id="cb25-334"><a href="#cb25-334" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb25-335"><a href="#cb25-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-336"><a href="#cb25-336" aria-hidden="true" tabindex="-1"></a><span class="fu">## What these investigations establish</span></span>
+<span id="cb25-337"><a href="#cb25-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-338"><a href="#cb25-338" aria-hidden="true" tabindex="-1"></a>The central lesson is that a survival estimate is meaningful only in relation to a precisely defined question. Conditional prognosis, competing-event incidence, predictive accuracy, restricted survival and treatment-associated hazard are distinct quantities. Each requires its own definition of time, population and clinical outcome.</span>
+<span id="cb25-339"><a href="#cb25-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-340"><a href="#cb25-340" aria-hidden="true" tabindex="-1"></a>The five examples show why statistical sophistication must follow, rather than substitute for, correct clinical reasoning. More complex models do not automatically predict better, and highly significant associations can arise from incorrect exposure classification.</span>
+<span id="cb25-341"><a href="#cb25-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-342"><a href="#cb25-342" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducibility and sources</span></span>
+<span id="cb25-343"><a href="#cb25-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-344"><a href="#cb25-344" aria-hidden="true" tabindex="-1"></a>All analyses use historical datasets distributed with the R <span class="in">`survival`</span> package: <span class="in">`lung`</span>, <span class="in">`pbc`</span>, <span class="in">`pbcseq`</span>, <span class="in">`colon`</span> and <span class="in">`heart`</span>. The PBC longitudinal cohort overlaps the baseline PBC study and is not an independent replication. The underlying package documentation describes the original studies and variable definitions.</span>
+<span id="cb25-345"><a href="#cb25-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-346"><a href="#cb25-346" aria-hidden="true" tabindex="-1"></a>The seven R scripts in the <span class="co">[</span><span class="ot">analysis directory</span><span class="co">](https://github.com/weatherquant/statistical-genomics/tree/main/papers/04-survival-analysis/analysis)</span> generate the empirical results, uncertainty estimates and publication datasets. The <span class="co">[</span><span class="ot">publication manifest</span><span class="co">](data/publication-manifest.csv)</span> records file dimensions and checksums; the <span class="co">[</span><span class="ot">validation report</span><span class="co">](data/publication-validation.csv)</span> records eleven successful numerical checks. Patient-level prediction records and bootstrap draws are excluded from the browser data.</span>
+<span id="cb25-347"><a href="#cb25-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-348"><a href="#cb25-348" aria-hidden="true" tabindex="-1"></a>Further reading: <span class="co">[</span><span class="ot">R survival package documentation</span><span class="co">](https://cran.r-project.org/package=survival)</span>; Kaplan and Meier (1958), *Nonparametric estimation from incomplete observations*; Cox (1972), *Regression models and life-tables*; Aalen and Johansen (1978), *An empirical transition matrix for non-homogeneous Markov chains based on censored observations*; Royston and Parmar (2013), *Restricted mean survival time: an alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome*.</span>
+</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Jason West | Independent Research</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/weatherquant/statistical-genomics/blob/main/papers/04-survival-analysis/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/weatherquant/statistical-genomics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Reproducible statistical research</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
