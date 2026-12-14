@@ -268,7 +268,16 @@ html`<div class="research-interpretation"><strong>${riskRow.MisclassifiedAtRisk}
 
 ```{ojs}
 //| echo: false
-Plot.plot({height:190,axis:null,x:{domain:[-1,20]},y:{reverse:true,domain:[0,5]},color:{legend:true,domain:["Already transplanted","Future recipient, still waiting","Never transplanted"],range:["#0D9488","#D97706","#64748B"]},marks:[Plot.dot(riskDots,{x:"x",y:"y",fill:"Group",r:5})]})
+html`<div style="display:grid;gap:16px;margin:12px 0 24px">
+${[false,true].map(correct => html`<div style="border:1px solid #dce8ef;border-radius:8px;padding:16px">
+<strong>${correct ? "Correct classification — information available at this death time" : "Incorrect classification — using future treatment information"}</strong>
+<div style="font-size:0.95rem;margin:6px 0 12px">${correct ? riskRow.CorrectTreatedAtRisk : riskRow.NaiveTreatedAtRisk} classified as treated · ${correct ? riskRow.CorrectUntreatedAtRisk : riskRow.NaiveUntreatedAtRisk} classified as untreated</div>
+<div style="display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:8px;max-width:620px" role="img" aria-label="Patient classification grid">
+${riskDots.map(d => html`<span title="${correct && d.Group !== 'Already transplanted' ? 'Untreated at this death time' : d.Group}" style="display:block;width:100%;max-width:15px;aspect-ratio:1;border-radius:50%;background:${d.Group === 'Already transplanted' ? '#0D9488' : !correct && d.Group === 'Future recipient, still waiting' ? '#D97706' : '#64748B'}"></span>`)}
+</div></div>`)}
+<div style="display:flex;flex-wrap:wrap;gap:12px 20px;font-size:0.9rem">
+${[["#0D9488","Already transplanted"],["#D97706","Incorrectly classified as treated"],["#64748B","Classified as untreated"]].map(([color,label])=>html`<span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:50%;background:${color}"></span>${label}</span>`)}
+</div><div style="font-size:0.9rem;color:#475569">Each dot represents one patient at risk. The same illustrative ordering is used in both grids; only treatment classification changes.</div></div>`
 ```
 
 Misclassification affects 64 of 75 deaths and persists until day 308. The first death occurs when none of the 103 patients has yet entered the treated risk set, although the naive model labels 69 as treated.
