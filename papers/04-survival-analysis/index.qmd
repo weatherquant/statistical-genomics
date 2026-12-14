@@ -1,0 +1,300 @@
+---
+title: "The Mathematics of Survival"
+subtitle: "Understanding changing clinical risk, survival probabilities and remaining life expectancy"
+author: Jason West
+format:
+  html:
+    toc: true
+    code-fold: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+Survival is not a fixed probability attached to a diagnosis. It changes with elapsed time, clinical information, treatment and the other events that a patient may experience. This investigation examines five ways in which the mathematics of survival changes the interpretation of medical evidence, using historical clinical datasets distributed with the R `survival` package.
+
+::: {.research-metrics}
+::: {.research-metric}
+**5 clinical questions**
+
+From prognosis to treatment timing
+:::
+::: {.research-metric}
+**929 trial participants**
+
+Randomised colon cancer comparison
+:::
+::: {.research-metric}
+**11 validation checks**
+
+Reproducible numerical identities
+:::
+:::
+
+These analyses are educational research, not contemporary clinical prognoses or treatment recommendations.
+
+## 1. Does surviving longer improve prognosis?
+
+Imagine two patients with the same diagnosis. One has just entered a study; the other has already survived six months. Their chances of surviving the next six months need not be identical. The relevant question is not simply how long people survive from diagnosis, but how much survival remains conditional on having reached a particular date.
+
+In a historical cohort of 228 patients with advanced lung cancer, 165 deaths were recorded. The estimated median survival was 310 days. Baseline functional health was strongly associated with prognosis: median survival was 394 days among fully active patients and 183 days among those with substantial impairment.
+
+```{ojs}
+//| echo: false
+lungConditional = FileAttachment("data/lung-conditional-survival.csv").csv({typed:true})
+lungCurves = FileAttachment("data/lung-survival-health.csv").csv({typed:true})
+viewof lungGroup = Inputs.select([...new Set(lungConditional.map(d=>d.Group))], {label:"Baseline functional health", value:"All patients"})
+viewof elapsedDays = Inputs.range([0,720], {step:30,value:180,label:"Days already survived"})
+lungSelected = lungConditional.find(d=>d.Group===lungGroup && d.DaysAlreadySurvived===elapsedDays)
+```
+
+```{ojs}
+//| echo: false
+html`<div class="research-interpretation"><strong>${(lungSelected?.Supported===true || lungSelected?.Supported==="TRUE") ? (100*lungSelected.ConditionalSurvival).toFixed(1)+"%" : "Insufficient follow-up"}</strong><p>Estimated chance of surviving another 180 days, given survival to day ${elapsedDays}.</p><small>${lungSelected?.AtRiskNow ?? "—"} patients still under observation at the assessment date; ${lungSelected?.AtRiskFuture ?? "—"} at the future horizon.</small></div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({height:320,marginLeft:65,x:{label:"Days already survived"},y:{domain:[0,1],tickFormat:d=>`${Math.round(d*100)}%`,label:"Chance of another 180 days"},marks:[Plot.ruleY([0,1],{strokeOpacity:.15}),Plot.line(lungConditional.filter(d=>d.Group===lungGroup),{x:"DaysAlreadySurvived",y:d=>(d.Supported===true || d.Supported==="TRUE")?d.ConditionalSurvival:NaN,stroke:"#164E63",strokeWidth:2.5}),Plot.ruleX([elapsedDays],{stroke:"#D97706",strokeDasharray:"4,4"}),Plot.dot((lungSelected?.Supported===true || lungSelected?.Supported==="TRUE")?[lungSelected]:[],{x:"DaysAlreadySurvived",y:"ConditionalSurvival",fill:"#D97706",r:6})]})
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({height:340,marginLeft:65,color:{legend:true},x:{label:"Days since enrolment"},y:{domain:[0,1],tickFormat:d=>`${Math.round(d*100)}%`,label:"Survival probability"},marks:[Plot.line(lungCurves,{x:"TimeDays",y:"Survival",stroke:"Group",curve:"step-after",strokeWidth:2})]})
+```
+
+For the overall cohort, the estimated chance of surviving another 180 days falls from 72.2% at enrolment to 48.8% after 540 days. This is a feature of this historical cohort, not a universal law of cancer survival. Late estimates are particularly sensitive to small risk sets.
+
+::: {.callout-note collapse="true"}
+## Mathematical foundations
+
+If $T$ is time to death and $S(t)=P(T>t)$, then
+
+$$P(T>t+u\mid T>t)=\frac{S(t+u)}{S(t)}.$$
+
+The Kaplan–Meier estimator is $\widehat S(t)=\prod_{t_j\le t}(1-d_j/n_j)$, where $d_j$ deaths occur among $n_j$ patients at risk. Conditional survival is estimated using the ratio of two such estimates. Under a constant hazard it is independent of elapsed time; more general hazard patterns need not have this property. The explorer suppresses estimates with fewer than ten patients at risk at the landmark or five at the future horizon. Conditional confidence intervals have not been calculated here.
+:::
+
+## 2. What if several clinical outcomes are possible?
+
+A patient with severe liver disease may die before receiving a transplant, receive a transplant first, or remain alive without transplantation. Once a transplant occurs, death *before transplantation* is no longer possible. Treating transplantation as ordinary censoring therefore answers a different question from estimating the actual probability of death before transplantation.
+
+The historical primary biliary cholangitis cohort contains 418 patients, 161 deaths before transplantation and 25 transplantations.
+
+```{ojs}
+//| echo: false
+pbcLandmarks = FileAttachment("data/pbc-competing-risk-landmarks.csv").csv({typed:true})
+pbcCurves = FileAttachment("data/pbc-competing-risk-curves.csv").csv({typed:true})
+viewof liverGroup = Inputs.select([...new Set(pbcLandmarks.map(d=>d.Group))],{label:"Disease severity",value:"All patients"})
+viewof liverYears = Inputs.select([1,3,5,7,10],{label:"Years since enrolment",value:10})
+liverRow = pbcLandmarks.find(d=>d.Group===liverGroup && d.Years===liverYears)
+liverStates = (liverRow?.Supported===true || liverRow?.Supported==="TRUE") ? [{State:"Death before transplant",Probability:liverRow.DeathCIF},{State:"Transplant as first event",Probability:liverRow.TransplantCIF},{State:"Alive without transplant",Probability:liverRow.EventFree}] : []
+```
+
+```{ojs}
+//| echo: false
+html`<div class="research-interpretation">${(liverRow?.Supported===true || liverRow?.Supported==="TRUE") ? html`<strong>${(100*liverRow.DeathCIF).toFixed(1)}% death before transplantation</strong><p>Ignoring the competing event gives ${(100*liverRow.NaiveDeath).toFixed(1)}%, a difference of ${(100*(liverRow.NaiveDeath-liverRow.DeathCIF)).toFixed(2)} percentage points.</p><small>${liverRow.AtRisk} patients at risk at this horizon.</small>` : "Insufficient follow-up at this horizon."}</div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({height:210,marginLeft:165,x:{domain:[0,1],tickFormat:d=>`${Math.round(100*d)}%`,label:"Estimated probability"},y:{label:null},color:{domain:["Death before transplant","Transplant as first event","Alive without transplant"],range:["#933B52","#D97706","#0D9488"]},marks:[Plot.barX(liverStates,{x:"Probability",y:"State",fill:"State"}),Plot.text(liverStates,{x:"Probability",y:"State",text:d=>`${(100*d.Probability).toFixed(1)}%`,dx:5,textAnchor:"start"})]})
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({height:320,marginLeft:65,x:{label:"Years since enrolment"},y:{domain:[0,1],tickFormat:d=>`${Math.round(100*d)}%`,label:"Death probability"},marks:[Plot.line(pbcCurves.filter(d=>d.Group===liverGroup),{x:"TimeYears",y:"DeathCIF",stroke:"#164E63",curve:"step-after",strokeWidth:2.5}),Plot.line(pbcCurves.filter(d=>d.Group===liverGroup),{x:"TimeYears",y:"NaiveDeath",stroke:"#D97706",curve:"step-after",strokeDasharray:"5,3",strokeWidth:2})]})
+```
+
+Solid blue: cumulative incidence of death before transplantation. Dashed orange: net-risk estimate treating transplantation as censoring. The latter is not the observed-world incidence. At ten years the overall estimates are 52.7% and 55.8%, respectively. Only 35 patients remain at risk at that horizon; the stage-four subgroup has just six.
+
+::: {.callout-note collapse="true"}
+## Mathematical foundations
+
+For cause-specific hazards $h_D$ and $h_T$, event-free survival is
+
+$$S(t)=\exp\left[-\int_0^t(h_D(u)+h_T(u))\,du\right].$$
+
+The cumulative incidence of death is $F_D(t)=\int_0^t S(u-)h_D(u)\,du$. Together with transplantation incidence, $S(t)+F_D(t)+F_T(t)=1$. The numerical identity was verified to within $1.6\times10^{-15}$. Transplantation incidence describes the first event, not whether recipients remain alive subsequently. No causal effect of transplantation is inferred.
+:::
+
+## 3. Does more medical information improve prediction?
+
+A blood test taken years ago may be less informative than a recent result. But does estimating the entire trajectory of a biomarker improve prediction further? More complex models may capture additional information while also introducing estimation error.
+
+We use 1,945 repeated clinical measurements from 312 patients with liver disease. At each landmark, three Cox models predict death or transplantation within the following 730 days: baseline bilirubin and albumin, latest available values, and latest values plus estimated historical slopes. All include age and sex. Five-fold patient-level cross-validation compares the models on the same eligible patients, using inverse censoring weights.
+
+```{ojs}
+//| echo: false
+predictionScores = FileAttachment("data/dynamic-performance.csv").csv({typed:true})
+predictionIntervals = FileAttachment("data/dynamic-predictive-uncertainty.csv").csv({typed:true})
+predictionChanges = FileAttachment("data/dynamic-change-summary.csv").csv({typed:true})
+viewof predictionDay = Inputs.select([365,730,1095,1826],{label:"Assessment day",value:365})
+scoreRows = predictionScores.filter(d=>d.Landmark===predictionDay)
+scoreBaseline = scoreRows.find(d=>d.Method==="Baseline").BrierScore
+scoreUpdated = scoreRows.find(d=>d.Method==="Updated").BrierScore
+```
+
+```{ojs}
+//| echo: false
+html`<div class="research-interpretation"><strong>${(100*(1-scoreUpdated/scoreBaseline)).toFixed(1)}% lower prediction error</strong><p>Using latest measurements rather than baseline measurements at the selected assessment date.</p></div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({height:230,marginLeft:100,x:{domain:[0,.16],label:"Prediction error (lower is better)"},y:{label:null},color:{domain:["Baseline","Updated","Trajectory"],range:["#64748B","#0D9488","#164E63"]},marks:[Plot.barX(scoreRows,{x:"BrierScore",y:"Method",fill:"Method"}),Plot.text(scoreRows,{x:"BrierScore",y:"Method",text:d=>d.BrierScore.toFixed(3),dx:5,textAnchor:"start"})]})
+```
+
+```{ojs}
+//| echo: false
+relativeIntervals = predictionIntervals.filter(d=>d.Comparison.startsWith("Relative")).map(d=>({...d,Label:`Year ${Math.round(d.Landmark/365.25)} — ${d.Comparison.includes("Updated")?"Latest values":"With slopes"}`}))
+Plot.plot({height:340,marginLeft:145,x:{label:"Reduction in prediction error (%)"},y:{label:null},color:{domain:["RelativeUpdatedGain","RelativeTrajectoryGain"],range:["#0D9488","#164E63"]},marks:[Plot.ruleX([0],{strokeDasharray:"4,4"}),Plot.ruleY(relativeIntervals,{y:"Label",x1:"Lower",x2:"Upper",stroke:"Comparison",strokeWidth:2}),Plot.dot(relativeIntervals,{y:"Label",x:"Estimate",fill:"Comparison",r:5})]})
+```
+
+The latest measurements improved the observed Brier score at all four landmarks, by 1.5% to 18.6%. Adding slopes did not improve it further. Only the year-one relative improvements had bootstrap intervals excluding zero. The trajectory models did achieve slightly higher discrimination (AUC) at years two, three and five, so the finding is specific to prediction error, not every measure of performance.
+
+::: {.callout-note collapse="true"}
+## Mathematical foundations
+
+For a binary outcome $Y$ and predicted probability $p$, squared prediction error is $(Y-p)^2$. With censoring, we estimate the Brier score using inverse probabilities of remaining uncensored. The Cox model estimates risk over a horizon $u$ as $1-\exp[-H_0(u)\exp(x^\top\beta)]$.
+
+For nested information sets $\mathcal F\subseteq\mathcal G$, the optimal conditional predictions satisfy
+
+$$E[(Y-p_{\mathcal F})^2]-E[(Y-p_{\mathcal G})^2]=E[(p_{\mathcal G}-p_{\mathcal F})^2].$$
+
+This population identity does not guarantee that fitted models improve with additional predictors. Estimated slopes introduce estimation uncertainty. Baseline and updated models replace rather than nest measurements; the identity is most relevant to the updated versus trajectory comparison.
+
+The 5,000 paired bootstrap resamples per landmark hold fitted cross-validation predictions and weights fixed. Their intervals do not capture all training uncertainty or dependence between cross-validation folds. No external validation, joint longitudinal model or equivalence test was performed. Visit timing may be informative, and an extreme albumin measurement warrants further investigation.
+:::
+
+## 4. How much additional life does treatment provide?
+
+A hazard ratio describes relative instantaneous event rates. It does not directly tell patients how much additional time alive a treatment provides. Restricted mean survival time answers that question over a specified horizon.
+
+The historical randomised colon cancer trial includes 929 participants allocated to observation, levamisole or levamisole plus fluorouracil. We examine overall survival and disease-free survival (recurrence or death).
+
+```{ojs}
+//| echo: false
+colonGains = FileAttachment("data/colon-rmst-benefit.csv").csv({typed:true})
+colonStates = FileAttachment("data/colon-clinical-states.csv").csv({typed:true})
+colonCurves = FileAttachment("data/colon-survival-curves.csv").csv({typed:true})
+viewof treatmentYears = Inputs.range([1,7],{step:1,value:5,label:"Assessment horizon (years)"})
+viewof treatmentChoice = Inputs.select(["Combined treatment","Levamisole"],{label:"Treatment compared with observation"})
+selectedGains = colonGains.filter(d=>d.Years===treatmentYears && d.Treatment===treatmentChoice)
+```
+
+```{ojs}
+//| echo: false
+html`<div class="research-interpretation">${selectedGains.map(d=>html`<p><strong>${d.GainMonths>=0?"+":""}${d.GainMonths.toFixed(2)} months</strong> — ${d.Endpoint.toLowerCase()}<br><small>95% interval: ${d.LowerGainMonths.toFixed(2)} to ${d.UpperGainMonths.toFixed(2)} months</small></p>`)}</div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({height:300,marginLeft:65,x:{label:"Assessment horizon (years)"},y:{label:"Additional months versus observation"},color:{legend:true},marks:[Plot.ruleY([0],{strokeDasharray:"4,4"}),Plot.line(colonGains.filter(d=>d.Treatment===treatmentChoice),{x:"Years",y:"GainMonths",stroke:"Endpoint",strokeWidth:2.5}),Plot.dot(selectedGains,{x:"Years",y:"GainMonths",fill:"Endpoint",r:6}),Plot.ruleX([treatmentYears],{strokeOpacity:.3})]})
+```
+
+```{ojs}
+//| echo: false
+stateRows = colonStates.filter(d=>d.Years===treatmentYears).flatMap(d=>[{Treatment:d.Treatment,State:"Alive disease-free",Months:d.AliveDiseaseFree},{Treatment:d.Treatment,State:"Alive after recurrence",Months:d.AliveFollowingRecurrence},{Treatment:d.Treatment,State:"After death",Months:d.TimeAfterDeath}])
+Plot.plot({height:230,marginLeft:140,x:{domain:[0,treatmentYears*12],label:"Average months within horizon"},y:{label:null},color:{legend:true,domain:["Alive disease-free","Alive after recurrence","After death"],range:["#0D9488","#D97706","#94A3B8"]},marks:[Plot.barX(stateRows,Plot.stackX({x:"Months",y:"Treatment",fill:"State"}))]})
+```
+
+At five years, combined treatment adds an estimated **7.54 disease-free months** (95% CI 3.89–11.19) and **3.66 months alive** (95% CI 0.63–6.69). Estimated five-year survival increases from 52.6% to 63.4%, equivalent to about 108 additional survivors per 1,000 comparable trial participants. Levamisole alone shows no clear benefit in these comparisons.
+
+```{ojs}
+//| echo: false
+viewof colonEndpoint = Inputs.select(["Overall survival","Disease-free survival"],{label:"Clinical endpoint"})
+Plot.plot({height:330,marginLeft:65,x:{label:"Days since enrolment",domain:[0,2557]},y:{domain:[0,1],tickFormat:d=>`${Math.round(100*d)}%`,label:"Survival probability"},color:{legend:true},marks:[Plot.line(colonCurves.filter(d=>d.Endpoint===colonEndpoint),{x:"TimeDays",y:"Survival",stroke:"Treatment",curve:"step-after",strokeWidth:2}),Plot.ruleX([treatmentYears*365.25],{strokeDasharray:"4,4"})]})
+```
+
+::: {.callout-note collapse="true"}
+## Mathematical foundations
+
+Restricted mean survival is the area beneath the survival curve:
+
+$$\mu(\tau)=E[\min(T,\tau)]=\int_0^\tau S(t)\,dt.$$
+
+The treatment difference is $\Delta(\tau)=\int_0^\tau[S_1(t)-S_0(t)]\,dt$. Its derivative, wherever defined, is the instantaneous difference in survival probabilities. The numerical integration discrepancy was below $2\times10^{-13}$ days.
+
+The clinical state graphic subtracts disease-free RMST from overall RMST to estimate time alive following recurrence. It is a decomposition of separately estimated survival curves, not a fitted multistate model, and relies on compatible endpoint and censoring assumptions. Confidence intervals are pointwise, without multiplicity adjustment across horizons. The historical treatment regimens are not recommendations for current care.
+:::
+
+## 5. Can statistical analysis manufacture a treatment benefit?
+
+A patient must survive long enough to receive a heart transplant. If we classify everyone who eventually receives one as treated from the beginning of follow-up, we credit treatment with survival that occurred before it was administered. This is immortal time bias.
+
+In a historical cohort of 103 patients, 69 received transplants. Retrospective classification incorrectly allocates 2,668.5 patient-days to treatment, removing 44.8% of the actual untreated observation time.
+
+```{ojs}
+//| echo: false
+heartSensitivity = FileAttachment("data/heart-immortal-time-sensitivity.csv").csv({typed:true})
+heartModels = FileAttachment("data/heart-cox-summary.csv").csv({typed:true})
+heartRisk = FileAttachment("data/heart-risk-sets.csv").csv({typed:true})
+viewof misclassification = Inputs.range([0,100],{step:1,value:100,label:"Percentage of eligible waiting time misclassified"})
+heartRow = heartSensitivity[Math.round(misclassification*2)]
+```
+
+```{ojs}
+//| echo: false
+html`<div class="research-interpretation"><strong>${heartRow.MisclassifiedDays.toFixed(1)} incorrectly allocated patient-days</strong><p>Apparent mortality rate reduction: ${heartRow.ApparentRateReduction.toFixed(1)}%.</p><small>The same 75 deaths and 31,954 patient-days remain in the dataset.</small><div style="display:flex;height:28px;margin-top:12px;overflow:hidden;border-radius:4px"><div style="background:#64748B;width:${100*heartRow.WaitingDays/31954}%"></div><div style="background:#D97706;width:${100*heartRow.MisclassifiedDays/31954}%"></div><div style="background:#0D9488;width:${100*25998.5/31954}%"></div></div><p>Grey: correctly allocated waiting time. Orange: misclassified waiting time. Teal: post-transplant time.</p></div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({height:230,marginLeft:145,x:{domain:[0,350],label:"Deaths per 100 patient-years"},y:{label:null},marks:[Plot.barX([{Group:"Without transplant",Rate:heartRow.WaitingMortalityRate},{Group:"With transplant",Rate:heartRow.TransplantMortalityRate}],{x:"Rate",y:"Group",fill:d=>d.Group==="With transplant"?"#0D9488":"#64748B"})]})
+```
+
+The crude rate ratio almost halves under retrospective classification. The Cox model, which compares patients at the same death times rather than pooling person-time, changes even more dramatically.
+
+```{ojs}
+//| echo: false
+Plot.plot({height:260,marginLeft:175,x:{type:"log",domain:[.08,3],label:"Mortality hazard ratio (log scale)"},y:{label:null},marks:[Plot.ruleX([1],{strokeDasharray:"4,4"}),Plot.ruleY(heartModels,{y:"Model",x1:"Lower",x2:"Upper",stroke:d=>d.Model.startsWith("Naive")?"#D97706":"#164E63",strokeWidth:2.5}),Plot.dot(heartModels,{x:"HazardRatio",y:"Model",fill:d=>d.Model.startsWith("Naive")?"#D97706":"#164E63",r:5})]})
+```
+
+The adjusted hazard ratio changes from **0.182 to 0.990** (corrected 95% CI 0.532–1.842). The apparent strong association disappears, despite adjustment for age, entry year and prior surgery in both models. This does not establish that transplantation is ineffective: the corrected observational comparison remains susceptible to confounding and has substantial uncertainty.
+
+```{ojs}
+//| echo: false
+viewof riskDay = Inputs.select(heartRisk.map(d=>d.TimeDays),{label:"Select an observed death time (days)"})
+riskRow = heartRisk.find(d=>d.TimeDays===riskDay)
+riskDots = Array.from({length:riskRow.AtRisk},(_,i)=>({x:i%20,y:Math.floor(i/20),Group:i<riskRow.CorrectTreatedAtRisk?"Already transplanted":i<riskRow.NaiveTreatedAtRisk?"Future recipient, still waiting":"Never transplanted"}))
+```
+
+```{ojs}
+//| echo: false
+html`<div class="research-interpretation"><strong>${riskRow.MisclassifiedAtRisk} of ${riskRow.AtRisk} patients misclassified</strong><p>At day ${riskDay}, ${riskRow.CorrectTreatedAtRisk} patients had already received a transplant, but retrospective classification counted ${riskRow.NaiveTreatedAtRisk} as treated.</p></div>`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({height:190,axis:null,x:{domain:[-1,20]},y:{reverse:true,domain:[0,5]},color:{legend:true,domain:["Already transplanted","Future recipient, still waiting","Never transplanted"],range:["#0D9488","#D97706","#64748B"]},marks:[Plot.dot(riskDots,{x:"x",y:"y",fill:"Group",r:5})]})
+```
+
+Misclassification affects 64 of 75 deaths and persists until day 308. The first death occurs when none of the 103 patients has yet entered the treated risk set, although the naive model labels 69 as treated.
+
+::: {.callout-note collapse="true"}
+## Mathematical foundations
+
+Let $T_0,T_1$ denote untreated and treated person-time, and $I$ the event-free waiting time incorrectly transferred between them. With death counts unchanged,
+
+$$\frac{RR_{naive}}{RR_{correct}}=\frac{1-I/T_0}{1+I/T_1}.$$
+
+For positive $I<T_0$, this factor is less than one. In this dataset it is approximately 0.501. This identity concerns crude rates, not hazard ratios.
+
+For an unadjusted binary Cox model at a single untied death time, the risk-set denominator is $\sum_{i\in R(t)}\exp(\beta Z_i(t))$. Misclassifying $m$ waiting patients changes the denominator by $m(e^\beta-1)$. The fitted models use Efron handling of tied deaths. Correct treatment timing removes this particular distortion, not time-varying confounding or clinical selection bias.
+:::
+
+## What these investigations establish
+
+The central lesson is that a survival estimate is meaningful only in relation to a precisely defined question. Conditional prognosis, competing-event incidence, predictive accuracy, restricted survival and treatment-associated hazard are distinct quantities. Each requires its own definition of time, population and clinical outcome.
+
+The five examples show why statistical sophistication must follow, rather than substitute for, correct clinical reasoning. More complex models do not automatically predict better, and highly significant associations can arise from incorrect exposure classification.
+
+## Reproducibility and sources
+
+All analyses use historical datasets distributed with the R `survival` package: `lung`, `pbc`, `pbcseq`, `colon` and `heart`. The PBC longitudinal cohort overlaps the baseline PBC study and is not an independent replication. The underlying package documentation describes the original studies and variable definitions.
+
+The seven R scripts in the [analysis directory](https://github.com/weatherquant/statistical-genomics/tree/main/papers/04-survival-analysis/analysis) generate the empirical results, uncertainty estimates and publication datasets. The [publication manifest](data/publication-manifest.csv) records file dimensions and checksums; the [validation report](data/publication-validation.csv) records eleven successful numerical checks. Patient-level prediction records and bootstrap draws are excluded from the browser data.
+
+Further reading: [R survival package documentation](https://cran.r-project.org/package=survival); Kaplan and Meier (1958), *Nonparametric estimation from incomplete observations*; Cox (1972), *Regression models and life-tables*; Aalen and Johansen (1978), *An empirical transition matrix for non-homogeneous Markov chains based on censored observations*; Royston and Parmar (2013), *Restricted mean survival time: an alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome*.

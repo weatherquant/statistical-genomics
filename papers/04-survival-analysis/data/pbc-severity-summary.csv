@@ -1,0 +1,5 @@
+"Severity","Patients","Deaths","Transplants","Censored","MedianFollowUp"
+"Early stage",113,25,5,83,2449
+"Stage 3",155,48,10,97,1810
+"Stage 4",144,84,10,50,1207
+NA,6,4,0,2,2148.5

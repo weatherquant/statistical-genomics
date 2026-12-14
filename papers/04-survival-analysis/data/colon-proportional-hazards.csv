@@ -1,0 +1,7 @@
+"Endpoint","Term","ChiSquare","DF","PValue"
+"Overall survival","TreatmentLevamisole",0.185971917257067,1,0.666290517443029
+"Overall survival","TreatmentCombined treatment",0.659612298481581,1,0.416696849853395
+"Overall survival","GLOBAL",1.48071471759895,2,0.476943445126332
+"Disease-free survival","TreatmentLevamisole",0.659988823678629,1,0.416563888965802
+"Disease-free survival","TreatmentCombined treatment",0.414365259836392,1,0.519762146067016
+"Disease-free survival","GLOBAL",0.755456038222562,2,0.685416895613202

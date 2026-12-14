@@ -1,0 +1,5 @@
+"FunctionalHealth","Patients","Deaths","Censored","MeanAge","MedianFollowUp"
+"Fully active",63,37,26,61.1587301587302,303
+"Restricted activity",113,82,31,61.4513274336283,243
+"Substantial impairment",51,45,6,66.2941176470588,180
+NA,1,1,0,60,71

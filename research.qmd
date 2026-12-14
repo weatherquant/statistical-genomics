@@ -73,6 +73,21 @@ adjustment can recover experimental evidence.
 
 [Explore the research investigation](papers/03-causal-inference/index.qmd){.btn .btn-primary}
 
+## 04 — The Mathematics of Survival
+
+*Understanding changing clinical risk, survival probabilities
+and remaining life expectancy*
+
+An empirical investigation into the mathematics of clinical
+survival, competing risks, dynamic prognosis, treatment
+effectiveness and immortal time bias.
+
+Drawing on five clinical datasets, the investigation examines
+how statistical methodology and the timing of clinical
+information influence our understanding of medical outcomes.
+
+[Explore the research investigation](papers/04-survival-analysis/index.qmd){.btn .btn-primary}
+
 ### Future research directions
 
 - Statistical learning and predictive calibration

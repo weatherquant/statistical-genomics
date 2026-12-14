@@ -1,0 +1,7 @@
+"Endpoint","Treatment","Patients","Events","Censored","MedianFollowUpDays","MaximumFollowUpDays"
+"Disease-free survival","Observation",315,190,125,1057,3192
+"Disease-free survival","Levamisole",310,182,128,1027.5,3329
+"Disease-free survival","Combined treatment",304,134,170,2030,3309
+"Overall survival","Observation",315,168,147,1856,3214
+"Overall survival","Levamisole",310,161,149,1882,3329
+"Overall survival","Combined treatment",304,123,181,2100,3309

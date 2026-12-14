@@ -1,0 +1,12 @@
+"Validation","Passed"
+"Conditional survival",TRUE
+"Competing risk probability identity",TRUE
+"Dynamic prediction performance",TRUE
+"Trajectory uncertainty",TRUE
+"Clinical treatment benefit",TRUE
+"Restricted survival integration",TRUE
+"Clinical state occupancy identity",TRUE
+"Immortal person-time",TRUE
+"Cox treatment comparisons",TRUE
+"Risk-set classification",TRUE
+"Mortality rate distortion identity",TRUE

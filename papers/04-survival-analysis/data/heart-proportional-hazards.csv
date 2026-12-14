@@ -1,0 +1,15 @@
+"Model","Term","ChiSquare","DF","PValue"
+"Naive unadjusted","EverTransplanted",9.07273214600481,1,0.00259449137535027
+"Naive unadjusted","GLOBAL",9.07273214600481,1,0.00259449137535027
+"Naive adjusted","EverTransplanted",5.73186392274042,1,0.0166597909355572
+"Naive adjusted","Age",2.38250278997826,1,0.122700826371484
+"Naive adjusted","EntryYear",0.692773351901757,1,0.405222659861142
+"Naive adjusted","PriorSurgery",0.00287295680899181,1,0.957253880230127
+"Naive adjusted","GLOBAL",6.99229770460681,4,0.13629581670893
+"Time-dependent unadjusted","Transplanted",0.0880402942909729,1,0.76668345690022
+"Time-dependent unadjusted","GLOBAL",0.0880402942909729,1,0.76668345690022
+"Time-dependent adjusted","Transplanted",0.202934388153061,1,0.652362645573372
+"Time-dependent adjusted","age",0.866874710915412,1,0.351821976235759
+"Time-dependent adjusted","year",1.7164144292076,1,0.190155241647099
+"Time-dependent adjusted","surgery",0.0973950591161542,1,0.754978346542951
+"Time-dependent adjusted","GLOBAL",3.47310229884559,4,0.481979967765823

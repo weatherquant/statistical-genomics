@@ -1,0 +1,5 @@
+"Landmark","Patients","EvaluablePatients","UpdatedBetter","UpdatedWorse","TrajectoryBetterThanUpdated","TrajectoryWorseThanUpdated","ProportionUpdatedBetter","ProportionTrajectoryBetter"
+365,257,257,176,81,164,93,0.684824902723735,0.638132295719844
+730,266,265,180,85,159,106,0.679245283018868,0.6
+1095,233,226,152,74,128,98,0.672566371681416,0.566371681415929
+1826,192,156,117,39,81,75,0.75,0.519230769230769

@@ -1,0 +1,5 @@
+"Exposure","PersonDays","Deaths","Method","PersonYears","MortalityRate","DeathsPer100PersonYears","Treatment"
+0,3287,30,"Retrospective classification",8.99931553730322,3.3335868573167,333.35868573167,"Not transplanted"
+1,28667,45,"Retrospective classification",78.4859685147159,0.573350891268706,57.3350891268706,"Transplanted"
+0,5955.5,30,"Time-dependent classification",16.3052703627652,1.83989589455126,183.989589455126,"Not transplanted"
+1,25998.5,45,"Time-dependent classification",71.1800136892539,0.632199934611612,63.2199934611612,"Transplanted"

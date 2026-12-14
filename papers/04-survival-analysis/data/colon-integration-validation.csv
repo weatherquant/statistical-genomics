@@ -1,0 +1,5 @@
+"Endpoint","Treatment","MaximumAbsoluteError"
+"Disease-free survival","Combined treatment",5.14033260401447e-14
+"Disease-free survival","Levamisole",1.33226762955019e-15
+"Overall survival","Combined treatment",2.54796184151473e-14
+"Overall survival","Levamisole",2.99760216648792e-15
