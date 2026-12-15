@@ -1,4 +1,4 @@
----
+﻿---
 title: "Statistical Genomics & Biostatistics"
 subtitle: "An independent research programme"
 toc: false
@@ -12,6 +12,24 @@ computational inference and uncertainty quantification.
 
 The emphasis is on mathematical rigour, original research,
 reproducible computation and effective visual communication.
+
+## Latest research
+
+### [Engineering Artificial Intelligence for Genomic Discovery](papers/06-scientific-ai/index.qmd)
+
+*Identifiability-aware reasoning, experimental information efficiency and verifiable scientific inference.*
+
+Can artificial intelligence improve scientific discovery beyond
+what is achievable through established mathematical and
+statistical methods?
+
+Using real single-cell transcriptomic data, mathematical
+verification and controlled AI experiments, this investigation
+examines the limits of scientific AI, the value of additional
+experimental information, and the principles that should guide
+the engineering of intelligent scientific systems.
+
+[Read the full investigation](papers/06-scientific-ai/index.qmd)
 
 ## Research programme
 
