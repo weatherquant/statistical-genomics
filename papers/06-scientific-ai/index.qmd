@@ -1,0 +1,203 @@
+﻿---
+title: "Engineering Artificial Intelligence for Genomic Discovery"
+subtitle: "Identifiability-aware reasoning, experimental information efficiency and verifiable scientific inference"
+author: "Jason West"
+date: 2026-12-15
+format:
+  html:
+    toc: true
+    number-sections: false
+    code-fold: true
+    embed-resources: true
+---
+
+**Status: exploratory research manuscript, version 0.2. Not peer reviewed.**
+
+## Abstract
+
+A scientific agent can execute an analysis correctly and still answer the wrong question. We investigate how to separate scientific formulation, identification, estimation, experimental allocation and claim verification. Exploratory language-model benchmarks reveal errors in estimand selection, measurement equations and scientific explanations. A retrospective ovarian cancer transcriptomics study then tests how selectively revealing calibration information changes the recovery of biological effects. Model-assisted estimation improves information efficiency; uncertainty-aware reporting reduces severe directional errors but sacrifices recovery. The tested language-model allocation policies do not outperform the deterministic target-aware comparator. These findings motivate an architecture in which AI assists open-ended formulation while executable mathematics governs well-specified inference and optimisation. The evidence is exploratory, conditional on a reconstructed reference, and does not establish prospective laboratory savings or general AI inferiority.
+
+## Research question and scope
+
+The aim was to determine how AI should be engineered to support scientific discovery when the observations do not uniquely determine the scientific quantity of interest. Three questions guided development: can explicit mathematical constraints improve scientific reasoning; can additional experimental information be acquired more efficiently; and does AI add value beyond deterministic statistical methods? The work evolved through exploratory engineering and empirical experiments, rather than a frozen confirmatory protocol. The final allocation comparison is therefore an evaluation of a particular implementation, not a definitive test of all scientific agents.
+
+The distinction between a correct computation and a valid scientific conclusion is fundamental. A model may fit observations while its biological interpretation remains unidentified. Conversely, a scientifically appropriate decision to abstain may be preferable to a confident but unsupported answer. We evaluate useful recovery alongside incorrect conclusions rather than reward answer production alone.
+
+
+
+![Conceptual architecture. The components were developed separately; this is not a claim of end-to-end validation.](figures/workflow.png){width="100%"}
+
+## Relationship to prior research
+
+Coscientist demonstrates integration of language models, code execution and laboratory automation [1]. BioDiscoveryAgent investigates genetic perturbation selection [2], a task in which biological background knowledge can inform an open hypothesis space. BixBench and BixBench3 evaluate practical computational biology workflows [3,4]; BAISBench evaluates agents on single-cell annotation and discovery tasks [5]. Our narrower experiments isolate mathematical formulation and information allocation rather than reproduce these benchmarks. Their reported performance is not directly comparable with ours.
+
+LLM-IDEA [6], an October 2026 preprint, is particularly close conceptually: it uses identifiability to distinguish experimental limitations from agent limitations in mechanistic discovery. Identifiability-aware agents are therefore not an original general concept of this work. Our proposed contribution is the combination of explicit claim contracts with a retrospective genomic calibration benchmark and matched statistical allocation comparisons. Priority for that combination remains unestablished.
+
+The biological basis is Wang et al. [7], who established the importance of spike-in normalisation for the drug-response dataset. ALDEx2 scale modelling [8] already addresses uncertainty in sequencing normalisation. Our model-assisted estimator draws on established finite-population regression and calibration methods [9], not a new statistical theorem. A direct comparison with scale-aware count-data methods requires suitable raw measurements and harmonised estimands; it was not performed here.
+
+## Mathematical and engineering framework
+
+Consider a cell whose entire RNA abundance doubles. Its relative expression profile need not change at all. A sequencing analysis that observes only fractions cannot distinguish these states without further information. This is a property of the observation model, not a shortcoming of a particular algorithm.
+
+![Illustrative counterexample: absolute abundance doubles while relative fractions remain unchanged.](figures/scale.png){width="100%"}
+
+
+
+![Illustrative identified family: a fixed relative change is compatible with both absolute increases and decreases as the unknown scale varies.](figures/identification.png){width="100%"}
+
+For observation model $Y\sim P_{\theta,e}$ and target $\psi=g(\theta)$, identification requires that equality of observational distributions implies equality of the target. In the linear mean model $H\theta$, an unrestricted linear target $c^T\theta$ is identified precisely when $c$ belongs to the row space of $H$. If $H^Tw=c$, then $w^TH\theta=c^T\theta$. Otherwise a null-space direction $v$ with $Hv=0$ and $c^Tv\ne0$ provides a constructive counterexample. This is structural identification, not a guarantee of precise estimation.
+
+With linear inequality constraints, the identified set is the projection of the feasible parameter set onto the target. The prototype uses exact rational elimination for small problems, with explicit resource limits. Competing compatible measurement models produce a union of identified sets, which may be disconnected. A hull can conceal exclusion of zero. Statistical uncertainty can be propagated through a joint observation region; its validity depends on the coverage of that region and the correctness of the measurement assumptions.
+
+The scientific inference contract separates investigator-controlled evidence and assumptions from AI-proposed claims. Its intended fields include estimand, units, measurement model, evidence identifiers, identification status, uncertainty and permitted conclusions. The implemented components include exact linear checks, constrained projections, a hash-linked evidence ledger and structured claim verification. The ledger is not an authenticated or tamper-proof store without an external trusted checkpoint. The components were tested separately; the final genomic allocation experiment does not exercise the entire proposed architecture end to end.
+
+Four distinct validity layers emerge: evidence fidelity, model validity, inferential validity and communicative validity. Feasibility of an experimental action is a further requirement, distinct from optimality. No deterministic verifier can certify an incorrect biological premise merely by checking its algebra.
+
+## Exploratory reasoning experiments
+
+In a 100-fixture development benchmark, the raw-evidence language-model arm classified 38 cases correctly, while an arm supplied with the deterministic result classified all 100 correctly. The gate made no additional corrections in that run. The fixtures were related synthetic cases, and the deterministic result was supplied explicitly; this demonstrates successful transmission of computed answers, not independent mathematical discovery. Of the raw arm's 62 errors, 56 were unnecessary abstentions. The evaluation therefore exposes loss of useful conclusions as well as unsupported assertions.
+
+Subsequent formulation experiments tested selection of an absolute-per-cell estimand and its measurement equation. Guided formulation improved accepted proposals from 1/12 to 8/12 in one development run, but several accepted proposals had contradictory explanatory prose. For example, correct equations accompanied reversed biological directions or assumed a withdrawn calibration observation. The experiments were reused during development, and prompt and output format changed together. One later experiment contained contradictory output instructions; its rejection rate cannot be interpreted as a pure reasoning failure. These findings motivate typed scientific claims and deterministic rendering of verified quantities, rather than trusting unconstrained explanations.
+
+The development registry also distinguished bulk relative measurements, spike ratios, capture efficiency and instrument drift. A valid model with missing calibration should remain a valid but incompletely identified model, not be relabelled unsupported. The registry is deliberately small and does not establish automated discovery of arbitrary measurement models.
+
+## Genomic case study
+
+### Data and estimand
+
+The deposited GSE162256 matrix contains 9,664 gene features and 338 retained A2780 cells: 46 controls, 63 celecoxib 2 h, 61 celecoxib 16 h, 56 paclitaxel 16 h, 53 paclitaxel 48 h and 59 combination 16 h. The original study used synthetic RNA references in library preparation [7]. Its E-value transformation can be inverted as $N_{jk}=10(2^{E_{jk}}-1)$. Define $S_k=\sum_j N_{jk}$ and $P_{jk}=N_{jk}/S_k$. The common calibration multiplier cancels from $P$, up to rounding in deposited E-values. The scale covers retained genes, not the complete transcriptome. Both representations derive from the same processed data; the reference is not independently measured absolute molecule abundance.
+
+For each treatment $t$, the finite-population target is $\beta_{jt}=\log_2(\mu_{jt}/\mu_{j0})$, where $\mu_{jt}=n_t^{-1}\sum_{k\in t}P_{jk}S_k$. This differs from averaging the original log-transformed E-values. Genes detected in at least 20% of cells in every group are eligible (8,711 genes). Five treatment contrasts yield 43,555 targets, of which 36,634 exceed the provisional absolute log-fold threshold $\log_2(1.2)$. These are effect classifications, not significance tests. The target is the retained cell population; independent culture replication has not been established.
+
+
+
+![Observed median reconstructed scales, normalised to the control median. Values transcribed from the executed reconstruction audit; not independent absolute RNA measurements.](figures/groups.png){width="100%"}
+
+### Information-revelation design
+
+All relative profiles are available; calibration-dependent scales are selectively revealed. Equal per-cell information costs are assumed. This is a retrospective missing-information experiment, not an actual laboratory protocol in which spike-ins are omitted from selected cells. Public data and earlier scale-dependent quality filtering prevent a claim of fully blinded discovery. State labels derived by the original investigators are not used as predictors in the final allocation script.
+
+
+
+![Retrospective information revelation. The reference remains withheld from allocation decisions; both representations originate from the same processed matrix.](figures/revelation.png){width="100%"}
+
+### Model-assisted estimation
+
+For a group of size $n$, let $A$ be a pilot of size $a$, $R$ its complement of size $M=n-a$, and $C$ a simple random correction sample of size $m$ from $R$. Predictions $\widehat S_k$ are fitted using pilot scales and relative features. The estimator is
+
+$$\widehat\mu_j=\frac{1}{n}\left(\sum_{k\in A}P_{jk}S_k+\sum_{k\in R}P_{jk}\widehat S_k\right)+\frac{M}{n m}\sum_{k\in C}P_{jk}(S_k-\widehat S_k).$$
+
+Conditional on the pilot and an allocation fixed before correction sampling, the correction sample mean has expectation equal to the remaining-population residual mean. Thus the estimator is design-unbiased for the finite-population expression mean. Its conditional variance is $(M/n)^2(1-m/M)s_r^2/m$, with $s_r^2$ the finite-population residual variance. This does not imply unbiased log ratios, and nonpositive estimated means are treated as unavailable. Predictions use ridge regression on log scale with detected gene counts and concentration of relative expression, penalty 4 and clipping to pilot scale extrema. These are development choices, not optimised or independently validated hyperparameters.
+
+
+
+![Conditional design-unbiased estimation of group means: pilot predictions are fixed before the random correction sample is drawn.](figures/estimator.png){width="100%"}
+
+### Allocation and reporting
+
+A four-cell pilot per group is followed by at least four correction observations per group. Balanced allocation equalises counts; residual allocation uses pilot residual variability; target-aware allocation uses relative residual variability and multiplies the control weight by five. The greedy marginal score is $w_g/[m_g(m_g+1)]$ with capacity constraints. It is a heuristic proxy for reduction in contrast uncertainty, not a proven optimum for guarded recovery. At budget 48 all allocations coincide by constraint.
+
+The reporting rule constructs approximate t intervals for each group mean, using the finite-population residual standard error and a two-sided 97.5% marginal interval per mean. A positive classification requires the lower treatment bound to exceed 1.2 times the upper control bound; the negative rule is symmetric. Neutrality requires the entire ratio interval to lie within the threshold band. Other cases abstain. Bonferroni reasoning applies to the two means only if their marginal coverage is valid; small samples and skewed residuals can violate the approximation. There is no simultaneous guarantee across genes or formal FDR control.
+
+### AI comparison
+
+The final experiment uses 20 scenarios per budget (96 and 192), common pilots and common random orderings for correction samples. Basic AI receives group size and pilot scale summaries; informed AI additionally receives residual and target proxies. Both use the same dated GPT-5.4 mini model. Each proposes six integer correction counts. The informed verified arm reuses the informed response and falls back to target-aware allocation if the counts violate minimum, capacity or total-budget constraints. All valid plans use the same estimator and reporting rule. There are 80 API requests and 240 method-scenario records. No autonomous wet-lab execution or iterative tool-using agent is evaluated in this experiment.
+
+## Results
+
+### Estimation efficiency
+
+
+
+![Recovery by estimator at matched calibration budgets. Development means transcribed from the executed benchmark.](figures/recovery.png){width="100%"}
+
+
+
+![Opposite-direction errors across the same estimator comparison; logarithmic vertical scale. Denominator: all eligible contrasts.](figures/errors.png){width="100%"}
+
+The improvement arises from exploiting relative profiles already observed for the entire finite population. At intermediate budgets the model-assisted estimator exceeds direct random recovery at twice the budget. This is not evidence of equivalent laboratory savings. At the smallest budget it reduces to the group-scale estimator, and some estimates are unavailable.
+
+A more surprising finding emerged in the earlier benchmark: revealing a small calibration sample increased recovery while also increasing severe direction errors. This is precisely why a scientific system should not convert every point estimate into a reported conclusion.
+
+![Earlier random-sampling benchmark: partial calibration can initially increase opposite-direction errors. Development means from console output.](figures/partial.png){width="100%"}
+
+### Allocation and uncertainty
+
+
+
+![Balanced allocation: the recovery cost of approximate uncertainty checks. Development means from the adaptive benchmark.](figures/guard.png){width="100%"}
+
+The reporting rule sharply suppresses opposite-direction errors but withholds many otherwise correct point classifications. The target-aware strategy modestly improves guarded recovery, not point recovery. At the smallest adaptive budget the minimum sample constraints leave no allocation freedom. A comparison of error rates without recovery would reward indiscriminate abstention.
+
+### Live AI allocation
+
+
+
+![Mean guarded recovery from archived evaluation records. Invalid unverified plans are excluded; verified fallback retains all scenarios.](figures/ai.png){width="100%"}
+
+
+
+![Riskâ€“recovery comparison from valid evaluation records. Lower reported error and higher recovery are desirable; the plotted methods need not dominate one another.](figures/frontier.png){width="100%"}
+
+
+
+![Paired differences against target-aware allocation on common valid scenarios. Boxes describe variation across retrospective sampling scenarios, not biological confidence intervals.](figures/paired.png){width="100%"}
+
+Target-aware allocation has the highest mean guarded recovery at both budgets. Balanced allocation has lower error among reported classifications. The informed AI performs worse than basic AI, but the experiment does not isolate why: numerical reasoning, objective interpretation and prompt representation are plausible explanations, not established mechanisms. Four AI plans fail feasibility; fallback improves operational validity but not the scientific quality of all feasible plans. The tested model adds API overhead without demonstrating a recovery advantage. Repeated scenarios reuse one finite population and are not independent biological experiments.
+
+## Lessons and implications for engineering
+
+**Preserve the scientific question.** An unidentified absolute target must not be silently replaced with an identifiable relative target. The system should expose the information deficit and offer a different measurement or a conditional answer.
+
+**Distinguish missing information from computational difficulty.** More sequencing depth cannot recover a structurally absent scale without additional assumptions or calibration. An agent should first ask what the observation model permits, then determine whether more computation or different evidence is warranted.
+
+**Use deterministic optimisation when the objective and constraints are known.** The allocation task is a small constrained integer problem. Language-model knowledge has limited opportunity to add value when all relevant numerical inputs are supplied. BioDiscoveryAgent's open biological search problem is different. The next system should let AI propose objectives, candidate experiments and domain constraints, then use a solver to choose counts.
+
+**Separate prediction from correction.** The greatest empirical efficiency gain arose from using auxiliary information already available for every cell and correcting predictions with sampled observations. This is a statistical gain, not an AI gain. More elaborate models should be accepted only if they improve held-out residual behaviour under a valid sampling design.
+
+**Treat abstention as a decision, not an error by default.** Guarding can reduce severe mistakes while losing useful conclusions. The relevant objective is a joint riskâ€“coverageâ€“cost frontier, not accuracy alone. Thresholds and loss weights should be chosen before evaluation.
+
+**Verify meaning, not merely syntax.** A feasible plan or valid JSON object may still embody an incorrect estimand or explanation. Verification must bind claims to evidence, units, assumptions and computed results. Free-text narrative remains a separate challenge.
+
+## Next-generation module
+
+A better-performing implementation should use an investigator-approved task specification and measurement-model registry, a typed proposal interface, independent numerical solvers and a claim renderer. AI should identify candidate models, locate protocol evidence and propose experimental alternatives; it should not be the default numerical optimiser. A solver should enforce budget, capacity and assay constraints, and return objective values and optimality gaps where available. Evidence withdrawal should invalidate dependent claims automatically. The model must not have write access to the trusted evidence registry or held-out outcomes.
+
+For allocation, replace the pilot proxy with a predictive residual covariance model. For a log-ratio target, a first-order variance approximation is $[V_t/\mu_t^2+V_0/\mu_0^2]/(\log 2)^2$ under independent group sampling. The shared control contributes to all treatment contrasts and induces dependence across them. Optimise a predeclared weighted loss incorporating expected incorrect reports, missed effects and acquisition cost. Compare the greedy proxy against exact integer optimisation for separable objectives and simulation-based decision optimisation for threshold-sensitive objectives. Test sequential updating separately; optional stopping and adaptive sampling require valid inference procedures.
+
+The next evaluation should use frozen prompts, multiple models, independent datasets, matched computational budgets, deterministic and human baselines, and ablations that isolate evidence access from verification. Compare AI proposal plus solver against solver alone, rather than merely asking AI to imitate a solver. A useful module must improve outcomes on held-out tasks or reduce investigator effort without compromising reliability.
+
+
+
+![Proposed next iteration: delegate numerical decisions to a solver, not to unconstrained language generation. This architecture remains to be evaluated.](figures/next.png){width="100%"}
+
+## Transfer to other scientific domains
+
+The framework applies whenever a scientific target depends on partially observed measurements and additional information has a cost. In epidemiology, validation subsamples can measure exposure misclassification; in proteomics, reference assays can constrain abundance scales; in environmental science, reference instruments can constrain sensor drift; in pharmacokinetics, alternative sampling times or routes can distinguish mechanistic parameters. These are proposed adaptations, not evaluated applications. Each requires its own observation model, sampling design, target and domain validation. The linear certificate engine does not directly solve arbitrary nonlinear or causal identification problems.
+
+## Limitations and publication requirements
+
+The study is exploratory and the benchmarks evolved with observed failures. The genomic reference is reconstructed from one processed public dataset; rounding, original filtering and spike-in assumptions remain. There is no independent raw-read reconstruction or biological validation. Cell-level contrasts do not establish population-level drug effects. Calibration revelation is not equivalent to actual laboratory cost. The gene filter and 1.2-fold threshold are provisional. Approximate interval coverage has not been independently established. The final AI comparison uses one model, two prompt designs and 40 scenarios; it does not evaluate all possible agent architectures. Invalid-plan exclusion can bias comparisons; paired valid-case results and full-policy fallback results must be reported separately. The final genomic workflow does not integrate every component of the inference contract and ledger. The literature review is targeted and priority remains unresolved.
+
+
+
+## Conclusion
+
+Scientific AI is most useful when its role is matched to the structure of the scientific problem. The present experiments demonstrate that explicit computation can improve answer transmission, model-assisted estimation can recover more calibrated effects with fewer revealed scales, and conservative reporting can suppress severe directional errors. The tested AI allocation policies did not outperform the deterministic target-aware benchmark. The lesson is not to remove AI from science, but to place it where open-ended formulation and domain knowledge matter, while making mathematical inference and constrained decisions auditable. Scientific progress should be measured by supported conclusions and information efficiency, not by the apparent autonomy of an agent.
+
+## Data, code and disclosure
+
+Source data: [GSE162256](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162256). The accompanying publication package contains the final allocation records and an audit script. The complete development repository, exact commit, earlier replicate files and environment lockfiles should be archived before submission. AI assisted software development and manuscript drafting; the human investigator must verify the final manuscript, authorship, declarations and journal-specific disclosure requirements. Funding and competing-interest declarations are not supplied and must be completed by the author.
+
+## References
+
+1. Boiko DA, MacKnight R, Kline B, Gomes G. Autonomous chemical research with large language models. Nature 624, 570â€“578 (2023). https://doi.org/10.1038/s41586-023-06792-0
+2. Roohani Y et al. BioDiscoveryAgent: An AI Agent for Designing Genetic Perturbation Experiments. ICLR (2025). https://arxiv.org/abs/2405.17631
+3. Mitchener L et al. BixBench: a Comprehensive Benchmark for LLM-based Agents in Computational Biology. Preprint (2025). https://arxiv.org/abs/2503.00096
+4. Koch Z et al. BixBench3: Benchmarking AI agents on research-study-scale computational biology tasks. Preprint (2026). https://arxiv.org/abs/2608.25286
+5. Benchmarking AI scientists for omics dataâ€“driven biological discovery. Bioinformatics 42, btag227 (2026). https://doi.org/10.1093/bioinformatics/btag227
+6. Shetty S, Braga-Neto U. LLM-IDEA: Identifiability-Driven Experimental Agent for Autonomous Discovery of Mechanistic World Models. Preprint (2026). https://arxiv.org/abs/2610.11253
+7. Wang X, Frederick J, Wang H, Hui S, Backman V, Ji Z. Spike-in normalization for single-cell RNA-seq reveals dynamic global transcriptional activity mediating anticancer drug response. NAR Genomics and Bioinformatics 3, lqab054 (2021). https://doi.org/10.1093/nargab/lqab054
+8. Explicit Scale Simulation for analysis of RNA-sequencing count data with ALDEx2. https://pmc.ncbi.nlm.nih.gov/articles/PMC12362245/
+9. Deville JC, SÃ¤rndal CE. Calibration Estimators in Survey Sampling. JASA 87, 376â€“382 (1992). https://doi.org/10.1080/01621459.1992.10475217
+

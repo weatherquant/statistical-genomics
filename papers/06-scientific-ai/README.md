@@ -1,0 +1,1 @@
+Render index.qmd with Quarto. Figures are pre-rendered PNGs; no R packages needed for rendering. Earlier benchmark figures use console-transcribed means; final AI plots use ai-evaluation.csv. audit.R reproduces final allocation tables. Literature and external validation remain outstanding. No remote publication performed.
