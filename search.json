@@ -462,6 +462,13 @@
     "text": "This research programme investigates fundamental and advanced statistical methods in genomics, biostatistics, computational inference and uncertainty quantification.\nThe emphasis is on mathematical rigour, original research, reproducible computation and effective visual communication."
   },
   {
+    "objectID": "index.html#latest-research",
+    "href": "index.html#latest-research",
+    "title": "Statistical Genomics & Biostatistics",
+    "section": "Latest research",
+    "text": "Latest research\n\nEngineering Artificial Intelligence for Genomic Discovery\nIdentifiability-aware reasoning, experimental information efficiency and verifiable scientific inference.\nCan artificial intelligence improve scientific discovery beyond what is achievable through established mathematical and statistical methods?\nUsing real single-cell transcriptomic data, mathematical verification and controlled AI experiments, this investigation examines the limits of scientific AI, the value of additional experimental information, and the principles that should guide the engineering of intelligent scientific systems.\nRead the full investigation"
+  },
+  {
     "objectID": "index.html#research-programme",
     "href": "index.html#research-programme",
     "title": "Statistical Genomics & Biostatistics",
