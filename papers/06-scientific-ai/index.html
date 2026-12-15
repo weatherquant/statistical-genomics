@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+<meta name="dcterms.date" content="2026-12-15">
+
+<title>index – Statistical Genomics &amp; Biostatistics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5d5b0afbce8b10ebccab9663d2db2bba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Statistical Genomics &amp; Biostatistics</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../visualisation-lab/index.html"> 
+<span class="menu-text">Visualisation Atlas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../methods.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../laboratory.html"> 
+<span class="menu-text">Laboratory</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#research-question-and-scope" id="toc-research-question-and-scope" class="nav-link" data-scroll-target="#research-question-and-scope">Research question and scope</a></li>
+  <li><a href="#relationship-to-prior-research" id="toc-relationship-to-prior-research" class="nav-link" data-scroll-target="#relationship-to-prior-research">Relationship to prior research</a></li>
+  <li><a href="#mathematical-and-engineering-framework" id="toc-mathematical-and-engineering-framework" class="nav-link" data-scroll-target="#mathematical-and-engineering-framework">Mathematical and engineering framework</a></li>
+  <li><a href="#exploratory-reasoning-experiments" id="toc-exploratory-reasoning-experiments" class="nav-link" data-scroll-target="#exploratory-reasoning-experiments">Exploratory reasoning experiments</a></li>
+  <li><a href="#genomic-case-study" id="toc-genomic-case-study" class="nav-link" data-scroll-target="#genomic-case-study">Genomic case study</a>
+  <ul class="collapse">
+  <li><a href="#data-and-estimand" id="toc-data-and-estimand" class="nav-link" data-scroll-target="#data-and-estimand">Data and estimand</a></li>
+  <li><a href="#information-revelation-design" id="toc-information-revelation-design" class="nav-link" data-scroll-target="#information-revelation-design">Information-revelation design</a></li>
+  <li><a href="#model-assisted-estimation" id="toc-model-assisted-estimation" class="nav-link" data-scroll-target="#model-assisted-estimation">Model-assisted estimation</a></li>
+  <li><a href="#allocation-and-reporting" id="toc-allocation-and-reporting" class="nav-link" data-scroll-target="#allocation-and-reporting">Allocation and reporting</a></li>
+  <li><a href="#ai-comparison" id="toc-ai-comparison" class="nav-link" data-scroll-target="#ai-comparison">AI comparison</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#estimation-efficiency" id="toc-estimation-efficiency" class="nav-link" data-scroll-target="#estimation-efficiency">Estimation efficiency</a></li>
+  <li><a href="#allocation-and-uncertainty" id="toc-allocation-and-uncertainty" class="nav-link" data-scroll-target="#allocation-and-uncertainty">Allocation and uncertainty</a></li>
+  <li><a href="#live-ai-allocation" id="toc-live-ai-allocation" class="nav-link" data-scroll-target="#live-ai-allocation">Live AI allocation</a></li>
+  </ul></li>
+  <li><a href="#lessons-and-implications-for-engineering" id="toc-lessons-and-implications-for-engineering" class="nav-link" data-scroll-target="#lessons-and-implications-for-engineering">Lessons and implications for engineering</a></li>
+  <li><a href="#next-generation-module" id="toc-next-generation-module" class="nav-link" data-scroll-target="#next-generation-module">Next-generation module</a></li>
+  <li><a href="#transfer-to-other-scientific-domains" id="toc-transfer-to-other-scientific-domains" class="nav-link" data-scroll-target="#transfer-to-other-scientific-domains">Transfer to other scientific domains</a></li>
+  <li><a href="#limitations-and-publication-requirements" id="toc-limitations-and-publication-requirements" class="nav-link" data-scroll-target="#limitations-and-publication-requirements">Limitations and publication requirements</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#data-code-and-disclosure" id="toc-data-code-and-disclosure" class="nav-link" data-scroll-target="#data-code-and-disclosure">Data, code and disclosure</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/weatherquant/statistical-genomics/blob/main/papers/06-scientific-ai/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/weatherquant/statistical-genomics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Engineering Artificial Intelligence for Genomic Discovery</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Identifiability-aware reasoning, experimental information efficiency and verifiable scientific inference</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 15, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Status: exploratory research manuscript, version 0.2. Not peer reviewed.</strong></p>
+<section id="abstract" class="level2">
+<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
+<p>A scientific agent can execute an analysis correctly and still answer the wrong question. We investigate how to separate scientific formulation, identification, estimation, experimental allocation and claim verification. Exploratory language-model benchmarks reveal errors in estimand selection, measurement equations and scientific explanations. A retrospective ovarian cancer transcriptomics study then tests how selectively revealing calibration information changes the recovery of biological effects. Model-assisted estimation improves information efficiency; uncertainty-aware reporting reduces severe directional errors but sacrifices recovery. The tested language-model allocation policies do not outperform the deterministic target-aware comparator. These findings motivate an architecture in which AI assists open-ended formulation while executable mathematics governs well-specified inference and optimisation. The evidence is exploratory, conditional on a reconstructed reference, and does not establish prospective laboratory savings or general AI inferiority.</p>
+</section>
+<section id="research-question-and-scope" class="level2">
+<h2 class="anchored" data-anchor-id="research-question-and-scope">Research question and scope</h2>
+<p>The aim was to determine how AI should be engineered to support scientific discovery when the observations do not uniquely determine the scientific quantity of interest. Three questions guided development: can explicit mathematical constraints improve scientific reasoning; can additional experimental information be acquired more efficiently; and does AI add value beyond deterministic statistical methods? The work evolved through exploratory engineering and empirical experiments, rather than a frozen confirmatory protocol. The final allocation comparison is therefore an evaluation of a particular implementation, not a definitive test of all scientific agents.</p>
+<p>The distinction between a correct computation and a valid scientific conclusion is fundamental. A model may fit observations while its biological interpretation remains unidentified. Conversely, a scientifically appropriate decision to abstain may be preferable to a confident but unsupported answer. We evaluate useful recovery alongside incorrect conclusions rather than reward answer production alone.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/workflow.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Conceptual architecture. The components were developed separately; this is not a claim of end-to-end validation.</figcaption>
+</figure>
+</div>
+</section>
+<section id="relationship-to-prior-research" class="level2">
+<h2 class="anchored" data-anchor-id="relationship-to-prior-research">Relationship to prior research</h2>
+<p>Coscientist demonstrates integration of language models, code execution and laboratory automation [1]. BioDiscoveryAgent investigates genetic perturbation selection [2], a task in which biological background knowledge can inform an open hypothesis space. BixBench and BixBench3 evaluate practical computational biology workflows [3,4]; BAISBench evaluates agents on single-cell annotation and discovery tasks [5]. Our narrower experiments isolate mathematical formulation and information allocation rather than reproduce these benchmarks. Their reported performance is not directly comparable with ours.</p>
+<p>LLM-IDEA [6], an October 2026 preprint, is particularly close conceptually: it uses identifiability to distinguish experimental limitations from agent limitations in mechanistic discovery. Identifiability-aware agents are therefore not an original general concept of this work. Our proposed contribution is the combination of explicit claim contracts with a retrospective genomic calibration benchmark and matched statistical allocation comparisons. Priority for that combination remains unestablished.</p>
+<p>The biological basis is Wang et al.&nbsp;[7], who established the importance of spike-in normalisation for the drug-response dataset. ALDEx2 scale modelling [8] already addresses uncertainty in sequencing normalisation. Our model-assisted estimator draws on established finite-population regression and calibration methods [9], not a new statistical theorem. A direct comparison with scale-aware count-data methods requires suitable raw measurements and harmonised estimands; it was not performed here.</p>
+</section>
+<section id="mathematical-and-engineering-framework" class="level2">
+<h2 class="anchored" data-anchor-id="mathematical-and-engineering-framework">Mathematical and engineering framework</h2>
+<p>Consider a cell whose entire RNA abundance doubles. Its relative expression profile need not change at all. A sequencing analysis that observes only fractions cannot distinguish these states without further information. This is a property of the observation model, not a shortcoming of a particular algorithm.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/scale.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Illustrative counterexample: absolute abundance doubles while relative fractions remain unchanged.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/identification.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Illustrative identified family: a fixed relative change is compatible with both absolute increases and decreases as the unknown scale varies.</figcaption>
+</figure>
+</div>
+<p>For observation model <span class="math inline">\(Y\sim P_{\theta,e}\)</span> and target <span class="math inline">\(\psi=g(\theta)\)</span>, identification requires that equality of observational distributions implies equality of the target. In the linear mean model <span class="math inline">\(H\theta\)</span>, an unrestricted linear target <span class="math inline">\(c^T\theta\)</span> is identified precisely when <span class="math inline">\(c\)</span> belongs to the row space of <span class="math inline">\(H\)</span>. If <span class="math inline">\(H^Tw=c\)</span>, then <span class="math inline">\(w^TH\theta=c^T\theta\)</span>. Otherwise a null-space direction <span class="math inline">\(v\)</span> with <span class="math inline">\(Hv=0\)</span> and <span class="math inline">\(c^Tv\ne0\)</span> provides a constructive counterexample. This is structural identification, not a guarantee of precise estimation.</p>
+<p>With linear inequality constraints, the identified set is the projection of the feasible parameter set onto the target. The prototype uses exact rational elimination for small problems, with explicit resource limits. Competing compatible measurement models produce a union of identified sets, which may be disconnected. A hull can conceal exclusion of zero. Statistical uncertainty can be propagated through a joint observation region; its validity depends on the coverage of that region and the correctness of the measurement assumptions.</p>
+<p>The scientific inference contract separates investigator-controlled evidence and assumptions from AI-proposed claims. Its intended fields include estimand, units, measurement model, evidence identifiers, identification status, uncertainty and permitted conclusions. The implemented components include exact linear checks, constrained projections, a hash-linked evidence ledger and structured claim verification. The ledger is not an authenticated or tamper-proof store without an external trusted checkpoint. The components were tested separately; the final genomic allocation experiment does not exercise the entire proposed architecture end to end.</p>
+<p>Four distinct validity layers emerge: evidence fidelity, model validity, inferential validity and communicative validity. Feasibility of an experimental action is a further requirement, distinct from optimality. No deterministic verifier can certify an incorrect biological premise merely by checking its algebra.</p>
+</section>
+<section id="exploratory-reasoning-experiments" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-reasoning-experiments">Exploratory reasoning experiments</h2>
+<p>In a 100-fixture development benchmark, the raw-evidence language-model arm classified 38 cases correctly, while an arm supplied with the deterministic result classified all 100 correctly. The gate made no additional corrections in that run. The fixtures were related synthetic cases, and the deterministic result was supplied explicitly; this demonstrates successful transmission of computed answers, not independent mathematical discovery. Of the raw arm’s 62 errors, 56 were unnecessary abstentions. The evaluation therefore exposes loss of useful conclusions as well as unsupported assertions.</p>
+<p>Subsequent formulation experiments tested selection of an absolute-per-cell estimand and its measurement equation. Guided formulation improved accepted proposals from 1/12 to 8/12 in one development run, but several accepted proposals had contradictory explanatory prose. For example, correct equations accompanied reversed biological directions or assumed a withdrawn calibration observation. The experiments were reused during development, and prompt and output format changed together. One later experiment contained contradictory output instructions; its rejection rate cannot be interpreted as a pure reasoning failure. These findings motivate typed scientific claims and deterministic rendering of verified quantities, rather than trusting unconstrained explanations.</p>
+<p>The development registry also distinguished bulk relative measurements, spike ratios, capture efficiency and instrument drift. A valid model with missing calibration should remain a valid but incompletely identified model, not be relabelled unsupported. The registry is deliberately small and does not establish automated discovery of arbitrary measurement models.</p>
+</section>
+<section id="genomic-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="genomic-case-study">Genomic case study</h2>
+<section id="data-and-estimand" class="level3">
+<h3 class="anchored" data-anchor-id="data-and-estimand">Data and estimand</h3>
+<p>The deposited GSE162256 matrix contains 9,664 gene features and 338 retained A2780 cells: 46 controls, 63 celecoxib 2 h, 61 celecoxib 16 h, 56 paclitaxel 16 h, 53 paclitaxel 48 h and 59 combination 16 h. The original study used synthetic RNA references in library preparation [7]. Its E-value transformation can be inverted as <span class="math inline">\(N_{jk}=10(2^{E_{jk}}-1)\)</span>. Define <span class="math inline">\(S_k=\sum_j N_{jk}\)</span> and <span class="math inline">\(P_{jk}=N_{jk}/S_k\)</span>. The common calibration multiplier cancels from <span class="math inline">\(P\)</span>, up to rounding in deposited E-values. The scale covers retained genes, not the complete transcriptome. Both representations derive from the same processed data; the reference is not independently measured absolute molecule abundance.</p>
+<p>For each treatment <span class="math inline">\(t\)</span>, the finite-population target is <span class="math inline">\(\beta_{jt}=\log_2(\mu_{jt}/\mu_{j0})\)</span>, where <span class="math inline">\(\mu_{jt}=n_t^{-1}\sum_{k\in t}P_{jk}S_k\)</span>. This differs from averaging the original log-transformed E-values. Genes detected in at least 20% of cells in every group are eligible (8,711 genes). Five treatment contrasts yield 43,555 targets, of which 36,634 exceed the provisional absolute log-fold threshold <span class="math inline">\(\log_2(1.2)\)</span>. These are effect classifications, not significance tests. The target is the retained cell population; independent culture replication has not been established.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/groups.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Observed median reconstructed scales, normalised to the control median. Values transcribed from the executed reconstruction audit; not independent absolute RNA measurements.</figcaption>
+</figure>
+</div>
+</section>
+<section id="information-revelation-design" class="level3">
+<h3 class="anchored" data-anchor-id="information-revelation-design">Information-revelation design</h3>
+<p>All relative profiles are available; calibration-dependent scales are selectively revealed. Equal per-cell information costs are assumed. This is a retrospective missing-information experiment, not an actual laboratory protocol in which spike-ins are omitted from selected cells. Public data and earlier scale-dependent quality filtering prevent a claim of fully blinded discovery. State labels derived by the original investigators are not used as predictors in the final allocation script.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/revelation.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Retrospective information revelation. The reference remains withheld from allocation decisions; both representations originate from the same processed matrix.</figcaption>
+</figure>
+</div>
+</section>
+<section id="model-assisted-estimation" class="level3">
+<h3 class="anchored" data-anchor-id="model-assisted-estimation">Model-assisted estimation</h3>
+<p>For a group of size <span class="math inline">\(n\)</span>, let <span class="math inline">\(A\)</span> be a pilot of size <span class="math inline">\(a\)</span>, <span class="math inline">\(R\)</span> its complement of size <span class="math inline">\(M=n-a\)</span>, and <span class="math inline">\(C\)</span> a simple random correction sample of size <span class="math inline">\(m\)</span> from <span class="math inline">\(R\)</span>. Predictions <span class="math inline">\(\widehat S_k\)</span> are fitted using pilot scales and relative features. The estimator is</p>
+<p><span class="math display">\[\widehat\mu_j=\frac{1}{n}\left(\sum_{k\in A}P_{jk}S_k+\sum_{k\in R}P_{jk}\widehat S_k\right)+\frac{M}{n m}\sum_{k\in C}P_{jk}(S_k-\widehat S_k).\]</span></p>
+<p>Conditional on the pilot and an allocation fixed before correction sampling, the correction sample mean has expectation equal to the remaining-population residual mean. Thus the estimator is design-unbiased for the finite-population expression mean. Its conditional variance is <span class="math inline">\((M/n)^2(1-m/M)s_r^2/m\)</span>, with <span class="math inline">\(s_r^2\)</span> the finite-population residual variance. This does not imply unbiased log ratios, and nonpositive estimated means are treated as unavailable. Predictions use ridge regression on log scale with detected gene counts and concentration of relative expression, penalty 4 and clipping to pilot scale extrema. These are development choices, not optimised or independently validated hyperparameters.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/estimator.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Conditional design-unbiased estimation of group means: pilot predictions are fixed before the random correction sample is drawn.</figcaption>
+</figure>
+</div>
+</section>
+<section id="allocation-and-reporting" class="level3">
+<h3 class="anchored" data-anchor-id="allocation-and-reporting">Allocation and reporting</h3>
+<p>A four-cell pilot per group is followed by at least four correction observations per group. Balanced allocation equalises counts; residual allocation uses pilot residual variability; target-aware allocation uses relative residual variability and multiplies the control weight by five. The greedy marginal score is <span class="math inline">\(w_g/[m_g(m_g+1)]\)</span> with capacity constraints. It is a heuristic proxy for reduction in contrast uncertainty, not a proven optimum for guarded recovery. At budget 48 all allocations coincide by constraint.</p>
+<p>The reporting rule constructs approximate t intervals for each group mean, using the finite-population residual standard error and a two-sided 97.5% marginal interval per mean. A positive classification requires the lower treatment bound to exceed 1.2 times the upper control bound; the negative rule is symmetric. Neutrality requires the entire ratio interval to lie within the threshold band. Other cases abstain. Bonferroni reasoning applies to the two means only if their marginal coverage is valid; small samples and skewed residuals can violate the approximation. There is no simultaneous guarantee across genes or formal FDR control.</p>
+</section>
+<section id="ai-comparison" class="level3">
+<h3 class="anchored" data-anchor-id="ai-comparison">AI comparison</h3>
+<p>The final experiment uses 20 scenarios per budget (96 and 192), common pilots and common random orderings for correction samples. Basic AI receives group size and pilot scale summaries; informed AI additionally receives residual and target proxies. Both use the same dated GPT-5.4 mini model. Each proposes six integer correction counts. The informed verified arm reuses the informed response and falls back to target-aware allocation if the counts violate minimum, capacity or total-budget constraints. All valid plans use the same estimator and reporting rule. There are 80 API requests and 240 method-scenario records. No autonomous wet-lab execution or iterative tool-using agent is evaluated in this experiment.</p>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="estimation-efficiency" class="level3">
+<h3 class="anchored" data-anchor-id="estimation-efficiency">Estimation efficiency</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/recovery.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Recovery by estimator at matched calibration budgets. Development means transcribed from the executed benchmark.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/errors.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Opposite-direction errors across the same estimator comparison; logarithmic vertical scale. Denominator: all eligible contrasts.</figcaption>
+</figure>
+</div>
+<p>The improvement arises from exploiting relative profiles already observed for the entire finite population. At intermediate budgets the model-assisted estimator exceeds direct random recovery at twice the budget. This is not evidence of equivalent laboratory savings. At the smallest budget it reduces to the group-scale estimator, and some estimates are unavailable.</p>
+<p>A more surprising finding emerged in the earlier benchmark: revealing a small calibration sample increased recovery while also increasing severe direction errors. This is precisely why a scientific system should not convert every point estimate into a reported conclusion.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/partial.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Earlier random-sampling benchmark: partial calibration can initially increase opposite-direction errors. Development means from console output.</figcaption>
+</figure>
+</div>
+</section>
+<section id="allocation-and-uncertainty" class="level3">
+<h3 class="anchored" data-anchor-id="allocation-and-uncertainty">Allocation and uncertainty</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/guard.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Balanced allocation: the recovery cost of approximate uncertainty checks. Development means from the adaptive benchmark.</figcaption>
+</figure>
+</div>
+<p>The reporting rule sharply suppresses opposite-direction errors but withholds many otherwise correct point classifications. The target-aware strategy modestly improves guarded recovery, not point recovery. At the smallest adaptive budget the minimum sample constraints leave no allocation freedom. A comparison of error rates without recovery would reward indiscriminate abstention.</p>
+</section>
+<section id="live-ai-allocation" class="level3">
+<h3 class="anchored" data-anchor-id="live-ai-allocation">Live AI allocation</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/ai.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Mean guarded recovery from archived evaluation records. Invalid unverified plans are excluded; verified fallback retains all scenarios.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/frontier.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Riskâ€“recovery comparison from valid evaluation records. Lower reported error and higher recovery are desirable; the plotted methods need not dominate one another.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/paired.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Paired differences against target-aware allocation on common valid scenarios. Boxes describe variation across retrospective sampling scenarios, not biological confidence intervals.</figcaption>
+</figure>
+</div>
+<p>Target-aware allocation has the highest mean guarded recovery at both budgets. Balanced allocation has lower error among reported classifications. The informed AI performs worse than basic AI, but the experiment does not isolate why: numerical reasoning, objective interpretation and prompt representation are plausible explanations, not established mechanisms. Four AI plans fail feasibility; fallback improves operational validity but not the scientific quality of all feasible plans. The tested model adds API overhead without demonstrating a recovery advantage. Repeated scenarios reuse one finite population and are not independent biological experiments.</p>
+</section>
+</section>
+<section id="lessons-and-implications-for-engineering" class="level2">
+<h2 class="anchored" data-anchor-id="lessons-and-implications-for-engineering">Lessons and implications for engineering</h2>
+<p><strong>Preserve the scientific question.</strong> An unidentified absolute target must not be silently replaced with an identifiable relative target. The system should expose the information deficit and offer a different measurement or a conditional answer.</p>
+<p><strong>Distinguish missing information from computational difficulty.</strong> More sequencing depth cannot recover a structurally absent scale without additional assumptions or calibration. An agent should first ask what the observation model permits, then determine whether more computation or different evidence is warranted.</p>
+<p><strong>Use deterministic optimisation when the objective and constraints are known.</strong> The allocation task is a small constrained integer problem. Language-model knowledge has limited opportunity to add value when all relevant numerical inputs are supplied. BioDiscoveryAgent’s open biological search problem is different. The next system should let AI propose objectives, candidate experiments and domain constraints, then use a solver to choose counts.</p>
+<p><strong>Separate prediction from correction.</strong> The greatest empirical efficiency gain arose from using auxiliary information already available for every cell and correcting predictions with sampled observations. This is a statistical gain, not an AI gain. More elaborate models should be accepted only if they improve held-out residual behaviour under a valid sampling design.</p>
+<p><strong>Treat abstention as a decision, not an error by default.</strong> Guarding can reduce severe mistakes while losing useful conclusions. The relevant objective is a joint riskâ€“coverageâ€“cost frontier, not accuracy alone. Thresholds and loss weights should be chosen before evaluation.</p>
+<p><strong>Verify meaning, not merely syntax.</strong> A feasible plan or valid JSON object may still embody an incorrect estimand or explanation. Verification must bind claims to evidence, units, assumptions and computed results. Free-text narrative remains a separate challenge.</p>
+</section>
+<section id="next-generation-module" class="level2">
+<h2 class="anchored" data-anchor-id="next-generation-module">Next-generation module</h2>
+<p>A better-performing implementation should use an investigator-approved task specification and measurement-model registry, a typed proposal interface, independent numerical solvers and a claim renderer. AI should identify candidate models, locate protocol evidence and propose experimental alternatives; it should not be the default numerical optimiser. A solver should enforce budget, capacity and assay constraints, and return objective values and optimality gaps where available. Evidence withdrawal should invalidate dependent claims automatically. The model must not have write access to the trusted evidence registry or held-out outcomes.</p>
+<p>For allocation, replace the pilot proxy with a predictive residual covariance model. For a log-ratio target, a first-order variance approximation is <span class="math inline">\([V_t/\mu_t^2+V_0/\mu_0^2]/(\log 2)^2\)</span> under independent group sampling. The shared control contributes to all treatment contrasts and induces dependence across them. Optimise a predeclared weighted loss incorporating expected incorrect reports, missed effects and acquisition cost. Compare the greedy proxy against exact integer optimisation for separable objectives and simulation-based decision optimisation for threshold-sensitive objectives. Test sequential updating separately; optional stopping and adaptive sampling require valid inference procedures.</p>
+<p>The next evaluation should use frozen prompts, multiple models, independent datasets, matched computational budgets, deterministic and human baselines, and ablations that isolate evidence access from verification. Compare AI proposal plus solver against solver alone, rather than merely asking AI to imitate a solver. A useful module must improve outcomes on held-out tasks or reduce investigator effort without compromising reliability.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/next.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Proposed next iteration: delegate numerical decisions to a solver, not to unconstrained language generation. This architecture remains to be evaluated.</figcaption>
+</figure>
+</div>
+</section>
+<section id="transfer-to-other-scientific-domains" class="level2">
+<h2 class="anchored" data-anchor-id="transfer-to-other-scientific-domains">Transfer to other scientific domains</h2>
+<p>The framework applies whenever a scientific target depends on partially observed measurements and additional information has a cost. In epidemiology, validation subsamples can measure exposure misclassification; in proteomics, reference assays can constrain abundance scales; in environmental science, reference instruments can constrain sensor drift; in pharmacokinetics, alternative sampling times or routes can distinguish mechanistic parameters. These are proposed adaptations, not evaluated applications. Each requires its own observation model, sampling design, target and domain validation. The linear certificate engine does not directly solve arbitrary nonlinear or causal identification problems.</p>
+</section>
+<section id="limitations-and-publication-requirements" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-publication-requirements">Limitations and publication requirements</h2>
+<p>The study is exploratory and the benchmarks evolved with observed failures. The genomic reference is reconstructed from one processed public dataset; rounding, original filtering and spike-in assumptions remain. There is no independent raw-read reconstruction or biological validation. Cell-level contrasts do not establish population-level drug effects. Calibration revelation is not equivalent to actual laboratory cost. The gene filter and 1.2-fold threshold are provisional. Approximate interval coverage has not been independently established. The final AI comparison uses one model, two prompt designs and 40 scenarios; it does not evaluate all possible agent architectures. Invalid-plan exclusion can bias comparisons; paired valid-case results and full-policy fallback results must be reported separately. The final genomic workflow does not integrate every component of the inference contract and ledger. The literature review is targeted and priority remains unresolved.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Scientific AI is most useful when its role is matched to the structure of the scientific problem. The present experiments demonstrate that explicit computation can improve answer transmission, model-assisted estimation can recover more calibrated effects with fewer revealed scales, and conservative reporting can suppress severe directional errors. The tested AI allocation policies did not outperform the deterministic target-aware benchmark. The lesson is not to remove AI from science, but to place it where open-ended formulation and domain knowledge matter, while making mathematical inference and constrained decisions auditable. Scientific progress should be measured by supported conclusions and information efficiency, not by the apparent autonomy of an agent.</p>
+</section>
+<section id="data-code-and-disclosure" class="level2">
+<h2 class="anchored" data-anchor-id="data-code-and-disclosure">Data, code and disclosure</h2>
+<p>Source data: <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162256">GSE162256</a>. The accompanying publication package contains the final allocation records and an audit script. The complete development repository, exact commit, earlier replicate files and environment lockfiles should be archived before submission. AI assisted software development and manuscript drafting; the human investigator must verify the final manuscript, authorship, declarations and journal-specific disclosure requirements. Funding and competing-interest declarations are not supplied and must be completed by the author.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Boiko DA, MacKnight R, Kline B, Gomes G. Autonomous chemical research with large language models. Nature 624, 570â€“578 (2023). https://doi.org/10.1038/s41586-023-06792-0</li>
+<li>Roohani Y et al.&nbsp;BioDiscoveryAgent: An AI Agent for Designing Genetic Perturbation Experiments. ICLR (2025). https://arxiv.org/abs/2405.17631</li>
+<li>Mitchener L et al.&nbsp;BixBench: a Comprehensive Benchmark for LLM-based Agents in Computational Biology. Preprint (2025). https://arxiv.org/abs/2503.00096</li>
+<li>Koch Z et al.&nbsp;BixBench3: Benchmarking AI agents on research-study-scale computational biology tasks. Preprint (2026). https://arxiv.org/abs/2608.25286</li>
+<li>Benchmarking AI scientists for omics dataâ€“driven biological discovery. Bioinformatics 42, btag227 (2026). https://doi.org/10.1093/bioinformatics/btag227</li>
+<li>Shetty S, Braga-Neto U. LLM-IDEA: Identifiability-Driven Experimental Agent for Autonomous Discovery of Mechanistic World Models. Preprint (2026). https://arxiv.org/abs/2610.11253</li>
+<li>Wang X, Frederick J, Wang H, Hui S, Backman V, Ji Z. Spike-in normalization for single-cell RNA-seq reveals dynamic global transcriptional activity mediating anticancer drug response. NAR Genomics and Bioinformatics 3, lqab054 (2021). https://doi.org/10.1093/nargab/lqab054</li>
+<li>Explicit Scale Simulation for analysis of RNA-sequencing count data with ALDEx2. https://pmc.ncbi.nlm.nih.gov/articles/PMC12362245/</li>
+<li>Deville JC, SÃ¤rndal CE. Calibration Estimators in Survey Sampling. JASA 87, 376â€“382 (1992). https://doi.org/10.1080/01621459.1992.10475217</li>
+</ol>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+  const viewSource = window.document.getElementById('quarto-view-source') ||
+                     window.document.getElementById('quarto-code-tools-source');
+  if (viewSource) {
+    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+    viewSource.addEventListener("click", function(e) {
+      if (sourceUrl) {
+        // rstudio viewer pane
+        if (/\bcapabilities=\b/.test(window.location)) {
+          window.open(sourceUrl);
+        } else {
+          window.location.href = sourceUrl;
+        }
+      } else {
+        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+        modal.show();
+      }
+      return false;
+    });
+  }
+  function toggleCodeHandler(show) {
+    return function(e) {
+      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+      for (let i=0; i<detailsSrc.length; i++) {
+        const details = detailsSrc[i].parentElement;
+        if (show) {
+          details.open = true;
+        } else {
+          details.removeAttribute("open");
+        }
+      }
+      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+      const fromCls = show ? "hidden" : "unhidden";
+      const toCls = show ? "unhidden" : "hidden";
+      for (let i=0; i<cellCodeDivs.length; i++) {
+        const codeDiv = cellCodeDivs[i];
+        if (codeDiv.classList.contains(fromCls)) {
+          codeDiv.classList.remove(fromCls);
+          codeDiv.classList.add(toCls);
+        } 
+      }
+      return false;
+    }
+  }
+  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+  if (hideAllCode) {
+    hideAllCode.addEventListener("click", toggleCodeHandler(false));
+  }
+  const showAllCode = window.document.getElementById("quarto-show-all-code");
+  if (showAllCode) {
+    showAllCode.addEventListener("click", toggleCodeHandler(true));
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/weatherquant\.github\.io\/statistical-genomics\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Engineering Artificial Intelligence for Genomic Discovery"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Identifiability-aware reasoning, experimental information efficiency and verifiable scientific inference"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Jason West"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> 2026-12-15</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">    number-sections: false</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">    embed-resources: true</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>**Status: exploratory research manuscript, version 0.2. Not peer reviewed.**</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Abstract</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>A scientific agent can execute an analysis correctly and still answer the wrong question. We investigate how to separate scientific formulation, identification, estimation, experimental allocation and claim verification. Exploratory language-model benchmarks reveal errors in estimand selection, measurement equations and scientific explanations. A retrospective ovarian cancer transcriptomics study then tests how selectively revealing calibration information changes the recovery of biological effects. Model-assisted estimation improves information efficiency; uncertainty-aware reporting reduces severe directional errors but sacrifices recovery. The tested language-model allocation policies do not outperform the deterministic target-aware comparator. These findings motivate an architecture in which AI assists open-ended formulation while executable mathematics governs well-specified inference and optimisation. The evidence is exploratory, conditional on a reconstructed reference, and does not establish prospective laboratory savings or general AI inferiority.</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Research question and scope</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>The aim was to determine how AI should be engineered to support scientific discovery when the observations do not uniquely determine the scientific quantity of interest. Three questions guided development: can explicit mathematical constraints improve scientific reasoning; can additional experimental information be acquired more efficiently; and does AI add value beyond deterministic statistical methods? The work evolved through exploratory engineering and empirical experiments, rather than a frozen confirmatory protocol. The final allocation comparison is therefore an evaluation of a particular implementation, not a definitive test of all scientific agents.</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>The distinction between a correct computation and a valid scientific conclusion is fundamental. A model may fit observations while its biological interpretation remains unidentified. Conversely, a scientifically appropriate decision to abstain may be preferable to a confident but unsupported answer. We evaluate useful recovery alongside incorrect conclusions rather than reward answer production alone.</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="al">![Conceptual architecture. The components were developed separately; this is not a claim of end-to-end validation.](figures/workflow.png)</span>{width="100%"}</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relationship to prior research</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>Coscientist demonstrates integration of language models, code execution and laboratory automation <span class="co">[</span><span class="ot">1</span><span class="co">]</span>. BioDiscoveryAgent investigates genetic perturbation selection <span class="co">[</span><span class="ot">2</span><span class="co">]</span>, a task in which biological background knowledge can inform an open hypothesis space. BixBench and BixBench3 evaluate practical computational biology workflows <span class="co">[</span><span class="ot">3,4</span><span class="co">]</span>; BAISBench evaluates agents on single-cell annotation and discovery tasks <span class="co">[</span><span class="ot">5</span><span class="co">]</span>. Our narrower experiments isolate mathematical formulation and information allocation rather than reproduce these benchmarks. Their reported performance is not directly comparable with ours.</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>LLM-IDEA <span class="co">[</span><span class="ot">6</span><span class="co">]</span>, an October 2026 preprint, is particularly close conceptually: it uses identifiability to distinguish experimental limitations from agent limitations in mechanistic discovery. Identifiability-aware agents are therefore not an original general concept of this work. Our proposed contribution is the combination of explicit claim contracts with a retrospective genomic calibration benchmark and matched statistical allocation comparisons. Priority for that combination remains unestablished.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>The biological basis is Wang et al. <span class="co">[</span><span class="ot">7</span><span class="co">]</span>, who established the importance of spike-in normalisation for the drug-response dataset. ALDEx2 scale modelling <span class="co">[</span><span class="ot">8</span><span class="co">]</span> already addresses uncertainty in sequencing normalisation. Our model-assisted estimator draws on established finite-population regression and calibration methods <span class="co">[</span><span class="ot">9</span><span class="co">]</span>, not a new statistical theorem. A direct comparison with scale-aware count-data methods requires suitable raw measurements and harmonised estimands; it was not performed here.</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mathematical and engineering framework</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>Consider a cell whose entire RNA abundance doubles. Its relative expression profile need not change at all. A sequencing analysis that observes only fractions cannot distinguish these states without further information. This is a property of the observation model, not a shortcoming of a particular algorithm.</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="al">![Illustrative counterexample: absolute abundance doubles while relative fractions remain unchanged.](figures/scale.png)</span>{width="100%"}</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="al">![Illustrative identified family: a fixed relative change is compatible with both absolute increases and decreases as the unknown scale varies.](figures/identification.png)</span>{width="100%"}</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>For observation model $Y\sim P_{\theta,e}$ and target $\psi=g(\theta)$, identification requires that equality of observational distributions implies equality of the target. In the linear mean model $H\theta$, an unrestricted linear target $c^T\theta$ is identified precisely when $c$ belongs to the row space of $H$. If $H^Tw=c$, then $w^TH\theta=c^T\theta$. Otherwise a null-space direction $v$ with $Hv=0$ and $c^Tv\ne0$ provides a constructive counterexample. This is structural identification, not a guarantee of precise estimation.</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>With linear inequality constraints, the identified set is the projection of the feasible parameter set onto the target. The prototype uses exact rational elimination for small problems, with explicit resource limits. Competing compatible measurement models produce a union of identified sets, which may be disconnected. A hull can conceal exclusion of zero. Statistical uncertainty can be propagated through a joint observation region; its validity depends on the coverage of that region and the correctness of the measurement assumptions.</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>The scientific inference contract separates investigator-controlled evidence and assumptions from AI-proposed claims. Its intended fields include estimand, units, measurement model, evidence identifiers, identification status, uncertainty and permitted conclusions. The implemented components include exact linear checks, constrained projections, a hash-linked evidence ledger and structured claim verification. The ledger is not an authenticated or tamper-proof store without an external trusted checkpoint. The components were tested separately; the final genomic allocation experiment does not exercise the entire proposed architecture end to end.</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>Four distinct validity layers emerge: evidence fidelity, model validity, inferential validity and communicative validity. Feasibility of an experimental action is a further requirement, distinct from optimality. No deterministic verifier can certify an incorrect biological premise merely by checking its algebra.</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exploratory reasoning experiments</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>In a 100-fixture development benchmark, the raw-evidence language-model arm classified 38 cases correctly, while an arm supplied with the deterministic result classified all 100 correctly. The gate made no additional corrections in that run. The fixtures were related synthetic cases, and the deterministic result was supplied explicitly; this demonstrates successful transmission of computed answers, not independent mathematical discovery. Of the raw arm's 62 errors, 56 were unnecessary abstentions. The evaluation therefore exposes loss of useful conclusions as well as unsupported assertions.</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>Subsequent formulation experiments tested selection of an absolute-per-cell estimand and its measurement equation. Guided formulation improved accepted proposals from 1/12 to 8/12 in one development run, but several accepted proposals had contradictory explanatory prose. For example, correct equations accompanied reversed biological directions or assumed a withdrawn calibration observation. The experiments were reused during development, and prompt and output format changed together. One later experiment contained contradictory output instructions; its rejection rate cannot be interpreted as a pure reasoning failure. These findings motivate typed scientific claims and deterministic rendering of verified quantities, rather than trusting unconstrained explanations.</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>The development registry also distinguished bulk relative measurements, spike ratios, capture efficiency and instrument drift. A valid model with missing calibration should remain a valid but incompletely identified model, not be relabelled unsupported. The registry is deliberately small and does not establish automated discovery of arbitrary measurement models.</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## Genomic case study</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="fu">### Data and estimand</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>The deposited GSE162256 matrix contains 9,664 gene features and 338 retained A2780 cells: 46 controls, 63 celecoxib 2 h, 61 celecoxib 16 h, 56 paclitaxel 16 h, 53 paclitaxel 48 h and 59 combination 16 h. The original study used synthetic RNA references in library preparation <span class="co">[</span><span class="ot">7</span><span class="co">]</span>. Its E-value transformation can be inverted as $N_{jk}=10(2^{E_{jk}}-1)$. Define $S_k=\sum_j N_{jk}$ and $P_{jk}=N_{jk}/S_k$. The common calibration multiplier cancels from $P$, up to rounding in deposited E-values. The scale covers retained genes, not the complete transcriptome. Both representations derive from the same processed data; the reference is not independently measured absolute molecule abundance.</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>For each treatment $t$, the finite-population target is $\beta_{jt}=\log_2(\mu_{jt}/\mu_{j0})$, where $\mu_{jt}=n_t^{-1}\sum_{k\in t}P_{jk}S_k$. This differs from averaging the original log-transformed E-values. Genes detected in at least 20% of cells in every group are eligible (8,711 genes). Five treatment contrasts yield 43,555 targets, of which 36,634 exceed the provisional absolute log-fold threshold $\log_2(1.2)$. These are effect classifications, not significance tests. The target is the retained cell population; independent culture replication has not been established.</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="al">![Observed median reconstructed scales, normalised to the control median. Values transcribed from the executed reconstruction audit; not independent absolute RNA measurements.](figures/groups.png)</span>{width="100%"}</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="fu">### Information-revelation design</span></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>All relative profiles are available; calibration-dependent scales are selectively revealed. Equal per-cell information costs are assumed. This is a retrospective missing-information experiment, not an actual laboratory protocol in which spike-ins are omitted from selected cells. Public data and earlier scale-dependent quality filtering prevent a claim of fully blinded discovery. State labels derived by the original investigators are not used as predictors in the final allocation script.</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="al">![Retrospective information revelation. The reference remains withheld from allocation decisions; both representations originate from the same processed matrix.](figures/revelation.png)</span>{width="100%"}</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model-assisted estimation</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>For a group of size $n$, let $A$ be a pilot of size $a$, $R$ its complement of size $M=n-a$, and $C$ a simple random correction sample of size $m$ from $R$. Predictions $\widehat S_k$ are fitted using pilot scales and relative features. The estimator is</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>$$\widehat\mu_j=\frac{1}{n}\left(\sum_{k\in A}P_{jk}S_k+\sum_{k\in R}P_{jk}\widehat S_k\right)+\frac{M}{n m}\sum_{k\in C}P_{jk}(S_k-\widehat S_k).$$</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>Conditional on the pilot and an allocation fixed before correction sampling, the correction sample mean has expectation equal to the remaining-population residual mean. Thus the estimator is design-unbiased for the finite-population expression mean. Its conditional variance is $(M/n)^2(1-m/M)s_r^2/m$, with $s_r^2$ the finite-population residual variance. This does not imply unbiased log ratios, and nonpositive estimated means are treated as unavailable. Predictions use ridge regression on log scale with detected gene counts and concentration of relative expression, penalty 4 and clipping to pilot scale extrema. These are development choices, not optimised or independently validated hyperparameters.</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="al">![Conditional design-unbiased estimation of group means: pilot predictions are fixed before the random correction sample is drawn.](figures/estimator.png)</span>{width="100%"}</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="fu">### Allocation and reporting</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>A four-cell pilot per group is followed by at least four correction observations per group. Balanced allocation equalises counts; residual allocation uses pilot residual variability; target-aware allocation uses relative residual variability and multiplies the control weight by five. The greedy marginal score is $w_g/<span class="co">[</span><span class="ot">m_g(m_g+1)</span><span class="co">]</span>$ with capacity constraints. It is a heuristic proxy for reduction in contrast uncertainty, not a proven optimum for guarded recovery. At budget 48 all allocations coincide by constraint.</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>The reporting rule constructs approximate t intervals for each group mean, using the finite-population residual standard error and a two-sided 97.5% marginal interval per mean. A positive classification requires the lower treatment bound to exceed 1.2 times the upper control bound; the negative rule is symmetric. Neutrality requires the entire ratio interval to lie within the threshold band. Other cases abstain. Bonferroni reasoning applies to the two means only if their marginal coverage is valid; small samples and skewed residuals can violate the approximation. There is no simultaneous guarantee across genes or formal FDR control.</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="fu">### AI comparison</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>The final experiment uses 20 scenarios per budget (96 and 192), common pilots and common random orderings for correction samples. Basic AI receives group size and pilot scale summaries; informed AI additionally receives residual and target proxies. Both use the same dated GPT-5.4 mini model. Each proposes six integer correction counts. The informed verified arm reuses the informed response and falls back to target-aware allocation if the counts violate minimum, capacity or total-budget constraints. All valid plans use the same estimator and reporting rule. There are 80 API requests and 240 method-scenario records. No autonomous wet-lab execution or iterative tool-using agent is evaluated in this experiment.</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a><span class="fu">### Estimation efficiency</span></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a><span class="al">![Recovery by estimator at matched calibration budgets. Development means transcribed from the executed benchmark.](figures/recovery.png)</span>{width="100%"}</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="al">![Opposite-direction errors across the same estimator comparison; logarithmic vertical scale. Denominator: all eligible contrasts.](figures/errors.png)</span>{width="100%"}</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>The improvement arises from exploiting relative profiles already observed for the entire finite population. At intermediate budgets the model-assisted estimator exceeds direct random recovery at twice the budget. This is not evidence of equivalent laboratory savings. At the smallest budget it reduces to the group-scale estimator, and some estimates are unavailable.</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>A more surprising finding emerged in the earlier benchmark: revealing a small calibration sample increased recovery while also increasing severe direction errors. This is precisely why a scientific system should not convert every point estimate into a reported conclusion.</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a><span class="al">![Earlier random-sampling benchmark: partial calibration can initially increase opposite-direction errors. Development means from console output.](figures/partial.png)</span>{width="100%"}</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a><span class="fu">### Allocation and uncertainty</span></span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a><span class="al">![Balanced allocation: the recovery cost of approximate uncertainty checks. Development means from the adaptive benchmark.](figures/guard.png)</span>{width="100%"}</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>The reporting rule sharply suppresses opposite-direction errors but withholds many otherwise correct point classifications. The target-aware strategy modestly improves guarded recovery, not point recovery. At the smallest adaptive budget the minimum sample constraints leave no allocation freedom. A comparison of error rates without recovery would reward indiscriminate abstention.</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a><span class="fu">### Live AI allocation</span></span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a><span class="al">![Mean guarded recovery from archived evaluation records. Invalid unverified plans are excluded; verified fallback retains all scenarios.](figures/ai.png)</span>{width="100%"}</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a><span class="al">![Riskâ€“recovery comparison from valid evaluation records. Lower reported error and higher recovery are desirable; the plotted methods need not dominate one another.](figures/frontier.png)</span>{width="100%"}</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a><span class="al">![Paired differences against target-aware allocation on common valid scenarios. Boxes describe variation across retrospective sampling scenarios, not biological confidence intervals.](figures/paired.png)</span>{width="100%"}</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>Target-aware allocation has the highest mean guarded recovery at both budgets. Balanced allocation has lower error among reported classifications. The informed AI performs worse than basic AI, but the experiment does not isolate why: numerical reasoning, objective interpretation and prompt representation are plausible explanations, not established mechanisms. Four AI plans fail feasibility; fallback improves operational validity but not the scientific quality of all feasible plans. The tested model adds API overhead without demonstrating a recovery advantage. Repeated scenarios reuse one finite population and are not independent biological experiments.</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lessons and implications for engineering</span></span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>**Preserve the scientific question.** An unidentified absolute target must not be silently replaced with an identifiable relative target. The system should expose the information deficit and offer a different measurement or a conditional answer.</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>**Distinguish missing information from computational difficulty.** More sequencing depth cannot recover a structurally absent scale without additional assumptions or calibration. An agent should first ask what the observation model permits, then determine whether more computation or different evidence is warranted.</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>**Use deterministic optimisation when the objective and constraints are known.** The allocation task is a small constrained integer problem. Language-model knowledge has limited opportunity to add value when all relevant numerical inputs are supplied. BioDiscoveryAgent's open biological search problem is different. The next system should let AI propose objectives, candidate experiments and domain constraints, then use a solver to choose counts.</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>**Separate prediction from correction.** The greatest empirical efficiency gain arose from using auxiliary information already available for every cell and correcting predictions with sampled observations. This is a statistical gain, not an AI gain. More elaborate models should be accepted only if they improve held-out residual behaviour under a valid sampling design.</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>**Treat abstention as a decision, not an error by default.** Guarding can reduce severe mistakes while losing useful conclusions. The relevant objective is a joint riskâ€“coverageâ€“cost frontier, not accuracy alone. Thresholds and loss weights should be chosen before evaluation.</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>**Verify meaning, not merely syntax.** A feasible plan or valid JSON object may still embody an incorrect estimand or explanation. Verification must bind claims to evidence, units, assumptions and computed results. Free-text narrative remains a separate challenge.</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next-generation module</span></span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>A better-performing implementation should use an investigator-approved task specification and measurement-model registry, a typed proposal interface, independent numerical solvers and a claim renderer. AI should identify candidate models, locate protocol evidence and propose experimental alternatives; it should not be the default numerical optimiser. A solver should enforce budget, capacity and assay constraints, and return objective values and optimality gaps where available. Evidence withdrawal should invalidate dependent claims automatically. The model must not have write access to the trusted evidence registry or held-out outcomes.</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>For allocation, replace the pilot proxy with a predictive residual covariance model. For a log-ratio target, a first-order variance approximation is $<span class="co">[</span><span class="ot">V_t/\mu_t^2+V_0/\mu_0^2</span><span class="co">]</span>/(\log 2)^2$ under independent group sampling. The shared control contributes to all treatment contrasts and induces dependence across them. Optimise a predeclared weighted loss incorporating expected incorrect reports, missed effects and acquisition cost. Compare the greedy proxy against exact integer optimisation for separable objectives and simulation-based decision optimisation for threshold-sensitive objectives. Test sequential updating separately; optional stopping and adaptive sampling require valid inference procedures.</span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>The next evaluation should use frozen prompts, multiple models, independent datasets, matched computational budgets, deterministic and human baselines, and ablations that isolate evidence access from verification. Compare AI proposal plus solver against solver alone, rather than merely asking AI to imitate a solver. A useful module must improve outcomes on held-out tasks or reduce investigator effort without compromising reliability.</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a><span class="al">![Proposed next iteration: delegate numerical decisions to a solver, not to unconstrained language generation. This architecture remains to be evaluated.](figures/next.png)</span>{width="100%"}</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a><span class="fu">## Transfer to other scientific domains</span></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>The framework applies whenever a scientific target depends on partially observed measurements and additional information has a cost. In epidemiology, validation subsamples can measure exposure misclassification; in proteomics, reference assays can constrain abundance scales; in environmental science, reference instruments can constrain sensor drift; in pharmacokinetics, alternative sampling times or routes can distinguish mechanistic parameters. These are proposed adaptations, not evaluated applications. Each requires its own observation model, sampling design, target and domain validation. The linear certificate engine does not directly solve arbitrary nonlinear or causal identification problems.</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations and publication requirements</span></span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>The study is exploratory and the benchmarks evolved with observed failures. The genomic reference is reconstructed from one processed public dataset; rounding, original filtering and spike-in assumptions remain. There is no independent raw-read reconstruction or biological validation. Cell-level contrasts do not establish population-level drug effects. Calibration revelation is not equivalent to actual laboratory cost. The gene filter and 1.2-fold threshold are provisional. Approximate interval coverage has not been independently established. The final AI comparison uses one model, two prompt designs and 40 scenarios; it does not evaluate all possible agent architectures. Invalid-plan exclusion can bias comparisons; paired valid-case results and full-policy fallback results must be reported separately. The final genomic workflow does not integrate every component of the inference contract and ledger. The literature review is targeted and priority remains unresolved.</span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>Scientific AI is most useful when its role is matched to the structure of the scientific problem. The present experiments demonstrate that explicit computation can improve answer transmission, model-assisted estimation can recover more calibrated effects with fewer revealed scales, and conservative reporting can suppress severe directional errors. The tested AI allocation policies did not outperform the deterministic target-aware benchmark. The lesson is not to remove AI from science, but to place it where open-ended formulation and domain knowledge matter, while making mathematical inference and constrained decisions auditable. Scientific progress should be measured by supported conclusions and information efficiency, not by the apparent autonomy of an agent.</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data, code and disclosure</span></span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>Source data: <span class="co">[</span><span class="ot">GSE162256</span><span class="co">](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162256)</span>. The accompanying publication package contains the final allocation records and an audit script. The complete development repository, exact commit, earlier replicate files and environment lockfiles should be archived before submission. AI assisted software development and manuscript drafting; the human investigator must verify the final manuscript, authorship, declarations and journal-specific disclosure requirements. Funding and competing-interest declarations are not supplied and must be completed by the author.</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Boiko DA, MacKnight R, Kline B, Gomes G. Autonomous chemical research with large language models. Nature 624, 570â€“578 (2023). https://doi.org/10.1038/s41586-023-06792-0</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Roohani Y et al. BioDiscoveryAgent: An AI Agent for Designing Genetic Perturbation Experiments. ICLR (2025). https://arxiv.org/abs/2405.17631</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Mitchener L et al. BixBench: a Comprehensive Benchmark for LLM-based Agents in Computational Biology. Preprint (2025). https://arxiv.org/abs/2503.00096</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Koch Z et al. BixBench3: Benchmarking AI agents on research-study-scale computational biology tasks. Preprint (2026). https://arxiv.org/abs/2608.25286</span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Benchmarking AI scientists for omics dataâ€“driven biological discovery. Bioinformatics 42, btag227 (2026). https://doi.org/10.1093/bioinformatics/btag227</span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Shetty S, Braga-Neto U. LLM-IDEA: Identifiability-Driven Experimental Agent for Autonomous Discovery of Mechanistic World Models. Preprint (2026). https://arxiv.org/abs/2610.11253</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Wang X, Frederick J, Wang H, Hui S, Backman V, Ji Z. Spike-in normalization for single-cell RNA-seq reveals dynamic global transcriptional activity mediating anticancer drug response. NAR Genomics and Bioinformatics 3, lqab054 (2021). https://doi.org/10.1093/nargab/lqab054</span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>Explicit Scale Simulation for analysis of RNA-sequencing count data with ALDEx2. https://pmc.ncbi.nlm.nih.gov/articles/PMC12362245/</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>Deville JC, SÃ¤rndal CE. Calibration Estimators in Survey Sampling. JASA 87, 376â€“382 (1992). https://doi.org/10.1080/01621459.1992.10475217</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Jason West | Independent Research</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/weatherquant/statistical-genomics/blob/main/papers/06-scientific-ai/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/weatherquant/statistical-genomics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Reproducible statistical research</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

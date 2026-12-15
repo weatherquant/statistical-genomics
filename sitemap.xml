@@ -1,31 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/papers/05-robust-genomic-inference/index.html</loc>
-    <lastmod>2026-12-14T02:27:11.028Z</lastmod>
+    <loc>https://weatherquant.github.io/statistical-genomics/papers/06-scientific-ai/index.html</loc>
+    <lastmod>2026-12-15T00:22:15.551Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/papers/03-causal-inference/index.html</loc>
-    <lastmod>2026-12-13T20:13:42.697Z</lastmod>
+    <loc>https://weatherquant.github.io/statistical-genomics/papers/04-survival-analysis/index.html</loc>
+    <lastmod>2026-12-14T00:22:41.441Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/papers/01-genomic-reproducibility/index.html</loc>
-    <lastmod>2026-12-12T23:31:58.442Z</lastmod>
+    <loc>https://weatherquant.github.io/statistical-genomics/papers/02-scientific-replication/index.html</loc>
+    <lastmod>2026-12-13T04:26:37.091Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/visualisation-lab/inference/winners-curse.html</loc>
-    <lastmod>2026-12-12T01:47:44.736Z</lastmod>
+    <loc>https://weatherquant.github.io/statistical-genomics/papers/01-genomic-reproducibility/discovery-explorer.html</loc>
+    <lastmod>2026-12-12T23:29:59.556Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/visualisation-lab/index.html</loc>
-    <lastmod>2026-12-12T01:47:44.734Z</lastmod>
+    <loc>https://weatherquant.github.io/statistical-genomics/visualisation-lab/inference/sequencing-depth.html</loc>
+    <lastmod>2026-12-12T02:35:29.361Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/methods.html</loc>
-    <lastmod>2026-12-12T01:47:44.721Z</lastmod>
-  </url>
-  <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/index.html</loc>
+    <loc>https://weatherquant.github.io/statistical-genomics/laboratory.html</loc>
     <lastmod>2026-12-12T01:47:44.719Z</lastmod>
   </url>
   <url>
@@ -33,23 +29,31 @@
     <lastmod>2026-12-14T02:33:01.941Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/laboratory.html</loc>
+    <loc>https://weatherquant.github.io/statistical-genomics/index.html</loc>
     <lastmod>2026-12-12T01:47:44.719Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/visualisation-lab/inference/sequencing-depth.html</loc>
-    <lastmod>2026-12-12T02:35:29.361Z</lastmod>
+    <loc>https://weatherquant.github.io/statistical-genomics/methods.html</loc>
+    <lastmod>2026-12-12T01:47:44.721Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/papers/01-genomic-reproducibility/discovery-explorer.html</loc>
-    <lastmod>2026-12-12T23:29:59.556Z</lastmod>
+    <loc>https://weatherquant.github.io/statistical-genomics/visualisation-lab/index.html</loc>
+    <lastmod>2026-12-12T01:47:44.734Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/papers/02-scientific-replication/index.html</loc>
-    <lastmod>2026-12-13T04:26:37.091Z</lastmod>
+    <loc>https://weatherquant.github.io/statistical-genomics/visualisation-lab/inference/winners-curse.html</loc>
+    <lastmod>2026-12-12T01:47:44.736Z</lastmod>
   </url>
   <url>
-    <loc>https://weatherquant.github.io/statistical-genomics/papers/04-survival-analysis/index.html</loc>
-    <lastmod>2026-12-14T00:22:41.441Z</lastmod>
+    <loc>https://weatherquant.github.io/statistical-genomics/papers/01-genomic-reproducibility/index.html</loc>
+    <lastmod>2026-12-12T23:31:58.442Z</lastmod>
+  </url>
+  <url>
+    <loc>https://weatherquant.github.io/statistical-genomics/papers/03-causal-inference/index.html</loc>
+    <lastmod>2026-12-13T20:13:42.697Z</lastmod>
+  </url>
+  <url>
+    <loc>https://weatherquant.github.io/statistical-genomics/papers/05-robust-genomic-inference/index.html</loc>
+    <lastmod>2026-12-14T02:27:11.028Z</lastmod>
   </url>
 </urlset>
